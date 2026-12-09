@@ -1,0 +1,1240 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>基于 V2G 技术的城市核心区地下立体停车与储能调峰系统设计</title>
+<meta name="description" content="基于 V2G 技术的城市核心区地下立体停车与储能调峰系统设计：以地下圆筒式立体车库为载体，整合双向充放电、固定储能与智能调度，把停放的新能源车聚合为可调度的城市柔性能源资源。" />
+<meta name="theme-color" content="#0a1a2c" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a1a2c'/%3E%3Cellipse cx='16' cy='10' rx='8' ry='3' fill='none' stroke='%238b6bff' stroke-width='1.6'/%3E%3Cellipse cx='16' cy='16' rx='8' ry='3' fill='none' stroke='%238b6bff' stroke-width='1.6' opacity='.7'/%3E%3Cellipse cx='16' cy='22' rx='8' ry='3' fill='none' stroke='%238b6bff' stroke-width='1.6' opacity='.4'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="assets/css/style.css" />
+<script type="importmap">
+{ "imports": { "three": "./assets/js/vendor/three.module.js" } }
+</script>
+<noscript><style>.reveal{opacity:1 !important;transform:none !important}</style></noscript>
+</head>
+<body>
+
+<div class="page-shader" id="pageShader" aria-hidden="true"></div>
+
+<!-- ============ 顶部导航（四项） ============ -->
+<header class="site-header" id="siteHeader">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top" aria-label="返回顶部">
+      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+        <ellipse cx="20" cy="12" rx="11" ry="4.2" />
+        <ellipse cx="20" cy="19" rx="11" ry="4.2" opacity=".72" />
+        <ellipse cx="20" cy="26" rx="11" ry="4.2" opacity=".45" />
+        <path d="M9 12v14M31 12v14" />
+      </svg>
+      <span class="brand-text">
+        <strong>V2G 城市地下能源枢纽</strong>
+        <small>地下立体停车 · 储能调峰</small>
+      </span>
+    </a>
+
+    <div class="header-actions">
+    <nav class="nav" id="nav">
+      <span class="nav-thumb" aria-hidden="true"></span>
+      <a href="#overview">概况</a>
+      <a href="#scheme">论证</a>
+      <a href="#implementation">落地</a>
+      <a href="#plan">计划</a>
+    </nav>
+
+    <button class="search-btn" id="searchOpen" aria-label="搜索本站" aria-expanded="false" aria-controls="searchPanel">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="11" cy="11" r="6.4" />
+        <path d="M16 16l5 5" />
+      </svg>
+      <span>搜索</span>
+    </button>
+
+    <button class="nav-toggle" id="navToggle" aria-label="打开导航菜单" aria-expanded="false" aria-controls="nav">
+      <span></span><span></span><span></span>
+    </button>
+    </div>
+  </div>
+
+    <!-- 搜索面板：从按钮位置展开 -->
+    <div class="search-panel" id="searchPanel" hidden>
+      <div class="search-field">
+        <svg viewBox="0 0 24 24" aria-hidden="true" class="sf-ico">
+          <circle cx="11" cy="11" r="6.4" />
+          <path d="M16 16l5 5" />
+        </svg>
+        <input id="searchInput" type="search" autocomplete="off" spellcheck="false"
+               placeholder="搜索本站：储能、五一广场、合规、经费…" aria-label="搜索本站内容" />
+        <kbd class="search-kbd">Esc</kbd>
+      </div>
+      <div class="search-body">
+        <div class="search-hot" id="searchHot">
+          <span class="sh-label">热门</span>
+          <button type="button" data-q="储能">储能</button>
+          <button type="button" data-q="V2G">V2G</button>
+          <button type="button" data-q="五一广场">五一广场</button>
+          <button type="button" data-q="选址">选址</button>
+          <button type="button" data-q="合规">合规</button>
+          <button type="button" data-q="经费">经费</button>
+          <button type="button" data-q="蒋冲">蒋冲</button>
+        </div>
+        <ul class="search-results" id="searchResults" role="listbox" aria-label="搜索结果"></ul>
+      </div>
+    </div>
+</header>
+
+<!-- ============ 封面（只放项目名称，背景为动态色场） ============ -->
+<section class="hero" id="top">
+  <div class="hero-bg" aria-hidden="true">
+    <div class="hero-shader" id="heroShader"></div>
+    <div class="hero-scrim"></div>
+    <div class="hero-grid"></div>
+  </div>
+
+  <div class="wrap cover">
+    <p class="cover-eyebrow"><span class="dot"></span>大学生创新训练项目</p>
+
+    <h1 class="cover-title">
+      <span class="ct-pre">基于 <em>V2G</em> 技术的</span>
+      <span class="ct-main">城市核心区地下立体停车</span>
+      <span class="ct-main">与储能调峰系统设计</span>
+    </h1>
+  </div>
+
+  <div class="cover-foot">
+    <div class="wrap cover-baseline">
+      <span>中南大学 · 资源与安全工程学院 · 城市地下空间工程</span>
+      <span>2026.04 — 2027.04</span>
+    </div>
+  </div>
+</section>
+
+<main>
+
+<!-- =========================================================
+     01 项目概况
+     1.1 项目一览 · 1.2 团队 · 1.3 背景与可行性
+     ========================================================= -->
+<section class="section" id="overview">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="sec-no">01 / 项目概况</p>
+      <h2>把地下停车空间<br />变成可调度的城市储能节点</h2>
+      <p class="sec-lead">
+        面向城市核心区「停车难」与电网「调峰难」两重压力，设计一套把地下立体车库、V2G 双向充放电、
+        固定储能与智能调度放进同一个设计边界的系统。交付的不是一批充电桩或一套车库设备，
+        而是可运营的系统：设计方法、设备组合、软件平台、收益规则与现场运维。
+      </p>
+    </div>
+
+    <!-- ---------- 01.1 项目一览 ---------- -->
+    <div class="subhead reveal">
+      <p class="sub-no">01.1</p>
+      <h3>项目一览</h3>
+    </div>
+
+    <div class="intro reveal">
+      <dl class="intro-info">
+        <div><dt>项目全称</dt><dd>基于 V2G 技术的城市核心区地下立体停车与储能调峰系统设计</dd></div>
+        <div><dt>承担单位</dt><dd>中南大学 资源与安全工程学院 · 城市地下空间工程</dd></div>
+        <div><dt>项目级别</dt><dd>省级大学生创新训练项目</dd></div>
+        <div><dt>项目周期</dt><dd>2026 年 4 月 — 2027 年 4 月（12 个月）</dd></div>
+        <div><dt>项目经费</dt><dd>5,000 元（学生科研经费，非工程建设投资）</dd></div>
+        <div><dt>当前节点</dt><dd>2026 年 12 月 · 项目周期第 8 个月</dd></div>
+      </dl>
+
+      <ul class="pressure">
+        <li>
+          <b>空间</b>
+          <span>核心区地价高、拆迁难，地面车位与公共空间直接竞争；普通立体车库又与能源系统彼此割裂。</span>
+        </li>
+        <li>
+          <b>电力</b>
+          <span>充电负荷压在晚高峰；只加桩会加剧峰值，只建储能又缺少稳定的用户与场景。</span>
+        </li>
+        <li>
+          <b>用户</b>
+          <span>怕放电伤电池、怕取车电量不够、怕收益算不清——授权与结算不透明，再好的策略也落不了地。</span>
+        </li>
+      </ul>
+    </div>
+
+    <!-- ---------- 01.2 团队 ---------- -->
+    <div class="subhead reveal">
+      <p class="sub-no">01.2</p>
+      <h3>指导教师与项目成员</h3>
+      <p class="sub-note">由地下工程方向教师担任指导，成员按结构、市场、运营、数据四条线分工。</p>
+    </div>
+
+    <div class="advisor reveal">
+      <div class="advisor-avatar" aria-hidden="true">蒋</div>
+      <div class="advisor-main">
+        <p class="advisor-kicker">指导教师</p>
+        <h3>蒋冲 <span class="advisor-title">教授 · 博士生导师</span></h3>
+        <p class="advisor-affil">中南大学 资源与安全工程学院 · 城市地下空间工程</p>
+        <p class="advisor-desc">
+          主要从事岩土工程与地下工程灾害控制的教学与研究，主持和参与国家自然科学基金、
+          湖南省重大科技专项等纵横向项目 30 余项。在本项目中负责地下结构方案与安全性的技术指导，
+          并在研究范围收缩、进度安排与本地调研上提出关键意见。
+        </p>
+        <ul class="advisor-tags">
+          <li>城市地下空间工程</li>
+          <li>地下工程智能建造与灾害防治</li>
+          <li>岩土工程数值计算</li>
+        </ul>
+      </div>
+      <a class="advisor-link" href="http://faculty.csu.edu.cn/jiangchong/zh_CN/index.htm"
+         target="_blank" rel="noopener noreferrer">
+        <span>个人主页</span>
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5L11.5 4.5M11.5 4.5H6.2M11.5 4.5v5.3" /></svg>
+      </a>
+    </div>
+
+    <!-- ★ 加成员：复制一整段 <article class="member"> … </article> -->
+    <div class="team-grid">
+      <article class="member reveal">
+        <div class="avatar">王</div>
+        <h3>王海荣</h3>
+        <p class="member-role">项目负责人 · 结构、机械与统筹</p>
+        <p>总体方案、地下结构设计、车库机械结构与设备布置、三维建模、进度管理与对外沟通。</p>
+      </article>
+      <article class="member reveal" style="--d:.06s">
+        <div class="avatar">汤</div>
+        <h3>汤诗涵</h3>
+        <p class="member-role">用户研究与运营设计</p>
+        <p>用户画像、服务流程、界面原型、运营规则与展示材料。</p>
+      </article>
+      <article class="member reveal" style="--d:.12s">
+        <div class="avatar">杜</div>
+        <h3>杜金纯</h3>
+        <p class="member-role">市场与商务</p>
+        <p>需求调研、客户访谈、商业模式、合作方案与成本测算。</p>
+      </article>
+      <article class="member reveal" style="--d:.18s">
+        <div class="avatar">殷</div>
+        <h3>殷雨欣</h3>
+        <p class="member-role">数据与综合事务</p>
+        <p>资料整理、问卷数据、文献归档、会议记录与成果管理。</p>
+      </article>
+    </div>
+
+    <!-- ---------- 01.3 背景与可行性 ---------- -->
+    <div class="subhead reveal">
+      <p class="sub-no">01.3</p>
+      <h3>背景与可行性分析</h3>
+      <p class="sub-note">
+        新能源汽车的规模爆发，既是电网压力的来源，也是这个项目可调度资源的来源。
+        下面这张图是整条论证链的起点。
+      </p>
+    </div>
+
+    <!-- ★ 产业趋势图：数据源为《新能源汽车产业发展调研报告》，改数字时同步改 SVG 里的值 -->
+    <figure class="trend reveal">
+      <figcaption class="trend-head">
+        <div>
+          <p class="trend-kicker">图 1</p>
+          <h4>中国新能源汽车销量与渗透率（2020—2025）</h4>
+        </div>
+        <ul class="trend-legend">
+          <li><span class="lg-bar"></span>销量（万辆）</li>
+          <li><span class="lg-line"></span>渗透率（%）</li>
+        </ul>
+      </figcaption>
+
+      <div class="trend-plot">
+        <svg viewBox="0 0 720 380" role="img"
+             aria-label="2020 至 2025 年中国新能源汽车销量由 136.7 万辆增长至 1649 万辆，新车渗透率由 5.4% 提升至 47.9%">
+          <defs>
+            <linearGradient id="barGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#b7a3ff" stop-opacity=".92" />
+              <stop offset="100%" stop-color="#8b6bff" stop-opacity=".28" />
+            </linearGradient>
+            <linearGradient id="barGradLast" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#8b6bff" stop-opacity="1" />
+              <stop offset="100%" stop-color="#6244e0" stop-opacity=".45" />
+            </linearGradient>
+            <filter id="dotGlow" x="-160%" y="-160%" width="420%" height="420%">
+              <feGaussianBlur stdDeviation="4" result="b" />
+              <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+            </filter>
+          </defs>
+
+          <!-- 网格与左轴（销量） -->
+          <g class="tc-grid">
+            <line x1="54" y1="318" x2="666" y2="318" />
+            <line x1="54" y1="250.2" x2="666" y2="250.2" />
+            <line x1="54" y1="182.5" x2="666" y2="182.5" />
+            <line x1="54" y1="114.7" x2="666" y2="114.7" />
+            <line x1="54" y1="46.9" x2="666" y2="46.9" />
+          </g>
+          <g class="tc-axis">
+            <text x="42" y="322">0</text>
+            <text x="42" y="254">400</text>
+            <text x="42" y="186">800</text>
+            <text x="42" y="118">1200</text>
+            <text x="42" y="50">1600</text>
+          </g>
+
+          <!-- 销量柱 -->
+          <g class="tc-bars">
+            <rect x="83"  y="294.8" width="44" height="23.2"  rx="4" fill="url(#barGrad)" />
+            <rect x="185" y="258.4" width="44" height="59.6"  rx="4" fill="url(#barGrad)" />
+            <rect x="287" y="201.3" width="44" height="116.7" rx="4" fill="url(#barGrad)" />
+            <rect x="389" y="157.1" width="44" height="160.9" rx="4" fill="url(#barGrad)" />
+            <rect x="491" y="100"   width="44" height="218"   rx="4" fill="url(#barGrad)" />
+            <rect x="593" y="38.7"  width="44" height="279.3" rx="4" fill="url(#barGradLast)" />
+          </g>
+          <g class="tc-barval">
+            <text x="615" y="30.7">1,649.0</text>
+          </g>
+
+          <!-- 渗透率折线 -->
+          <polyline class="tc-line"
+            points="105,289.7 207,247.8 309,184 411,152.5 513,103.8 615,67.2" />
+          <g class="tc-dots" filter="url(#dotGlow)">
+            <circle cx="105" cy="289.7" r="4.2" />
+            <circle cx="207" cy="247.8" r="4.2" />
+            <circle cx="309" cy="184" r="4.2" />
+            <circle cx="411" cy="152.5" r="4.2" />
+            <circle cx="513" cy="103.8" r="4.2" />
+            <circle cx="615" cy="67.2" r="5" />
+          </g>
+          <g class="tc-lineval">
+            <text x="105" y="275.7">5.4%</text>
+            <text x="207" y="233.8">13.4%</text>
+            <text x="309" y="170">25.6%</text>
+            <text x="411" y="138.5">31.6%</text>
+            <text x="513" y="89.8">40.9%</text>
+            <text x="582" y="61" text-anchor="end">47.9%</text>
+          </g>
+
+          <!-- 年份 -->
+          <g class="tc-years">
+            <text x="105" y="342">2020</text>
+            <text x="207" y="342">2021</text>
+            <text x="309" y="342">2022</text>
+            <text x="411" y="342">2023</text>
+            <text x="513" y="342">2024</text>
+            <text x="615" y="342">2025</text>
+          </g>
+        </svg>
+      </div>
+
+      <p class="trend-note">
+        五年销量增长约 <b>11 倍</b>，年均复合增速约 64%；渗透率提升 42.5 个百分点，2025 年国内销量口径已达 50.8%。
+        数据来源：中汽协、工信部、乘联分会、公安部（详见《新能源汽车产业发展调研报告》）。
+      </p>
+    </figure>
+
+    <div class="data-strip reveal">
+      <article>
+        <span class="ds-num">4,397 <i>万辆</i></span>
+        <p>2025 年末全国新能源汽车保有量，占汽车总量 12.01%。这是 V2G 可调度资源的存量基数。</p>
+      </article>
+      <article>
+        <span class="ds-num">9 <i>城 / 30 项</i></span>
+        <p>首批车网互动规模化应用试点。政策已从单点示范转向规模化应用，收益机制有制度基础。</p>
+      </article>
+      <article>
+        <span class="ds-num">5,000 <i>万 kW</i></span>
+        <p>2030 年车网互动聚合可调规模目标，较原规划 1,000 万 kW 增长 4 倍。</p>
+      </article>
+    </div>
+
+    <div class="std-block reveal">
+      <p class="std-cap">项目报告 · 完整版</p>
+      <div class="std-row std-row--list">
+        <div class="std">
+          <a class="std-tag" href="assets/reports/nev-industry-survey.pdf" target="_blank" rel="noopener noreferrer"
+             title="打开《新能源汽车产业发展调研报告》全文（PDF）">新能源汽车产业发展调研报告<span class="std-pdf">PDF</span></a>
+          <p>新能源汽车产业发展调研报告，含长沙市模拟案例数据模块，是本节保有量与渗透率趋势的数据来源。</p>
+        </div>
+      </div>
+    </div>
+
+    <p class="feas-lead reveal">从四个维度看，这个项目现在做的时机是成立的：</p>
+
+    <div class="feas">
+      <article class="feas-item reveal">
+        <span class="feas-no">F1 · 市场</span>
+        <h4>资源池正在成型</h4>
+        <p>保有量 4,397 万辆、渗透率迈向 70%+，长沙停车缺口约 131 万个。核心区「新能源车 + 长时停放」的组合已成为常态，车位侧的可调容量不再是小样本。</p>
+      </article>
+      <article class="feas-item reveal" style="--d:.06s">
+        <span class="feas-no">F2 · 政策</span>
+        <h4>价差与机制都已落地</h4>
+        <p>湖南分时电价峰 : 平 : 谷 = 1.6 : 1.0 : 0.4，2026 年建立电网侧独立储能容量电价机制；望城台区 V2G 试点实测放电收益 0.7—0.9 元/kWh。</p>
+      </article>
+      <article class="feas-item reveal" style="--d:.12s">
+        <span class="feas-no">F3 · 技术</span>
+        <h4>设备不再是瓶颈</h4>
+        <p>双向桩已量产（7 / 20 / 22 kW 三档），GB/T 46148—2025 与 GB/T 18487.4—2025 两个新国标已实施，ISO 15118 提供车桩通信基础。</p>
+      </article>
+      <article class="feas-item reveal" style="--d:.18s">
+        <span class="feas-no">F4 · 团队</span>
+        <h4>专业对口，缺口可控</h4>
+        <p>城地专业覆盖结构与地下空间；已有 CAD 参数化模型、三维装配模型与 7,600 字设备调研。电气与算法短板以跨专业合作补齐。</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     02 方案论证
+     2.1 选址分析 · 2.2 三维模型选型 · 2.3 V2G 设备调研
+     ========================================================= -->
+<section class="section section-alt" id="scheme">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="sec-no">02 / 方案论证</p>
+      <h2>选址、形态、设备<br />三件事都要有依据</h2>
+      <p class="sec-lead">
+        方案不是先有结论再找理由。这一节把三个前置判断摊开：为什么落在这座城市的这个商圈、
+        为什么选圆筒而不是方盒、为什么在这七款设备里圈定两条功率路线。
+      </p>
+    </div>
+
+    <!-- ---------- 02.1 选址分析 ---------- -->
+    <div class="subhead reveal">
+      <p class="sub-no">02.1</p>
+      <h3>选址分析</h3>
+      <p class="sub-note">长沙的供需缺口是选址的第一层依据，候选场景的适配度是第二层。</p>
+    </div>
+
+    <ul class="city-stats reveal">
+      <li><b>423.6</b><i>万辆</i><span>机动车保有量（2025 年底）</span></li>
+      <li><b>292.4</b><i>万个</i><span>停车泊位总数</span></li>
+      <li><b>131</b><i>万个</i><span>推算停车缺口</span></li>
+      <li><b>162</b><i>万辆</i><span>工作日日均活跃车</span></li>
+      <li><b>15</b><i>万个/年</i><span>过去 5 年年均新增车位，低于年均净增机动车 20 余万辆</span></li>
+    </ul>
+
+    <div class="site-grid">
+      <article class="site-card is-pick reveal">
+        <span class="site-rank">首选</span>
+        <h4>五一广场 / 黄兴广场</h4>
+        <p class="site-type">核心商圈 · 天心区五一商圈</p>
+        <ul class="site-facts">
+          <li>商圈 66 处面向社会停车场仍供不应求</li>
+          <li>首小时 10—20 元，24 h 封顶 30—100 元</li>
+          <li>车流密集、停放时长集中，V2G 车占比高</li>
+        </ul>
+        <p class="site-fit">适配度高 · 收益最好；代价是地价与地下空间约束最强，需要精细的车流组织。</p>
+      </article>
+
+      <article class="site-card reveal" style="--d:.06s">
+        <span class="site-rank">对照</span>
+        <h4>湘雅医院 / 省人民医院</h4>
+        <p class="site-type">三甲医院</p>
+        <ul class="site-facts">
+          <li>就医停车「一位难求」，45 分钟内免费便民车位</li>
+          <li>停放时长 1—4 h，周转稳定</li>
+          <li>停放时段与晚高峰高度重叠</li>
+        </ul>
+        <p class="site-fit">适配度高 · 需求刚性最强，用于敏感性分析的对照情景。</p>
+      </article>
+
+      <article class="site-card reveal" style="--d:.12s">
+        <span class="site-rank">备选</span>
+        <h4>大型商场 / 商务区</h4>
+        <p class="site-type">商业办公</p>
+        <ul class="site-facts">
+          <li>白天停放为主，夜间空置</li>
+          <li>与午间低谷电价窗口（12—14 时）契合</li>
+          <li>适合「午间充电 + 晚高峰放电」策略</li>
+        </ul>
+        <p class="site-fit">适配度中高 · 收益弹性大，但需与商业运营方深度绑定。</p>
+      </article>
+    </div>
+
+    <p class="callout reveal">
+      <b>选址结论：</b>示范站锁定五一广场核心区，以高停车收益与高新能源车占比支撑 V2G 可调容量；
+      湘雅医院作为对照情景，用于检验方案在「需求刚性、停放时段集中」场景下的鲁棒性。
+    </p>
+
+    <div class="std-block reveal">
+      <p class="std-cap">参考依据 · 国家标准</p>
+      <div class="std-row std-row--list">
+        <div class="std">
+          <a class="std-tag" href="assets/std/GBT-51358-2019.pdf" target="_blank" rel="noopener noreferrer"
+             title="打开 GB/T 51358—2019 全文（PDF）">GB/T 51358—2019<span class="std-pdf">PDF</span></a>
+          <p>城市地下空间规划标准。地下空间分浅层（0—−15 m）、次浅层（−15—−30 m）等四层，停车设施归 UG-S5 类，是选址的规划层级依据。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ---------- 02.2 三维模型选型 ---------- -->
+    <div class="subhead reveal">
+      <p class="sub-no">02.2</p>
+      <h3>三维模型的选型分析</h3>
+      <p class="sub-note">
+        核心区地下空间的机会成本极高，形态的第一目标是「用最少的占地面积装最多的车位」，
+        同时保证车辆能正向驶入驶出。
+      </p>
+    </div>
+
+    <div class="form-grid">
+      <article class="form-card reveal">
+        <span class="form-tag">方案 A</span>
+        <h4>立方体</h4>
+        <p>四角空间难以布置有效车位，周长利用率低；车辆需直角转向，回转半径大，对通道宽度要求高。</p>
+        <p class="form-verdict">不采用</p>
+      </article>
+      <article class="form-card reveal" style="--d:.06s">
+        <span class="form-tag">方案 B</span>
+        <h4>三棱柱</h4>
+        <p>锐角区域无法布置标准车位，圆心偏移导致回转轨迹不均；结构与围护的受力不对称。</p>
+        <p class="form-verdict">不采用</p>
+      </article>
+      <article class="form-card is-pick reveal" style="--d:.12s">
+        <span class="form-tag">方案 C · 选定</span>
+        <h4>圆筒式</h4>
+        <p>车位沿圆周 18° 均布，每层刚好 20 位；绕心回转半径最小，配合回转盘可实现正向驶出；围护结构受力均匀。</p>
+        <p class="form-verdict">选定</p>
+      </article>
+    </div>
+
+    <div class="spec-wrap reveal">
+      <table class="dtable spec-table">
+        <caption>圆筒式车库主要设计参数（CAD 参数化真源 + 展示模型量测）</caption>
+        <tbody>
+          <tr><th>平面形态</th><td>圆筒式，车位 18° 均布</td></tr>
+          <tr><th>结构直径</th><td>32 m（CAD 参数化真源）</td></tr>
+          <tr><th>展示外径</th><td>34.8 m（含围护墙、竖向桥架与壁柱）</td></tr>
+          <tr><th>地下深度</th><td>52 m</td></tr>
+          <tr><th>层数 / 每层车位</th><td>20 层 / 20 位，合计 400 位</td></tr>
+          <tr><th>层高 / 楼板 / 净空</th><td>2.5 m / 0.28 m / 2.04 m</td></tr>
+          <tr><th>升降机</th><td>10 台（CAD）/ 8 台轿厢（展示模型）</td></tr>
+          <tr><th>载车板</th><td>5.5 × 2.3 × 0.12 m，外缘 r = 15.14 m</td></tr>
+          <tr><th>车高适配</th><td>1.45 m 普通轿车 / 1.72 m SUV / 1.85 m 大型车</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="caveat reveal">
+      <b>层高的来由：</b>2.5 m 层高、2.04 m 净空不是拍脑袋，是规范最小净高与大型车通过性的折中。
+      初版模型层高 2.2 m、净空 1.72 m，1.9 m 的车会穿板，因此整体抬到 2.5 m。
+    </p>
+
+    <h4 class="mini-title reveal">四个工程难点与验证方式</h4>
+    <div class="pin-grid">
+      <article class="pin reveal">
+        <h5>核心区深基坑</h5>
+        <p>地下连续墙 / 沉井 / 装配式钢箱混凝土组合结构，按地质条件比选。</p>
+        <p class="pin-check">验证：地勘、有限元受力分析、施工阶段模拟</p>
+      </article>
+      <article class="pin reveal" style="--d:.05s">
+        <h5>机械存取效率</h5>
+        <p>优化电梯数量、载车板布局、回转盘位置与调度逻辑。</p>
+        <p class="pin-check">验证：离散事件仿真、存取时间分布</p>
+      </article>
+      <article class="pin reveal" style="--d:.1s">
+        <h5>地下消防</h5>
+        <p>分区疏散、机械排烟、自动报警、消防联锁、充电区独立监测。</p>
+        <p class="pin-check">验证：规范校核、烟气流场模拟、设备联调</p>
+      </article>
+      <article class="pin reveal" style="--d:.15s">
+        <h5>设备维护</h5>
+        <p>检修通道、吊装口、管线空间、模块替换路径。</p>
+        <p class="pin-check">验证：BIM 碰撞检查、运维演练</p>
+      </article>
+    </div>
+
+    <p class="caveat reveal">
+      结构方案处于设计验证阶段。正式建设前须由具备资质的单位完成地勘、结构计算、施工图审查、
+      基坑专项论证与消防专项设计。
+    </p>
+
+    <!-- ---------- 02.3 V2G 设备调研 ---------- -->
+    <div class="subhead reveal">
+      <p class="sub-no">02.3</p>
+      <h3>V2G 设备市场调研</h3>
+      <p class="sub-note">
+        调研覆盖 7 款在售双向充放电设备，结论是两条功率路线：20 kW 一体式直流用于示范站首层，
+        7 kW 直流慢充用于规模化复制降本。
+      </p>
+    </div>
+
+    <div class="spec-wrap reveal">
+      <table class="dtable dev-table">
+        <caption>7 款双向充放电设备对比（价格与参数来自厂商公开报价与行业集采）</caption>
+        <thead>
+          <tr><th>机型</th><th>功率</th><th>参考价格</th><th>关键参数</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th>特来电 TCDZ-DC1000/20-KGT</th>
+            <td>20 kW 一体式直流双向</td>
+            <td>16,999 / 17,999 元</td>
+            <td>535×265×700 mm，≤43 kg，IP54，DC 200—950 V / 0—50 A，枪线 5 m，13 重防护</td>
+          </tr>
+          <tr>
+            <th>蔚来 20 kW V2G</th>
+            <td>20 kW</td>
+            <td>16,800 元</td>
+            <td>家用 / 园区场景</td>
+          </tr>
+          <tr>
+            <th>重庆 2026 集采 7 kW V2G</th>
+            <td>7 kW 直流慢充</td>
+            <td>4,500 元</td>
+            <td>一级集采价格锚点</td>
+          </tr>
+          <tr>
+            <th>永联 YLNXG</th>
+            <td>22—200 kW</td>
+            <td>—</td>
+            <td>商用大功率路线</td>
+          </tr>
+          <tr>
+            <th>奥特迅</th>
+            <td>30—150 kW</td>
+            <td>60 kW 中标 8.21 万元</td>
+            <td>公共快充路线</td>
+          </tr>
+          <tr>
+            <th>Wallbox Quasar 2</th>
+            <td>12 kW</td>
+            <td>£6,100</td>
+            <td>海外家用</td>
+          </tr>
+          <tr>
+            <th>Fermata FE-15 / FE-20</th>
+            <td>15 / 20 kW</td>
+            <td>—</td>
+            <td>UL 9741 认证</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="cost-grid">
+      <article class="cost reveal">
+        <span class="cost-no">造价参照 01</span>
+        <p class="cost-num">108,791 <i>元 / 2 车位</i></p>
+        <p>广州燕岭 60 kW V2G 双枪 EPC。设备占 75.5%，施工约 1.3 万元/枪。</p>
+      </article>
+      <article class="cost reveal" style="--d:.06s">
+        <span class="cost-no">造价参照 02</span>
+        <p class="cost-num">366,677 <i>元</i></p>
+        <p>中科院广州能源所 3×30 kW + 3×7 kW 含配电改造，配套占比近 80%。</p>
+      </article>
+      <article class="cost reveal" style="--d:.12s">
+        <span class="cost-no">100 桩方案（400 车位 25% 覆盖）</span>
+        <p class="cost-num">145—440 <i>万元</i></p>
+        <p>7 kW 路线 145—255 万元；20 kW 路线 350—440 万元。</p>
+      </article>
+    </div>
+
+    <div class="std-block reveal">
+      <p class="std-cap">参考依据 · 国家标准</p>
+      <div class="std-row std-row--list">
+        <div class="std">
+          <a class="std-tag" href="assets/std/GBT-46148-2025.pdf" target="_blank" rel="noopener noreferrer"
+             title="打开 GB/T 46148—2025 全文（PDF）">GB/T 46148—2025<span class="std-pdf">PDF</span></a>
+          <p>并网型直流 / 交流双向设备，2026-03-01 实施。</p>
+        </div>
+        <div class="std">
+          <a class="std-tag" href="assets/std/GBT-18487.4-2025.pdf" target="_blank" rel="noopener noreferrer"
+             title="打开 GB/T 18487.4—2025 全文（PDF）">GB/T 18487.4—2025<span class="std-pdf">PDF</span></a>
+          <p>车辆对外放电，2025-11-01 实施。</p>
+        </div>
+        <div class="std">
+          <a class="std-tag" href="assets/std/GBT-51313-2018.pdf" target="_blank" rel="noopener noreferrer"
+             title="打开 GB/T 51313—2018 全文（PDF）">GB/T 51313—2018<span class="std-pdf">PDF</span></a>
+          <p>电动汽车分散充电设施工程技术标准。地下车库充电区宜设首层、不应布置在地下四层及以下，单个防火单元 ≤1,000 ㎡。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="std-block reveal">
+      <p class="std-cap">项目报告 · 完整版</p>
+      <div class="std-row std-row--list">
+        <div class="std">
+          <a class="std-tag" href="assets/reports/v2g-device-survey.pdf" target="_blank" rel="noopener noreferrer"
+             title="打开《V2G 设备市场调研报告》全文（PDF）">V2G 设备市场调研报告<span class="std-pdf">PDF</span></a>
+          <p>7 款双向充放电设备的选型、造价与合规调研全文，本节对比表与造价参照的完整依据。</p>
+        </div>
+      </div>
+    </div>
+
+    <p class="callout reveal">
+      <b>选型结论：</b>示范站首层按 4—6 台 20 kW 一体式直流双向落地，兼顾演示效果与占地；
+      规模化复制走 7 kW 直流慢充路线，把单桩成本压到 4,500 元级。
+      功率分档统一表述为「7 kW 交流慢充 / 20 kW 一体式直流双向 / 22 kW 大功率」。
+    </p>
+  </div>
+</section>
+
+<!-- =========================================================
+     03 落地设计
+     3.1 场地落位 · 3.2 三维模型 · 3.3 算法体系（预留）
+     ========================================================= -->
+<section class="section" id="implementation">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="sec-no">03 / 落地设计</p>
+      <h2>落在五一广场<br />从街区一路做到车位</h2>
+      <p class="sec-lead">
+        一个圆筒加一批桩只是概念。落到一块真实地块上，必须回答三件事：摆在哪、车怎么进、电怎么调。
+        前两个问题在本节给出具体方案，第三个问题由一套正在构建的算法体系承接。
+      </p>
+    </div>
+
+    <!-- ---------- 03.1 场地落位 ---------- -->
+    <div class="subhead reveal">
+      <p class="sub-no">03.1</p>
+      <h3>场地落位：长沙五一广场 IFS 地块</h3>
+      <p class="sub-note">本项目定位是新增 / 示范 V2G 调峰车库，不是 IFS 的配套车位。</p>
+    </div>
+
+    <dl class="site-facts-grid reveal">
+      <div><dt>地块位置</dt><dd>五一大道 / 解放西路 / 黄兴中路 / 蔡锷中路围合</dd></div>
+      <div><dt>地块面积</dt><dd>7.44 万 ㎡</dd></div>
+      <div><dt>总建筑面积</dt><dd>约 102 万 ㎡</dd></div>
+      <div><dt>塔楼</dt><dd>T1 主塔 452 m / 93—94 层；T2 副塔 308 m / 63 层</dd></div>
+      <div><dt>裙楼</dt><dd>地下 2 层 + 地上 7 层，约 25 万 ㎡ 商业</dd></div>
+      <div><dt>既有地下车位</dt><dd>地下 5 层，B3—B5 约 2,700 车位</dd></div>
+      <div><dt>轨道接驳</dt><dd>地铁 1 / 2 号线五一广场站</dd></div>
+      <div><dt>落位方式</dt><dd>新增独立圆筒式车库，与既有地下室脱开，避免影响主体结构</dd></div>
+    </dl>
+
+    <div class="std-block reveal">
+      <p class="std-cap">参考依据 · 国家标准</p>
+      <div class="std-row std-row--list">
+        <div class="std">
+          <a class="std-tag" href="assets/std/GB-50108-2008.pdf" target="_blank" rel="noopener noreferrer"
+             title="打开 GB 50108—2008 全文（PDF）">GB 50108—2008<span class="std-pdf">PDF</span></a>
+          <p>地下工程防水技术规范。埋深 −52 m、地下水位以上仍需设防：防水等级分四级，设备与电气集中部位按一级（不允许渗水、结构表面无湿渍）设防；坡道、风井、出入口应有防倒灌措施。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ---------- 03.2 三维模型 ---------- -->
+    <div class="subhead reveal">
+      <p class="sub-no">03.2</p>
+      <h3>三维模型</h3>
+      <p class="sub-note">
+        三个版本可以切换：<b>圆筒版</b>看车库本体，剖切面朝向镜头，能数清 20 层载车板；
+        顶板做成屋顶花园，剖切楔口朝向背离双塔的西北侧，车辆进出的门厅与双车道落在靠双塔的南侧，
+        由一条喇叭口匝道接上五一大道，20 组充电桩统一贴外墙布置在车位后端；
+        <b>IFS 场地版</b>把车库放进五一广场绿地，双塔落在东南街区，路口剖开一块，
+        两条线沿五一大道、黄兴中路剖开到底，长度与道路一样，中间是五一广场换乘站——
+        车库外壁到 1 号线隧道结构净距约 63 m，两条线从车库下方穿过的情况并不存在；<b>IFS 场地版</b>可点「隐藏地面」隐去城市地表与路面车辆，看清被遮住的圆筒主体与地铁剖切坑；<b>圆筒版</b>与<b>充电桩版</b>都可以点「爆炸视图」：圆筒版按部件炸开并用中文标出 19 个组成部分（地面树池与绿篱统一归为「绿化」，每层重复的构件只标一处），充电桩版则把柜体逐件拆开。
+      </p>
+    </div>
+
+    <div class="viewer reveal" id="viewer">
+      <div class="viewer-canvas" id="viewerCanvas"></div>
+
+      <div class="viewer-explode" id="explodeLayer" aria-hidden="true">
+        <svg class="el-lines" id="explodeLines" xmlns="http://www.w3.org/2000/svg"></svg>
+        <div class="el-labels" id="explodeLabels"></div>
+      </div>
+
+      <div class="viewer-tag"><span class="vt-dot"></span><span id="viewerTagText">圆筒式车库 · 20 层 · 400 位</span></div>
+
+      <div class="viewer-models" role="group" aria-label="模型版本">
+        <button type="button" class="mbtn is-on" data-model="cylinder" aria-pressed="true">圆筒版</button>
+        <button type="button" class="mbtn" data-model="ifs" aria-pressed="false">IFS 场地版</button>
+        <button type="button" class="mbtn" data-model="pile" aria-pressed="false">充电桩</button>
+      </div>
+
+      <div class="viewer-loading" id="viewerLoading">
+        <span class="vl-text" id="vlText">正在载入模型…</span>
+        <span class="vl-bar"><i id="vlFill"></i></span>
+      </div>
+
+      <div class="viewer-error" id="viewerError" hidden>
+        <p>当前浏览器没能启动 3D 渲染（可能是关闭了硬件加速）。<br />
+          可以 <a href="assets/models/garage.glb" download>下载模型文件</a>，或用 Chrome / Edge 打开本页再试。</p>
+      </div>
+
+      <div class="viewer-hud">
+        <div class="viewer-tools">
+          <button type="button" class="vbtn vbtn-explode" data-action="explode" aria-pressed="false" hidden>爆炸视图</button>
+          <button type="button" class="vbtn vbtn-ground" data-action="ground" aria-pressed="false" hidden>隐藏地面</button>
+          <button type="button" class="vbtn is-on" data-action="rotate">自动旋转</button>
+          <button type="button" class="vbtn" data-action="reset">重置视角</button>
+          <button type="button" class="vbtn" data-action="full">全屏</button>
+        </div>
+        <p class="viewer-hint">拖拽旋转 · 滚轮缩放</p>
+      </div>
+    </div>
+
+    <ul class="model-facts reveal">
+      <li><b id="fact1v">34.8</b><span id="fact1k">米 · 外径</span></li>
+      <li><b id="fact2v">52</b><span id="fact2k">米 · 地下深度</span></li>
+      <li><b id="fact3v">20</b><span id="fact3k">层车位</span></li>
+      <li><b id="factTris">104,724</b><span id="factTrisCap">三角面 · 34 种材质</span></li>
+    </ul>
+
+    <p class="model-note reveal" id="modelNote">
+      模型由 CAD / 3ds Max 几何转换而来，用于方案展示与空间关系核验，不作为施工依据。
+    </p>
+
+    <div class="std-block reveal">
+      <p class="std-cap">建模依据 · 国家标准</p>
+      <div class="std-row std-row--list">
+        <div class="std">
+          <a class="std-tag" href="assets/std/JGJ-100-2015.pdf" target="_blank" rel="noopener noreferrer"
+             title="打开 JGJ 100—2015 全文（PDF）">JGJ 100—2015<span class="std-pdf">PDF</span></a>
+          <p>车库建筑设计规范。层高与柱网的直接来源：升降横移二层 3.50—3.65 m、三层 5.65—5.90 m，通车道 ≥5.8 m，设备运行空间内不得穿越无关管线。</p>
+        </div>
+        <div class="std">
+          <a class="std-tag" href="assets/std/GB-50067-2014.pdf" target="_blank" rel="noopener noreferrer"
+             title="打开 GB 50067—2014 全文（PDF）">GB 50067—2014<span class="std-pdf">PDF</span></a>
+          <p>汽车库、修车库、停车场设计防火规范。地下防火分区 2,000 ㎡，机械库（有车道有人）减 35% 至 1,300 ㎡；疏散坡道单车道 ≥3.0 m、双车道 ≥5.5 m。</p>
+        </div>
+        <div class="std">
+          <a class="std-tag" href="assets/std/GB-50038-2005.pdf" target="_blank" rel="noopener noreferrer"
+             title="打开 GB 50038—2005 全文（PDF）">GB 50038—2005<span class="std-pdf">PDF</span></a>
+          <p>人民防空地下室设计规范。平战结合的柱网约束：防护单元 ≤2,000 ㎡、抗爆单元 ≤500 ㎡，防护密闭隔墙 200—250 mm 直接占用柱距。</p>
+        </div>
+        <div class="std">
+          <a class="std-tag" href="assets/std/GB-50016-2014-2018.pdf" target="_blank" rel="noopener noreferrer"
+             title="打开 GB 50016—2014（2018 年版）全文（PDF）">GB 50016—2014<span class="std-pdf">PDF</span></a>
+          <p>建筑设计防火规范（2018 年版）。埋深 &gt;10 m 且总面积 &gt;3,000 ㎡ 的地下建筑应设消防电梯、前室 ≥6.0 ㎡，决定核心筒的位置与尺寸。</p>
+        </div>
+        <div class="std">
+          <a class="std-tag" href="assets/std/GB-50352-2019.pdf" target="_blank" rel="noopener noreferrer"
+             title="打开 GB 50352—2019 全文（PDF）">GB 50352—2019<span class="std-pdf">PDF</span></a>
+          <p>民用建筑设计统一标准。层高与净高的计算口径：净高算至吊顶或管道底面，人员活动最低处 ≥2.0 m。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="std-block reveal">
+      <p class="std-cap">项目报告 · 完整版</p>
+      <div class="std-row std-row--list">
+        <div class="std">
+          <a class="std-tag" href="assets/reports/v2g-3d-modeling.pdf" target="_blank" rel="noopener noreferrer"
+             title="打开《三维模型建模技术报告》全文（PDF）">三维模型建模技术报告<span class="std-pdf">PDF</span></a>
+          <p>圆筒式车库、IFS 场地与充电桩三个展示模型的建模过程与依据，配合下方查看器对照阅读。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ---------- 03.3 算法体系（预留） ---------- -->
+    <div class="subhead reveal">
+      <p class="sub-no">03.3</p>
+      <h3>算法体系与测算平台</h3>
+      <p class="sub-note">
+        调度不追求放电量最大，而是在停车便利、用户收益、电池健康与调度风险之间求平衡。
+        目标是让用户愿意长期参与，而不是被一次性激励透支电池。下面先给出体系，再给出可运行的版本。
+      </p>
+    </div>
+
+    <div class="algo reveal">
+      <div class="algo-top">
+        <div class="algo-left">
+          <p class="algo-kicker">目标函数</p>
+          <p class="algo-formula">max U = αP + βR − γD − λC</p>
+          <p class="algo-key">P 停车便利　R 经济收益　D 电池健康损耗　C 违约或调度风险</p>
+          <p class="algo-note">权重 α / β / γ / λ 需用本地停车与电价数据标定，现阶段取经验初值。</p>
+        </div>
+
+        <div class="algo-right">
+          <p class="algo-kicker">三类约束</p>
+          <ul class="algo-cons">
+            <li><b>用户</b>SOC 不低于预设下限；离场达到目标电量；功率不超额定；仅预约时段参与；授权可撤回</li>
+            <li><b>电池</b>温度与 SOC 区间、循环次数与 C 率受控、SOH 成本入模、异常立即退出</li>
+            <li><b>系统</b>变压器容量、桩功率、储能 SOC、消防状态、设备可用、电网指令、效率与线损</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="algo-mid">
+        <div class="algo-table-wrap">
+          <table class="dtable algo-table">
+            <thead>
+              <tr><th>时间尺度</th><th>任务</th><th>输入</th><th>输出</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th>日前</th>
+                <td>预测次日停车、充电、光伏与电价，安排储能窗口</td>
+                <td>历史停车、天气、电价、检修计划</td>
+                <td>日前能量计划与备用容量</td>
+              </tr>
+              <tr>
+                <th>日内</th>
+                <td>按实际到达与 SOC 滚动修正</td>
+                <td>实时 SOC、负荷、电价、响应指令</td>
+                <td>15 分钟滚动曲线</td>
+              </tr>
+              <tr>
+                <th>实时</th>
+                <td>处理突发负荷、告警、提前离场</td>
+                <td>桩端遥测、BMS、消防、行程</td>
+                <td>秒至分钟级保护与调节</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="algo-prio">
+        <p class="prio-kicker">站内优先级 · 不可被收益覆盖</p>
+        <ol class="prio-chain">
+          <li>用户行程与电池安全<span>最高，任何调度不得越过</span></li>
+          <li>光伏优先消纳<span>有出力先自用</span></li>
+          <li>固定储能缓冲<span>吸收瞬时冲击</span></li>
+          <li>V2G 聚合响应<span>有余量才上报</span></li>
+        </ol>
+      </div>
+
+      <!-- ★★★ 算法预留区：以下 4 个 slot 是占位，算法完成后逐块替换 ★★★
+           替换方式：把 <p class="slot-hold">…</p> 换成真实图表 / 公式 / 表格，
+           并把 <span class="slot-tag">待补充</span> 改成实际状态。 -->
+      <div class="algo-slots">
+        <p class="algo-slots-title">落地情况 · 三块已实现，一块待补</p>
+        <div class="slot-grid">
+          <article class="slot is-done" data-calc-tab="invest" role="button" tabindex="0"
+                   aria-label="跳转到下方测算平台的建设投资与回本页签">
+            <span class="slot-tag is-done">模块 A</span>
+            <h5>建设投资与回本</h5>
+            <p class="slot-desc">土地、建安、充电与配电、其他费五段估算，输出总投资、年度现金流、静态 / 动态回收期与 IRR。</p>
+            <p class="slot-hold">前往页签 1 <span class="slot-arrow" aria-hidden="true">→</span></p>
+          </article>
+          <article class="slot is-done" data-calc-tab="user" role="button" tabindex="0"
+                   aria-label="跳转到下方测算平台的车主充放电与停车结算页签">
+            <span class="slot-tag is-done">模块 B</span>
+            <h5>车主充放电与结算</h5>
+            <p class="slot-desc">以 15 分钟为粒度做动态规划求解，叠加停车计费，得出抵扣后的实付或返还金额。</p>
+            <p class="slot-hold">前往页签 2 <span class="slot-arrow" aria-hidden="true">→</span></p>
+          </article>
+          <article class="slot is-done" data-calc-tab="model" role="button" tabindex="0"
+                   aria-label="跳转到下方测算平台的模型、公式与参数来源页签">
+            <span class="slot-tag is-done">模型文档</span>
+            <h5>公式与参数来源</h5>
+            <p class="slot-desc">七个部分的推导、递推方程与反事实结算口径，每个参数都标注出处。</p>
+            <p class="slot-hold">前往页签 3 <span class="slot-arrow" aria-hidden="true">→</span></p>
+          </article>
+          <article class="slot">
+            <span class="slot-tag">待补充</span>
+            <h5>站内功率分配策略</h5>
+            <p class="slot-desc">变压器容量、桩功率、储能 SOC 三者的站级分配算法，目前只在同时率取值中部分体现。</p>
+            <p class="slot-hold">此处预留：分配逻辑图 + 约束表</p>
+          </article>
+        </div>
+        <p class="algo-slots-note">
+          前三个已在下方平台中实现并可交互；第四项随储能容量确定后补齐。
+        </p>
+      </div>
+    </div>
+
+    <div class="std-block reveal">
+      <p class="std-cap">项目报告 · 完整版</p>
+      <div class="std-row std-row--list">
+        <div class="std">
+          <a class="std-tag" href="assets/reports/v2g-investment-algorithm.pdf" target="_blank" rel="noopener noreferrer"
+             title="打开《V2G 项目投资与收益算法设计报告》全文（PDF）">V2G 项目投资与收益算法设计报告<span class="std-pdf">PDF</span></a>
+          <p>投资测算与收益结算算法的完整推导与参数来源，本页目标函数与约束体系的详细版。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ★ 测算平台：独立文件在 assets/calc/v2g-calc.html，改算法只改那一个文件 -->
+    <div class="calc-block reveal">
+      <div class="calc-head">
+        <div class="calc-head-main">
+          <p class="calc-kicker">可运行的版本</p>
+          <h3>模型不是纸上公式，参数可以当场改</h3>
+          <p class="calc-lead">
+            下面这套平台把上面的模型做成了可交互的版本，三个页签对应三件事：
+            <b>建设投资与回本</b>（造价构成、累计现金流、回收期、敏感性）、
+            <b>车主充放电与停车结算</b>（15 分钟粒度调度与账单）、
+            <b>模型、公式与参数来源</b>。
+            把「车库形式」切到机械式竖井、车位数设为 400，即是本项目示范站的口径。
+          </p>
+        </div>
+        <a class="calc-open" href="assets/calc/v2g-calc.html" target="_blank" rel="noopener noreferrer">
+          独立打开
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5L11.5 4.5M11.5 4.5H6.2M11.5 4.5v5.3"/></svg>
+        </a>
+      </div>
+
+      <div class="calc-frame">
+        <iframe id="calcFrame" src="assets/calc/v2g-calc.html?embed=1"
+                title="V2G 地下停车项目投资与收益测算平台"></iframe>
+      </div>
+
+      <p class="calc-note">
+        所有数值随参数实时重算，计算口径与参数出处见平台第三个页签。
+        测算结果用于方案比选与量级判断，不作为决算依据。
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     04 工作计划
+     4.1 现阶段进度 · 4.2 下阶段计划 · 4.3 尚待解决问题 · 4.4 经费
+     ========================================================= -->
+<section class="section section-alt" id="plan">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="sec-no">04 / 工作计划</p>
+      <h2>现在到哪一步<br />接下来做什么、还差什么</h2>
+      <p class="sec-lead">
+        这一节把已完成、进行中、待启动三档摊开，把尚未闭环的问题写清楚，
+        再给出下阶段的节点与经费安排。
+      </p>
+    </div>
+
+    <!-- ---------- 04.1 现阶段进度 ---------- -->
+    <div class="subhead reveal">
+      <p class="sub-no">04.1</p>
+      <h3>现阶段进度</h3>
+    </div>
+
+    <div class="progress-grid">
+      <article class="progress-col is-done reveal">
+        <div class="pg-head"><span class="chip chip-done">已完成</span><b>7 项</b></div>
+        <ul>
+          <li>圆筒式车库参数化方案（STEP 1,535 实体）</li>
+          <li>工程图视图 A01—A10 共 10 张，校验 PASS</li>
+          <li>400 车位三维装配模型（515 物体）</li>
+          <li>IFS 场地落位模型（856 物体，含地铁 1 / 2 号线剖切与服务区式渐近匝道出入口）</li>
+          <li>充电桩 1:1 模型 + 爆炸拆解视图</li>
+          <li>V2G 设备调研报告（7,600 字，7 款机型）</li>
+          <li>技术经济测算平台（投资 / 调度 / 结算三模块）</li>
+        </ul>
+      </article>
+
+      <article class="progress-col is-live reveal" style="--d:.06s">
+        <div class="pg-head"><span class="chip chip-live">进行中</span><b>3 项</b></div>
+        <ul>
+          <li>V2G 与储能方案框架（方案验证中）</li>
+          <li>测算参数用本地实测数据校准</li>
+          <li>项目展示网站（本次重构完成）</li>
+        </ul>
+      </article>
+
+      <article class="progress-col is-todo reveal" style="--d:.12s">
+        <div class="pg-head"><span class="chip chip-todo">待启动</span><b>4 项</b></div>
+        <ul>
+          <li>长沙 3 个地块的实地调研数据</li>
+          <li>小程序 / 运营平台原型</li>
+          <li>经费台账系统整理</li>
+          <li>发明专利交底书与论文初稿</li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="std-block reveal">
+      <p class="std-cap">项目报告 · 完整版</p>
+      <div class="std-row std-row--list">
+        <div class="std">
+          <a class="std-tag" href="assets/reports/v2g-website-building.pdf" target="_blank" rel="noopener noreferrer"
+             title="打开《V2G 项目展示网站建设技术报告》全文（PDF）">V2G 项目展示网站建设技术报告<span class="std-pdf">PDF</span></a>
+          <p>从零搭建本展示网站的技术过程，覆盖 HTML/CSS/JS、三维模型、高德地图与测算平台的完整实现。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ---------- 04.2 下阶段工作计划 ---------- -->
+    <div class="subhead reveal">
+      <p class="sub-no">04.2</p>
+      <h3>下阶段工作计划</h3>
+    </div>
+
+    <ol class="plan">
+      <li class="reveal">
+        <span class="plan-date">2026.12</span>
+        <div class="plan-body">
+          <h4>阶段检查与答辩</h4>
+          <p>12 月 16 日现场答辩，阶段报告与附件材料同期提交。</p>
+        </div>
+        <span class="chip chip-live">进行中</span>
+      </li>
+      <li class="reveal" style="--d:.05s">
+        <span class="plan-date">2027.01</span>
+        <div class="plan-body">
+          <h4>参数校准与合规方案修订</h4>
+          <p>用三个地块的实测停车数据与厂商正式报价替换平台默认参数；按 GB/T 51313 第 6.1.5 条把方案改为「B1—B3 集中充电层 + 深层纯停车」，模型、文案、PPT 三处同步。</p>
+        </div>
+        <span class="chip chip-todo">待启动</span>
+      </li>
+      <li class="reveal" style="--d:.1s">
+        <span class="plan-date">2027.01—02</span>
+        <div class="plan-body">
+          <h4>技术经济性评估</h4>
+          <p>在校准后的参数上重跑投资回收期、三情景敏感性与碳减排核算，形成可引用的结论表。</p>
+        </div>
+        <span class="chip chip-todo">待启动</span>
+      </li>
+      <li class="reveal" style="--d:.15s">
+        <span class="plan-date">2027.03</span>
+        <div class="plan-body">
+          <h4>结题材料</h4>
+          <p>结题报告、发明专利交底书、学术论文初稿、答辩 PPT 与展板。</p>
+        </div>
+        <span class="chip chip-todo">待启动</span>
+      </li>
+      <li class="reveal" style="--d:.2s">
+        <span class="plan-date">2027.04</span>
+        <div class="plan-body">
+          <h4>结题验收与成果固化</h4>
+          <p>标准设计包（200 / 300 / 400 车位）、运营手册、第二场景对接方案。</p>
+        </div>
+        <span class="chip chip-todo">待启动</span>
+      </li>
+    </ol>
+
+    <!-- ---------- 04.3 尚待解决的问题 ---------- -->
+    <div class="subhead reveal">
+      <p class="sub-no">04.3</p>
+      <h3>尚待解决的问题</h3>
+      <p class="sub-note">这一栏不藏问题。每条都写清风险与应对。</p>
+    </div>
+
+    <div class="issues">
+      <article class="issue reveal">
+        <span class="sev sev-high">高</span>
+        <div class="issue-body">
+          <h4>地下充电设施的规范约束尚未在方案中化解</h4>
+          <p>GB/T 51313—2018 第 6.1.5 条：地下车库配建充电设施不应布置在地下四层及以下，且防火单元 ≤ 1,000 ㎡。
+            当前「每层每车位配桩」在规范上不成立。</p>
+          <p class="issue-fix"><b>应对：</b>改为「B1—B3 集中充电层 + B4 以下纯停车」，或设独立防火单元；模型、文案、PPT 三处同步修订。</p>
+        </div>
+      </article>
+
+      <article class="issue reveal" style="--d:.05s">
+        <span class="sev sev-high">高</span>
+        <div class="issue-body">
+          <h4>测算参数仍取公开口径的中值，缺本地实测校准</h4>
+          <p>平台已能算出投资回收期与车主收益，但电价、停车费率、土地楼面价与施工单价均来自公开资料与区间中值，
+            尚未用三个地块的实测停车数据与厂商正式报价替换。</p>
+          <p class="issue-fix"><b>应对：</b>2027 年 1 月完成地块踏勘与三家以上厂商询价后逐项替换默认参数，并在材料中注明取值依据与测算日期。</p>
+        </div>
+      </article>
+
+      <article class="issue reveal" style="--d:.1s">
+        <span class="sev sev-mid">中</span>
+        <div class="issue-body">
+          <h4>长沙本地调研与造价校准未完成</h4>
+          <p>目前仅有公开资料，缺少 3 个地块的停车、充电与电力条件实测，设备也尚未正式询价。</p>
+          <p class="issue-fix"><b>应对：</b>2027 年 1 月前完成五一广场、湘雅医院及一处备选地块的实地踏勘，同步向 3 家以上厂商索取正式报价与型式试验报告。</p>
+        </div>
+      </article>
+
+      <article class="issue reveal" style="--d:.15s">
+        <span class="sev sev-mid">中</span>
+        <div class="issue-body">
+          <h4>团队在电气、电力市场与算法侧能力不足</h4>
+          <p>成员均为城地专业背景，储能、电力系统与优化建模是明确短板。</p>
+          <p class="issue-fix"><b>应对：</b>引入电气 / 自动化 / 计算机方向成员与产业导师；算法侧先用规则型优化 + 现成工具箱，不追求大规模自研。</p>
+        </div>
+      </article>
+
+      <article class="issue reveal" style="--d:.2s">
+        <span class="sev sev-low">低</span>
+        <div class="issue-body">
+          <h4>项目编号存在两套口径</h4>
+          <p>申报书编号 D202604042051323964 与官方报送编号 S202610533545 并存。</p>
+          <p class="issue-fix"><b>应对：</b>所有对外材料统一采用 S202610533545；如遇历史材料中的旧编号，注明其来源。</p>
+        </div>
+      </article>
+    </div>
+
+    <!-- ---------- 04.4 经费安排与使用 ---------- -->
+    <div class="subhead reveal">
+      <p class="sub-no">04.4</p>
+      <h3>经费安排计划及使用情况</h3>
+      <p class="sub-note">项目为省级立项，经费 5,000 元，全部用于研究过程支出，不含工程建设投资。</p>
+    </div>
+
+    <ul class="budget-tiles reveal">
+      <li><b>5,000</b><i>元</i><span>经费总额</span></li>
+      <li><b>3,000</b><i>元 · 60%</i><span>业务费</span></li>
+      <li><b>1,200</b><i>元 · 24%</i><span>实验装置试制费</span></li>
+      <li><b>800</b><i>元 · 16%</i><span>材料费</span></li>
+    </ul>
+
+    <div class="spec-wrap reveal">
+      <table class="dtable budget-table">
+        <caption>经费预算与计划支出节点</caption>
+        <thead>
+          <tr><th>科目</th><th>预算（元）</th><th>用途</th><th>计划支出节点</th></tr>
+        </thead>
+        <tbody>
+          <tr><th>业务费 · 调研差旅费</th><td>1,000</td><td>长沙核心区地块踏勘、设备厂商走访</td><td>2026.12—2027.01</td></tr>
+          <tr><th>业务费 · 计算分析测试费</th><td>800</td><td>仿真软件学生版、云服务器算力</td><td>2026.12—2027.02</td></tr>
+          <tr><th>业务费 · 论文出版费</th><td>800</td><td>1 篇论文版面费的部分补贴</td><td>2027.03</td></tr>
+          <tr><th>业务费 · 文献检索费</th><td>400</td><td>外文文献、行业报告、标准全文</td><td>全程</td></tr>
+          <tr><th>实验装置试制费</th><td>1,200</td><td>缩尺车库模型、充电桩演示装置、储能示意板</td><td>2027.01—03</td></tr>
+          <tr><th>材料费</th><td>800</td><td>图纸打印、展板、书籍、耗材</td><td>全程</td></tr>
+          <tr class="is-total"><th>合计</th><td>5,000</td><td>3,000 + 1,200 + 800</td><td>—</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ★ 使用情况：实际支出以学校财务台账为准，正式提交前把下面两个数字填上 -->
+    <div class="budget-status reveal">
+      <div class="bs-item">
+        <span class="bs-k">已执行金额</span>
+        <span class="bs-v">待台账核对</span>
+      </div>
+      <div class="bs-item">
+        <span class="bs-k">结余金额</span>
+        <span class="bs-v">待台账核对</span>
+      </div>
+      <div class="bs-item">
+        <span class="bs-k">票据状态</span>
+        <span class="bs-v">按科目归档中</span>
+      </div>
+      <p class="bs-note">
+        实际支出以中南大学财务系统台账为准，本页仅列预算结构与计划支出节点。
+        正式提交前需补充已执行金额、结余与票据归档情况。
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 结尾 CTA ============ -->
+<section class="cta-band">
+  <div class="wrap cta-inner reveal">
+    <div>
+      <h2>让每一度电，都在对的时间流动</h2>
+      <p>从一间车库开始，验证「交通—能源—空间」协同的城市基础设施新范式。</p>
+    </div>
+    <a class="btn btn-primary" href="#top">回到顶部
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13V4M3.5 8.5 8 4l4.5 4.5"/></svg>
+    </a>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <strong>基于 V2G 技术的城市核心区地下立体停车与储能调峰系统设计</strong>
+      <p>中南大学 · 资源与安全工程学院 · 城市地下空间工程</p>
+      <p>大学生创新训练项目（2026.04 — 2027.04）　编号 S202610533545</p>
+    </div>
+    <div class="footer-nav">
+      <a href="#overview">概况</a>
+      <a href="#scheme">论证</a>
+      <a href="#implementation">落地</a>
+      <a href="#plan">计划</a>
+    </div>
+  </div>
+
+  <div class="wrap footer-note">
+    <p>
+      数据声明：本站所有车位数、层数、储能容量、功率、聚合容量与市场数据均为项目规划参数或情景假设，
+      用于说明技术逻辑与规模关系，不代表已建成、已并网或已通过工程审查。正式建设前须完成地质勘察、
+      结构计算、施工图审查、并网评估与消防专项设计。
+    </p>
+    <p class="footer-copy">© 2026 V2G 城市地下能源枢纽项目组 · 本站为静态展示页面</p>
+  </div>
+</footer>
+
+<script src="assets/js/main.js"></script>
+<script type="module" src="assets/js/model-viewer.js"></script>
+<script type="module" src="assets/js/mesh-bg.js"></script>
+</body>
+</html>

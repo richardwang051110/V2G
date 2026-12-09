@@ -1,0 +1,2755 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<script>if(/[?&]embed=1/.test(location.search)){document.documentElement.className+=" embed";}</script>
+<title>V2G 地下停车项目 · 投资与收益测算平台</title>
+<meta name="description" content="面向长沙市五一广场 IFS 片区的 V2G 地下停车项目技术经济测算：建设投资估算、投资回收期、车主充放电调度与停车结算。" />
+<style>
+/* ============================================================
+   V2G 地下停车项目测算平台 — 样式
+   品牌色沿用主站：navy #0a1a2c / violet #8b6bff / magenta #f75092
+   ============================================================ */
+:root{
+  --ink:#0b1622; --ink2:#33465c; --muted:#68798d; --muted2:#8b9aab;
+  --line:#e4eaf1; --line2:#d3dde8; --bg:#f7f9fc; --bg2:#eef3f9; --card:#fff;
+  --navy:#0a1a2c; --navy2:#0e2740; --navy3:#12314f;
+  --violet:#8b6bff; --violet-d:#6244e0; --magenta:#f75092; --magenta-d:#d62f75;
+  --teal:#1f9d8b; --amber:#d99a2b; --red:#c4553f;
+  --radius:16px; --radius-sm:10px; --radius-xs:7px;
+  --shadow-sm:0 1px 2px rgba(11,22,34,.04),0 8px 24px -12px rgba(11,22,34,.12);
+  --shadow-md:0 2px 4px rgba(11,22,34,.05),0 18px 48px -24px rgba(11,22,34,.22);
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+  --ease:cubic-bezier(.2,.7,.3,1);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:var(--sans); color:var(--ink); background:var(--bg);
+  -webkit-font-smoothing:antialiased; font-size:14px; line-height:1.6;
+}
+button,input,select{font-family:inherit}
+h1,h2,h3,h4{margin:0;font-weight:600;letter-spacing:-.01em}
+a{color:var(--violet-d);text-decoration:none}
+
+/* ---------- 顶栏 ---------- */
+.topbar{
+  background:var(--navy); color:#e9eef6; padding:14px 0;
+  position:sticky; top:0; z-index:50;
+  border-bottom:1px solid rgba(255,255,255,.07);
+}
+.topbar-in{
+  max-width:1480px; margin:0 auto; padding:0 26px;
+  display:flex; align-items:center; gap:16px;
+}
+.brand{display:flex;align-items:center;gap:11px;min-width:0}
+.brand svg{width:32px;height:32px;stroke:var(--violet);fill:none;stroke-width:1.5;flex:0 0 auto}
+.brand b{font-size:14.5px;font-weight:600;letter-spacing:.01em;display:block;white-space:nowrap}
+.brand small{font-size:11px;color:#8fa3ba;letter-spacing:.06em;display:block}
+.topbar-meta{margin-left:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.chip{
+  font-size:11.5px; padding:5px 10px; border-radius:999px;
+  background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.1);
+  color:#c3d1e2; white-space:nowrap; font-family:var(--mono); letter-spacing:.02em;
+}
+.chip.live{color:#9fe8d4;border-color:rgba(31,157,139,.4);background:rgba(31,157,139,.14)}
+.chip.live::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#38d3ae;margin-right:6px;vertical-align:1px;box-shadow:0 0 0 3px rgba(56,211,174,.18)}
+
+/* ---------- Hero ---------- */
+.hero{
+  background:linear-gradient(160deg,var(--navy) 0%,var(--navy2) 55%,#173a5c 100%);
+  color:#fff; padding:34px 0 30px; position:relative; overflow:hidden;
+}
+.hero::before{
+  content:"";position:absolute;inset:0;
+  background-image:linear-gradient(rgba(139,107,255,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(139,107,255,.09) 1px,transparent 1px);
+  background-size:44px 44px; mask-image:radial-gradient(ellipse at 72% 0%,#000 0%,transparent 72%);
+  pointer-events:none;
+}
+.hero-in{max-width:1480px;margin:0 auto;padding:0 26px;position:relative}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);
+  font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#a99bff;
+  border:1px solid rgba(139,107,255,.35);background:rgba(139,107,255,.12);
+  padding:5px 11px;border-radius:999px;margin-bottom:14px;
+}
+.hero h1{font-size:30px;line-height:1.28;letter-spacing:-.02em;margin-bottom:9px}
+.hero h1 em{font-style:normal;color:#b9a6ff}
+.hero p{color:#a8bcd2;font-size:13.5px;max-width:820px;margin:0}
+.hero-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.seg{
+  display:inline-flex;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);
+  border-radius:999px;padding:3px;gap:2px;
+}
+.seg button{
+  border:0;background:transparent;color:#b9c9db;font-size:12.5px;padding:6px 15px;
+  border-radius:999px;cursor:pointer;transition:.22s var(--ease);white-space:nowrap;
+}
+.seg button:hover{color:#fff}
+.seg button.on{background:#fff;color:var(--navy);font-weight:600;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+
+/* ---------- Tabs ---------- */
+.tabs-wrap{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:61px;z-index:40}
+.tabs{max-width:1480px;margin:0 auto;padding:0 26px;display:flex;gap:4px;overflow-x:auto}
+.tabs button{
+  border:0;background:none;padding:15px 18px 13px;font-size:13.5px;color:var(--muted);
+  cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap;transition:.2s var(--ease);
+  display:flex;align-items:center;gap:8px;
+}
+.tabs button .num{
+  font-family:var(--mono);font-size:10.5px;width:18px;height:18px;border-radius:50%;
+  background:var(--bg2);color:var(--muted);display:inline-flex;align-items:center;justify-content:center;
+}
+.tabs button:hover{color:var(--ink)}
+.tabs button.on{color:var(--violet-d);border-bottom-color:var(--violet-d);font-weight:600}
+.tabs button.on .num{background:var(--violet-d);color:#fff}
+
+/* ---------- 布局 ---------- */
+.wrap{max-width:1480px;margin:0 auto;padding:22px 26px 70px}
+.panel{display:none;animation:fade .35s var(--ease)}
+.panel.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.layout{display:grid;grid-template-columns:352px minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:1030px){.layout{grid-template-columns:1fr}}
+
+/* ---------- 输入面板 ---------- */
+.inputs{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--shadow-sm);position:sticky;top:118px;max-height:calc(100vh - 140px);
+  overflow-y:auto;overscroll-behavior:contain;
+}
+@media (max-width:1030px){.inputs{position:static;max-height:none}}
+.inputs::-webkit-scrollbar{width:8px}
+.inputs::-webkit-scrollbar-thumb{background:#d8e1ea;border-radius:8px}
+.ip-head{padding:15px 16px 12px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--card);z-index:2;border-radius:var(--radius) var(--radius) 0 0}
+.ip-head h3{font-size:13.5px}
+.ip-head p{margin:3px 0 0;font-size:11.5px;color:var(--muted)}
+.grp{border-bottom:1px solid var(--line)}
+.grp:last-child{border-bottom:0}
+.grp-h{
+  display:flex;align-items:center;gap:9px;padding:12px 16px;cursor:pointer;
+  font-size:12.5px;font-weight:600;color:var(--ink2);user-select:none;
+}
+.grp-h .idx{
+  font-family:var(--mono);font-size:10px;color:var(--violet-d);background:rgba(139,107,255,.12);
+  width:17px;height:17px;border-radius:5px;display:flex;align-items:center;justify-content:center;flex:0 0 auto;
+}
+.grp-h svg{margin-left:auto;width:13px;height:13px;stroke:var(--muted2);fill:none;stroke-width:2;transition:.25s}
+.grp.closed .grp-h svg{transform:rotate(-90deg)}
+.grp.closed .grp-b{display:none}
+.grp-b{padding:0 16px 14px}
+.field{margin-bottom:12px}
+.field:last-child{margin-bottom:2px}
+.fl{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:5px}
+.fl label{font-size:11.8px;color:var(--ink2);line-height:1.3}
+.fl .val{display:flex;align-items:center;gap:3px;flex:0 0 auto}
+.fl .val input{
+  width:66px;text-align:right;border:1px solid var(--line2);border-radius:6px;
+  padding:3px 6px;font-size:12px;font-family:var(--mono);color:var(--ink);background:#fbfcfe;
+  transition:.18s;
+}
+.fl .val input:focus{outline:none;border-color:var(--violet);background:#fff;box-shadow:0 0 0 3px rgba(139,107,255,.13)}
+.fl .val em{font-size:10.5px;color:var(--muted2);font-style:normal;min-width:26px}
+input[type=range]{
+  -webkit-appearance:none;width:100%;height:3px;border-radius:3px;background:var(--line2);outline:none;
+}
+input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none;width:13px;height:13px;border-radius:50%;background:#fff;
+  border:2px solid var(--violet-d);cursor:pointer;box-shadow:0 1px 4px rgba(98,68,224,.35);
+  transition:.15s;
+}
+input[type=range]::-webkit-slider-thumb:hover{transform:scale(1.12)}
+select{
+  width:100%;padding:7px 9px;border:1px solid var(--line2);border-radius:8px;
+  font-size:12.5px;color:var(--ink);background:#fbfcfe;cursor:pointer;
+}
+select:focus{outline:none;border-color:var(--violet);box-shadow:0 0 0 3px rgba(139,107,255,.13)}
+.hint{font-size:10.8px;color:var(--muted2);margin-top:4px;line-height:1.45}
+.hint b{color:var(--violet-d);font-weight:600}
+.subline{display:flex;flex-wrap:wrap;gap:3px 14px;font-size:11px;color:var(--muted);padding:7px 9px;background:var(--bg);border-radius:7px;margin-top:2px}
+.subline span{white-space:nowrap}
+
+/* ---------- iOS 式滚轮时间选择器 ---------- */
+.wsum{font-family:var(--mono);font-size:11.5px;color:var(--violet-d);font-weight:600;letter-spacing:.01em}
+.wheel-units{display:grid;grid-template-columns:1.15fr .8fr .8fr .92fr .92fr;font-size:9px;color:var(--muted2);text-align:center;letter-spacing:.1em;margin:0 0 4px}
+.wheel{position:relative;height:144px;border:1px solid var(--line2);border-radius:11px;background:#fbfcfe;overflow:hidden;box-shadow:inset 0 1px 3px rgba(11,22,34,.04)}
+.wheel::before,.wheel::after{content:"";position:absolute;left:0;right:0;height:38px;z-index:3;pointer-events:none}
+.wheel::before{top:0;background:linear-gradient(#fbfcfe 10%,rgba(251,252,254,0))}
+.wheel::after{bottom:0;background:linear-gradient(rgba(251,252,254,0),#fbfcfe 90%)}
+.wheel-band{position:absolute;left:5px;right:5px;top:calc(50% - 15px);height:30px;border-top:1px solid rgba(139,107,255,.34);border-bottom:1px solid rgba(139,107,255,.34);background:rgba(139,107,255,.075);border-radius:4px;pointer-events:none;z-index:1}
+.wheel-cols{display:grid;grid-template-columns:1.15fr .8fr .8fr .92fr .92fr;height:100%;position:relative;z-index:2}
+.wcol{height:100%;overflow-y:scroll;overflow-x:hidden;overscroll-behavior:contain;text-align:center;scrollbar-width:none;-ms-overflow-style:none;padding:56px 0}
+.wcol::-webkit-scrollbar{display:none;width:0;height:0}
+.wi{height:30px;line-height:30px;font-family:var(--mono);font-size:12.5px;color:#9fadbc;cursor:pointer;user-select:none;transition:color .12s,font-size .12s}
+.wi:hover{color:var(--ink2)}
+.wi.sel{color:var(--ink);font-weight:600;font-size:14px}
+.subline b{font-family:var(--mono);color:var(--ink);font-weight:600}
+
+/* ---------- 结果区 ---------- */
+.results{display:grid;gap:16px;min-width:0}
+.kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+@media (max-width:1380px){.kpis{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:640px){.kpis{grid-template-columns:repeat(2,1fr)}}
+.kpi{
+  background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 13px 11px;
+  box-shadow:var(--shadow-sm);position:relative;overflow:hidden;
+}
+.kpi::after{content:"";position:absolute;left:0;top:0;width:3px;height:100%;background:var(--violet);opacity:.55}
+.kpi.hero-kpi::after{background:var(--magenta);opacity:1}
+.kpi .k-l{font-size:10.5px;color:var(--muted);letter-spacing:.03em;margin-bottom:4px;white-space:nowrap}
+.kpi .k-v{font-family:var(--mono);font-size:22px;font-weight:600;letter-spacing:-.03em;line-height:1.15;color:var(--ink)}
+.kpi .k-v small{font-size:11px;font-weight:500;color:var(--muted);margin-left:3px;letter-spacing:0}
+.kpi.hero-kpi .k-v{color:var(--magenta-d)}
+.kpi .k-s{font-size:10.5px;color:var(--muted2);margin-top:3px}
+
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--shadow-sm);overflow:hidden;
+}
+.card-h{
+  padding:14px 18px 12px;border-bottom:1px solid var(--line);
+  display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;
+}
+.card-h h3{font-size:13.5px}
+.card-h p{margin:0;font-size:11.5px;color:var(--muted)}
+.card-h .right{margin-left:auto;font-size:11px;color:var(--muted2);font-family:var(--mono)}
+.card-b{padding:16px 18px}
+.card-b.tight{padding:12px 14px}
+.two-col{display:grid;grid-template-columns:1.02fr .98fr;gap:16px;align-items:start}
+@media (max-width:980px){.two-col{grid-template-columns:1fr}}
+
+/* ---------- 地图 ---------- */
+.map-wrap{position:relative;background:#f2f6fa;border-bottom:1px solid var(--line);aspect-ratio:520 / 400}
+.map-wrap svg{position:absolute;inset:0;display:block;width:100%;height:100%;z-index:2}
+.map-canvas{position:absolute;inset:0;z-index:1}
+.map-canvas[hidden]{display:none}
+.site{cursor:pointer}
+.site circle.pulse{fill:var(--violet);opacity:.18;r:18;transition:.3s}
+.site circle.dot{fill:#fff;stroke:var(--violet-d);stroke-width:3;r:6.5;transition:.3s}
+.site text{font-family:var(--mono);font-size:9.5px;fill:var(--navy);font-weight:600;letter-spacing:.02em}
+.site.on circle.dot{fill:var(--magenta);stroke:#fff;r:8;filter:drop-shadow(0 2px 6px rgba(247,80,146,.5))}
+.site.on circle.pulse{fill:var(--magenta);opacity:.25;r:22}
+.site-halo{fill:none;stroke:var(--magenta);stroke-width:1.5;opacity:0;transition:.3s}
+.site.on .site-halo{opacity:1}
+.map-legend{
+  position:absolute;left:12px;bottom:10px;font-size:9.5px;color:#6b7f93;
+  background:rgba(255,255,255,.86);padding:4px 8px;border-radius:6px;backdrop-filter:blur(6px);
+}
+.map-note{position:absolute;right:10px;top:10px;font-size:9.5px;color:#8494a6;background:rgba(255,255,255,.8);padding:3px 7px;border-radius:5px;z-index:3}
+
+/* ---------- 高德地图上的自定义标记 ---------- */
+.am-site{position:relative;width:14px;height:14px;cursor:pointer}
+.am-dot{
+  position:absolute;inset:0;border-radius:50%;background:#fff;
+  border:3px solid var(--violet-d);box-shadow:0 2px 6px rgba(11,22,34,.28);
+  transition:.25s var(--ease);
+}
+.am-halo{
+  position:absolute;left:-8px;top:-8px;width:30px;height:30px;border-radius:50%;
+  background:rgba(139,107,255,.18);pointer-events:none;transition:.25s var(--ease);
+}
+.am-name{
+  position:absolute;left:19px;top:50%;transform:translateY(-50%);
+  font-family:var(--mono);font-size:10.5px;font-weight:600;color:var(--navy);
+  background:rgba(255,255,255,.92);padding:2px 6px;border-radius:5px;white-space:nowrap;
+  box-shadow:0 2px 6px rgba(11,22,34,.14);
+}
+.am-site.on .am-dot{
+  background:var(--magenta);border-color:#fff;
+  box-shadow:0 0 0 3px rgba(247,80,146,.32),0 2px 10px rgba(247,80,146,.55);
+}
+.am-site.on .am-halo{background:rgba(247,80,146,.2)}
+.am-site.on .am-name{color:var(--magenta-d)}
+.map-info{padding:13px 16px 15px}
+.map-info h4{font-size:13px;margin-bottom:3px}
+.map-info .addr{font-size:11.5px;color:var(--muted);margin-bottom:9px}
+.map-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px 12px}
+.mi{display:flex;justify-content:space-between;font-size:11.3px;gap:8px;border-bottom:1px dashed var(--line);padding-bottom:5px}
+.mi span{color:var(--muted)}
+.mi b{font-family:var(--mono);font-weight:600;color:var(--ink);text-align:right}
+
+/* ---------- 成本构成 ---------- */
+.cbar{display:flex;height:26px;border-radius:7px;overflow:hidden;margin-bottom:14px;background:var(--bg2)}
+.cbar div{transition:width .5s var(--ease);position:relative}
+.cbar div:hover{filter:brightness(1.08)}
+.clist{display:grid;gap:0}
+.crow{display:grid;grid-template-columns:14px 1fr 78px 52px;align-items:center;gap:9px;padding:6.5px 0;border-bottom:1px dashed var(--line);font-size:12px}
+.crow:last-child{border-bottom:0}
+.crow .dot{width:9px;height:9px;border-radius:2.5px}
+.crow .nm{color:var(--ink2)}
+.crow .nm small{color:var(--muted2);font-size:10.5px;margin-left:5px;font-family:var(--mono)}
+.crow .amt{text-align:right;font-family:var(--mono);font-weight:600;font-size:12px}
+.crow .pc{text-align:right;font-family:var(--mono);font-size:11px;color:var(--muted2)}
+.crow.total{border-top:1.5px solid var(--line2);margin-top:4px;padding-top:9px;border-bottom:0}
+.crow.total .nm{font-weight:600;color:var(--ink)}
+.crow.total .amt{font-size:14px;color:var(--violet-d)}
+.coststats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.coststats div{display:flex;flex-direction:column;gap:1px}
+.coststats span{font-size:10px;color:var(--muted2);letter-spacing:.02em}
+.coststats b{font-family:var(--mono);font-size:15px;font-weight:600;color:var(--ink);line-height:1.2}
+.coststats em{font-style:normal;font-size:9.5px;color:var(--muted2)}
+
+/* ---------- 表格 ---------- */
+.tbl{width:100%;border-collapse:collapse;font-size:12px}
+.tbl th{
+  text-align:right;font-weight:500;color:var(--muted);font-size:10.8px;padding:7px 8px;
+  border-bottom:1px solid var(--line2);white-space:nowrap;letter-spacing:.02em;
+}
+.tbl th:first-child{text-align:left}
+.tbl td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:right;font-family:var(--mono);font-size:11.7px}
+.tbl td:first-child{text-align:left;font-family:var(--sans);font-size:12px;color:var(--ink2)}
+.tbl td:nth-child(2){text-align:left}
+.tbl td small{display:block;text-align:left;color:var(--muted2);font-size:10.4px;line-height:1.35;margin-top:1px;font-family:var(--sans)}
+.tbl th:nth-child(2){text-align:left}
+#capexTable{table-layout:fixed}
+#capexTable th:nth-child(1),#capexTable td:nth-child(1){width:50px}
+#capexTable th:nth-child(3),#capexTable td:nth-child(3){width:104px}
+#capexTable th:nth-child(4),#capexTable td:nth-child(4){width:62px}
+#capexTable th:nth-child(5),#capexTable td:nth-child(5){width:112px}
+#parkTable{table-layout:fixed}
+#parkTable th:nth-child(1),#parkTable td:nth-child(1){width:22%}
+#parkTable th:nth-child(2),#parkTable td:nth-child(2){width:26%}
+#parkTable th:nth-child(3),#parkTable td:nth-child(3){width:14%}
+#parkTable th:nth-child(4),#parkTable td:nth-child(4){width:19%}
+#parkTable th:nth-child(5),#parkTable td:nth-child(5){width:19%}
+#flowTable{table-layout:fixed}
+#flowTable th:nth-child(1),#flowTable td:nth-child(1){width:19%}
+#flowTable th:nth-child(2),#flowTable td:nth-child(2){width:12%}
+#flowTable th:nth-child(3),#flowTable td:nth-child(3){width:14%}
+#flowTable th:nth-child(4),#flowTable td:nth-child(4){width:14%}
+#flowTable th:nth-child(5),#flowTable td:nth-child(5){width:14%}
+#flowTable th:nth-child(6),#flowTable td:nth-child(6){width:12%}
+#flowTable th:nth-child(7),#flowTable td:nth-child(7){width:15%}
+.tbl tr:hover td{background:#fafcfe}
+.tbl tr.sum td{font-weight:600;border-top:1.5px solid var(--line2);border-bottom:0;padding-top:9px}
+.tbl tr.sum td:first-child{color:var(--ink)}
+.tbl .hi{color:var(--magenta-d)}
+.tbl-scroll{overflow-x:auto}
+
+/* ---------- 图表 ---------- */
+.chart{width:100%;display:block}
+.chart text{font-family:var(--mono);font-size:9.5px;fill:var(--muted2)}
+.chart .grid-line{stroke:var(--line);stroke-width:1;stroke-dasharray:2 3}
+.chart .axis-line{stroke:var(--line2);stroke-width:1}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:11px;color:var(--muted);padding:2px 0 10px}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.legend i{width:9px;height:9px;border-radius:2px;display:inline-block}
+
+/* ---------- 敏感性 ---------- */
+.sens-row{display:grid;grid-template-columns:132px 1fr 118px;align-items:center;gap:10px;padding:7px 0;font-size:11.8px}
+.sens-row .nm{color:var(--ink2)}
+.sens-track{position:relative;height:16px;background:var(--bg);border-radius:4px}
+.sens-track .base{position:absolute;left:50%;top:0;width:1px;height:100%;background:var(--line2);z-index:2}
+.sens-bar{position:absolute;top:2px;height:12px;border-radius:3px;transition:.5s var(--ease)}
+.sens-bar.pos{background:linear-gradient(90deg,rgba(31,157,139,.55),rgba(31,157,139,.9))}
+.sens-bar.neg{background:linear-gradient(90deg,rgba(247,80,146,.9),rgba(247,80,146,.55))}
+.sens-row .vv{text-align:right;font-family:var(--mono);font-size:11px;color:var(--muted)}
+
+/* ---------- 用户侧 ---------- */
+.ulayout{display:grid;grid-template-columns:352px minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:1030px){.ulayout{grid-template-columns:1fr}}
+.u-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media (max-width:900px){.u-kpis{grid-template-columns:repeat(2,1fr)}}
+.settle{
+  background:linear-gradient(150deg,var(--navy) 0%,var(--navy2) 100%);color:#fff;
+  border-radius:var(--radius);padding:20px 22px;box-shadow:var(--shadow-md);position:relative;overflow:hidden;
+}
+.settle::before{
+  content:"";position:absolute;right:-40px;top:-40px;width:180px;height:180px;border-radius:50%;
+  background:radial-gradient(circle,rgba(247,80,146,.28),transparent 68%);
+}
+.settle .st-l{font-size:11px;color:#93a8c0;letter-spacing:.08em;text-transform:uppercase;font-family:var(--mono)}
+.settle .st-v{font-family:var(--mono);font-size:42px;font-weight:600;letter-spacing:-.04em;line-height:1.1;margin:4px 0 2px}
+.settle .st-v small{font-size:16px;font-weight:500;color:#a8bcd2;margin-left:4px}
+.settle .st-s{font-size:12px;color:#9fb3c9}
+.settle .st-badge{
+  display:inline-block;margin-top:12px;font-size:11.5px;padding:5px 11px;border-radius:999px;
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);color:#d6e3f2;
+}
+.settle .st-badge.gain{background:rgba(247,80,146,.18);border-color:rgba(247,80,146,.45);color:#ffb3cf}
+.settle-rows{display:grid;gap:8px;margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,.12)}
+.settle-rows div{display:flex;justify-content:space-between;font-size:12.2px;color:#b9c9db}
+.settle-rows div b{font-family:var(--mono);color:#fff;font-weight:500}
+.settle-rows div b.neg{color:#ffb3cf}
+.settle-rows div b.pos{color:#8ee6cb}
+.schedule-legend{display:flex;gap:16px;flex-wrap:wrap;font-size:11px;color:var(--muted);margin-bottom:8px}
+.schedule-legend span{display:inline-flex;align-items:center;gap:5px}
+.schedule-legend i{width:11px;height:8px;border-radius:2px;display:inline-block}
+.strategy{display:grid;gap:7px}
+.step{display:flex;gap:10px;align-items:flex-start;font-size:12px;line-height:1.5}
+.step .t{font-family:var(--mono);font-size:10.8px;color:#fff;background:var(--violet-d);padding:2px 6px;border-radius:4px;white-space:nowrap;flex:0 0 auto;margin-top:1px}
+.step.discharge .t{background:var(--magenta-d)}
+.step.idle .t{background:var(--muted2)}
+.step .d{color:var(--ink2)}
+.step .d b{color:var(--ink);font-weight:600}
+.tag{display:inline-block;font-size:10px;padding:1px 6px;border-radius:4px;font-family:var(--mono);vertical-align:1px}
+.tag.valley{background:rgba(31,157,139,.12);color:#177a6c}
+.tag.flat{background:rgba(104,121,141,.12);color:#55687d}
+.tag.peak{background:rgba(139,107,255,.14);color:var(--violet-d)}
+.tag.sharp{background:rgba(247,80,146,.14);color:var(--magenta-d)}
+
+/* ---------- 说明页 ---------- */
+.doc{max-width:1000px;margin:0 auto}
+.doc h2{font-size:20px;margin:30px 0 10px;letter-spacing:-.02em}
+.doc h2:first-child{margin-top:0}
+.doc h3{font-size:14.5px;margin:20px 0 7px;color:var(--ink)}
+.doc p{font-size:13.2px;color:var(--ink2);margin:0 0 10px}
+.doc ul,.doc ol{font-size:13.2px;color:var(--ink2);margin:0 0 12px;padding-left:20px}
+.doc li{margin-bottom:5px}
+.formula{
+  background:var(--navy);color:#d9e4f0;border-radius:10px;padding:14px 16px;margin:10px 0 14px;
+  font-family:var(--mono);font-size:12px;line-height:1.9;overflow-x:auto;
+  white-space:pre-wrap;word-break:break-word;
+}
+.formula .c{color:#7f93aa}
+.formula .v{color:#b9a6ff}
+.formula .m{color:#ff9cc0}
+.note{background:#fff8ec;border-left:3px solid var(--amber);padding:11px 14px;border-radius:0 8px 8px 0;font-size:12.3px;color:#6b5836;margin:12px 0}
+.src{font-size:11.5px;color:var(--muted2)}
+.src b{color:var(--ink2)}
+
+.foot{
+  max-width:1480px;margin:0 auto;padding:26px 26px 40px;border-top:1px solid var(--line);
+  font-size:11.5px;color:var(--muted2);display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between;
+}
+.foot b{color:var(--ink2);font-weight:600}
+.badge-inline{
+  display:inline-flex;align-items:center;gap:5px;font-size:10.5px;color:var(--violet-d);
+  background:rgba(139,107,255,.1);padding:2px 7px;border-radius:5px;font-family:var(--mono);
+}
+
+/* ============================================================
+   嵌入模式（?embed=1）：只留页签与内容，交给主站提供标题与边框
+   ============================================================ */
+html.embed .topbar,
+html.embed .hero{ display:none !important; }
+html.embed body{ background:#fbfcfe; }
+html.embed .tabs-wrap{
+  position:static; background:transparent; border-radius:0;
+  border-bottom:1px solid var(--line);
+}
+html.embed .tabs{ max-width:none; padding:0 16px; }
+html.embed .wrap{ max-width:none; padding:16px 16px 22px; }
+html.embed .inputs{ position:static; max-height:none; }
+html.embed .card{ box-shadow:none; }
+html.embed .doc{ padding:22px 20px !important; }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brand">
+      <svg viewBox="0 0 40 40" aria-hidden="true">
+        <ellipse cx="20" cy="11" rx="11" ry="4.2"/>
+        <ellipse cx="20" cy="19" rx="11" ry="4.2" opacity=".7"/>
+        <ellipse cx="20" cy="27" rx="11" ry="4.2" opacity=".42"/>
+        <path d="M9 11v16M31 11v16"/>
+      </svg>
+      <div>
+        <b>V2G 城市地下能源枢纽</b>
+        <small>技术经济测算平台 · Techno-Economic Model</small>
+      </div>
+    </div>
+    <div class="topbar-meta">
+      <span class="chip">长沙 · 五一广场 IFS 片区</span>
+      <span class="chip">电价基准 2026</span>
+      <span class="chip live">模型已就绪</span>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-in">
+    <span class="eyebrow">S202610533545 · 技术经济性评估</span>
+    <h1>把一座地下车库，拆成<em>可核算的投资</em>与<em>可结算的收益</em></h1>
+    <p>左侧输入选址与规模，即时生成建设投资、运营成本与投资回收期；右侧输入入场与取车时间，系统按湖南分时电价自动规划充放电时序，并结算停车费。所有参数可调，逻辑可追溯。</p>
+  </div>
+</section>
+
+<div class="tabs-wrap">
+  <div class="tabs" id="tabs">
+    <button data-tab="invest" class="on"><span class="num">1</span>建设投资与回本测算</button>
+    <button data-tab="user"><span class="num">2</span>车主充放电与停车结算</button>
+    <button data-tab="model"><span class="num">3</span>模型、公式与参数来源</button>
+  </div>
+</div>
+
+<main class="wrap">
+
+<!-- ============================ TAB 1 ============================ -->
+<section class="panel on" id="tab-invest">
+  <div class="layout">
+    <aside class="inputs" id="investInputs">
+      <div class="ip-head">
+        <h3>建设方案输入</h3>
+        <p>修改任一参数，右侧结果即时重算</p>
+      </div>
+      <div id="investFields"></div>
+    </aside>
+
+    <div class="results">
+      <div class="kpis" id="investKpis"></div>
+
+      <div class="two-col">
+        <div class="card">
+          <div class="card-h">
+            <h3>选址</h3>
+            <p>点击地图标记切换</p>
+            <span class="right" id="mapCoord">—</span>
+          </div>
+          <div class="map-wrap">
+            <svg viewBox="0 0 520 400" id="mapSvg" aria-label="五一广场片区示意图"></svg>
+            <div class="map-canvas" id="mapCanvas" hidden></div>
+            <div class="map-note" id="mapNote">示意图 · 非测绘</div>
+            <div class="map-legend">湘江 · 地铁 1/2 号线 · 五一商圈</div>
+          </div>
+          <div class="map-info" id="mapInfo"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-h">
+            <h3>建设投资构成</h3>
+            <span class="right" id="costPerSqm">—</span>
+          </div>
+          <div class="card-b">
+            <div class="cbar" id="costBar"></div>
+            <div class="clist" id="costList"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-h">
+          <h3>累计现金流与投资回收</h3>
+          <p>全投资口径，含 2 年建设期</p>
+          <span class="right" id="cfNote">—</span>
+        </div>
+        <div class="card-b tight">
+          <div class="legend">
+            <span><i style="background:var(--violet-d)"></i>累计净现金流（未折现）</span>
+            <span><i style="background:var(--magenta)"></i>累计折现现金流</span>
+            <span><i style="background:#c9d4e0"></i>投资回收点</span>
+          </div>
+          <div id="cashflowChart"></div>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="card">
+          <div class="card-h">
+            <h3>敏感性分析</h3>
+            <p>单因素 ±15% 对静态回收期的影响</p>
+          </div>
+          <div class="card-b" id="sensitivity"></div>
+        </div>
+        <div class="card">
+          <div class="card-h">
+            <h3>年度收支结构</h3>
+            <p>达产年（第 3 年）</p>
+          </div>
+          <div class="card-b" id="annualBreak"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-h">
+          <h3>建设投资估算表</h3>
+          <p>含土地、建安、充电系统与工程建设其他费</p>
+        </div>
+        <div class="card-b tight">
+          <div class="tbl-scroll"><table class="tbl" id="capexTable"></table></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ TAB 2 ============================ -->
+<section class="panel" id="tab-user">
+  <div class="ulayout">
+    <aside class="inputs" id="userInputs">
+      <div class="ip-head">
+        <h3>停车与充电输入</h3>
+        <p>按湖南分时电价自动优化</p>
+      </div>
+      <div id="userFields"></div>
+    </aside>
+
+    <div class="results">
+      <div class="u-kpis" id="userKpis"></div>
+
+      <div class="two-col" style="grid-template-columns:1.35fr .95fr">
+        <div class="card">
+          <div class="card-h">
+            <h3>充放电调度方案</h3>
+            <p>动态规划 · 15 分钟粒度</p>
+            <span class="right" id="slotCount">—</span>
+          </div>
+          <div class="card-b tight">
+            <div class="schedule-legend">
+              <span><i style="background:var(--violet-d)"></i>充电功率</span>
+              <span><i style="background:var(--magenta)"></i>放电功率</span>
+              <span><i style="background:#0a1a2c;height:2px"></i>电池 SOC</span>
+              <span><i style="background:rgba(31,157,139,.35)"></i>谷段</span>
+              <span><i style="background:rgba(139,107,255,.35)"></i>峰段</span>
+            </div>
+            <div id="scheduleChart"></div>
+          </div>
+        </div>
+        <div class="settle" id="settleCard"></div>
+      </div>
+
+      <div class="two-col">
+        <div class="card">
+          <div class="card-h">
+            <h3>调度策略解读</h3>
+            <p>系统为什么这样安排</p>
+          </div>
+          <div class="card-b"><div class="strategy" id="strategy"></div></div>
+        </div>
+        <div class="card">
+          <div class="card-h">
+            <h3>方案对比</h3>
+            <p>同一停车时段下的三种策略</p>
+          </div>
+          <div class="card-b" id="compareBox"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-h">
+          <h3>停车费计费明细</h3>
+          <p id="parkSchemeName">—</p>
+          <span class="right" id="parkTotalInline">—</span>
+        </div>
+        <div class="card-b tight">
+          <div class="tbl-scroll"><table class="tbl" id="parkTable"></table></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-h">
+          <h3>分时电量与费用流水</h3>
+          <p>逐 15 分钟，可用作答辩演示底稿</p>
+        </div>
+        <div class="card-b tight">
+          <div class="tbl-scroll" style="max-height:320px;overflow-y:auto"><table class="tbl" id="flowTable"></table></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ TAB 3 ============================ -->
+<section class="panel" id="tab-model">
+  <div class="card doc" style="padding:34px 38px">
+    <h2>一、模型总体结构</h2>
+    <p>平台由两个互相独立、可分别调用的模块组成，后续可直接嵌入项目主站：</p>
+    <ul>
+      <li><b>模块 A｜建设投资与回本模型</b>：输入选址、层数、车位数、充电桩数量与电力配置，输出建设投资、运营成本、年度现金流、静态/动态回收期与 IRR。</li>
+      <li><b>模块 B｜车主充放电与停车结算模型</b>：输入入场时间、取车时间与期望电量，以 15 分钟为粒度求解充放电最优时序，并叠加停车费计费规则，得出抵扣后的实付或返还金额。</li>
+    </ul>
+    <p class="src">两个模块共享同一套电价与停车费率参数，因此"投资者视角的 V2G 价差收益"与"车主视角的放电补偿"在逻辑上是闭合的。</p>
+
+    <h2>二、模块 A：建设投资估算</h2>
+    <h3>2.1 规模指标</h3>
+    <div class="formula">
+<span class="c">// 建筑面积由车位数与单车位面积指标反推</span>
+S = N × a                      <span class="c">// 总建筑面积 (m²)</span>
+V = S × h                      <span class="c">// 地下空间体积 (m³)</span>
+H = L × h + 1.2                <span class="c">// 基坑深度 = 层数×层高 + 顶板覆土</span>
+C = 4 × √(S / L) × 1.12        <span class="c">// 基坑周长（1.12 为平面形状修正系数）</span>
+    </div>
+    <p>其中 N 为车位数，a 为单车位建筑面积指标（平层自走式 30—36 m²/位，机械式竖井 8—12 m²/位），h 为层高，L 为地下层数。体积 V 同时决定土方开挖量与通风、消防的规模基数，这是把"地下空间体积"作为输入的直接理由。</p>
+
+    <h3>2.2 土地取得成本</h3>
+    <div class="formula">
+<span class="c">// 地下空间按层递减修正，越深越便宜</span>
+P_land = S × (Σ k_i / L) × P_bench × m
+k = [0.30, 0.22, 0.16, 0.12, 0.10, 0.08 ...]   <span class="c">// 地下各层修正系数</span>
+m = 0.32（协议出让）/ 1.00（招拍挂）/ 0（租赁）
+    </div>
+    <p>长沙 2025 年芙蓉区五一商圈周边商住用地成交楼面价为 9,435 元/m²（蔡锷中路地块）与 11,156 元/m²（韭菜园地块），据此取商业基准楼面地价 13,000 元/m²。公共停车场用地按商业基准价的 32% 协议出让，再经地下空间按层折减，2 层车库的综合修正系数约 0.26，折合楼面价约 1,080 元/m²；若按商业用地招拍挂，则地价上升约 3 倍，对应回收期延长 2—3 年。</p>
+
+    <h3>2.3 建安工程费</h3>
+    <div class="formula">
+结构单方 = 非钢材部分 + 含钢量 × 钢材价
+        = 1,780 + 0.12 t/m² × P_steel      <span class="c">// P_steel = 3,150 元/t 时约 2,158 元/m²</span>
+土方费   = S × H × 48                     <span class="c">// 开挖+外运，元/m³</span>
+支护费   = C × H × u(H)                   <span class="c">// u 随深度 450→1,900 元/m² 递增</span>
+桩基费   = S × 260
+机电费   = S × 780                        <span class="c">// 通风、消防、照明、给排水、弱电</span>
+装饰费   = S × 260
+    </div>
+    <p>把钢材价格显式接入结构单方，是为了让"当地钢材价格"成为真正的输入而不是摆设：地下车库含钢量约 110—130 kg/m²，钢材每涨 500 元/吨，结构单方上升约 60 元/m²。</p>
+
+    <h3>2.4 充电与配电系统</h3>
+    <div class="formula">
+设备费   = M × 17,999                     <span class="c">// 特来电 TCDZ-DC1000/20-KGT</span>
+安装费   = M × 13,000                     <span class="c">// 含基础、桥架、电缆、计量、调试</span>
+需用容量 = M × 20 kW × 0.35 / 0.9          <span class="c">// 同时率 0.35，功率因数 0.9</span>
+增容费   = max(0, 需用容量 − 既有容量) × 450 元/kVA
+平台费   = 60 万 + M × 1,500               <span class="c">// EMS、双向计量、并网监测</span>
+    </div>
+    <p>同时率取 0.35 的依据是有序充电：V2G 桩并非同时满功率运行，EMS 可将 320 台 20 kW 桩的峰值负荷压低到约 2.2 MW，从而避免按装机容量配置变压器。</p>
+
+    <h3>2.5 工程建设其他费与总投资</h3>
+    <div class="formula">
+前期费 = 建安 × 5.5%   管理费 = 建安 × 2.0%   监理检测 = 建安 × 2.5%
+预备费 = 小计 × 5%
+建设期利息 = (小计 + 预备费) × 贷款比例 × 年利率 × 建设期 / 2
+总投资 = 小计 + 预备费 + 建设期利息
+    </div>
+
+    <h2>三、模块 A：收益、成本与回收期</h2>
+    <div class="formula">
+<span class="c">// 达产年收入</span>
+R_park  = N × T × F × 365 × (1 − δ) × λ     <span class="c">// T 周转率, F 平均单次停车费, δ 折让, λ 客流系数</span>
+R_charge = M × E_c × f_c × 365              <span class="c">// E_c 单桩日均充电量, f_c 服务费</span>
+R_v2g   = M × E_v × Δp × 365 × μ            <span class="c">// E_v 日均放电量, Δp 站端净价差, μ 参与率</span>
+R_add   = N × 500                            <span class="c">// 广告、洗车、会员等增值</span>
+
+<span class="c">// 年度经营成本</span>
+Opex = 人工 + 土建维保(建安×1.2%) + 设备维保(设备×3%) + 能耗(S×32)
+     + 保险(总投资×0.15%) + 管理费(收入×3%) + 房产税(建安×0.7×1.2%)
+     + 土地使用税 + 增值税及附加(收入×4.0%)
+
+EBITDA = R − Opex
+折旧   = 建安/20 + 充电系统/8 + 土地/40
+所得税 = max(0, EBITDA − 折旧) × 25%
+经营净现金流 = EBITDA − 所得税
+    </div>
+    <p>回收期按全投资口径计算，即不区分资本金与贷款，建设期利息已计入总投资。静态回收期为累计未折现现金流归零的年份；动态回收期按 6% 折现率折现后归零的年份；IRR 为 20 年计算期内使 NPV 归零的折现率。</p>
+
+    <h2>四、模块 B：车主充放电调度</h2>
+    <h3>4.1 问题定义</h3>
+    <p>给定停车区间 [t₀, t₁]，把它离散为 15 分钟时段。每个时段 t 有分时电价 c_t（充电需加服务费）与放电补偿价 d_t。决策变量为各时段的充放电功率 p_t。目标是在满足离场电量约束的前提下，最大化净收益：</p>
+    <div class="formula">
+max  Σ_t [ p_t⁻ · d_t · Δt − p_t⁺ · c_t · Δt − (p_t⁻/η_d) · Δt · c_deg ]
+
+s.t. E_{t+1} = E_t + p_t⁺ · η_c · Δt − (p_t⁻ / η_d) · Δt
+     E_min ≤ E_t ≤ E_cap
+     0 ≤ p_t⁺ ≤ P,  0 ≤ p_t⁻ ≤ P,  p_t⁺ · p_t⁻ = 0
+     E_{t₁} ≥ E_target
+    </div>
+    <p>放电补偿只在电网有调峰需求的时段生效：高峰与尖峰时段按结算单价计，平段与谷段为 0。若不设此约束，模型会在任何时段无差别放电，失去"削峰填谷"的物理含义。</p>
+    <p>这是标准的线性规划问题。由于目标函数与约束均为线性、且无爬坡约束，最优解必然落在顶点上（即满功率充、满功率放或待机），因此用动态规划在 400 个电量状态上求解即可得到给定离散精度下的全局最优解，无需调用外部求解器。</p>
+
+    <h3>4.2 递推方程</h3>
+    <div class="formula">
+V_t(E) = max { V_{t+1}(E') + r_t(p) }        <span class="c">// 逆向递推</span>
+V_T(E) = 0  若 E ≥ E_target；否则 −∞
+E' = clamp(E + ΔE(p), E_min, E_cap)
+    </div>
+    <p>状态量 E 以电池容量 1/400 为步长（60 kWh 电池约 0.15 kWh/格），时段数 96/日。单次求解约 35 万次状态转移，浏览器内耗时低于 50 ms。</p>
+
+    <h3>4.3 结算规则</h3>
+    <div class="formula">
+V2G 净增益 = 纯充电最优成本 − (充电成本 − 放电收入 + 衰减成本)
+车主实得   = V2G 净增益 × 分成比例 α
+应付停车费 = max(0, 停车费 − 车主实得)
+返还金额   = max(0, 车主实得 − 停车费)
+    </div>
+    <p>采用"反事实"口径：先算出车主不参与 V2G、仅优化充电时序时的最低充电成本，再与参与 V2G 后的净成本比较，差额即为 V2G 真正带来的增量收益。这样可以避免把"本来就要充的电"算成 V2G 的功劳。</p>
+
+    <h2>五、模块 B：停车费计费</h2>
+    <div class="formula">
+计费块数 n = ⌈(停车分钟数 − 免费时长) / 计费单位⌉
+第 i 块金额 = 该块费率 × 计费单位 / 60
+        费率 = 首小时费率（i·u &lt; 60 分钟）
+             或 续时费率 / 夜间费率（按时钟时刻判断）
+日封顶：每 24 小时窗口内累计不超过 cap
+    </div>
+    <p>三套费率分别对应：IFS 国金中心（首小时 12 元、续时 6 元/小时）、商圈百货（首小时 10 元、续时 5 元、24 小时封顶 50 元）、政府定价核心区（白天首小时 4 元、续时 6 元/小时、夜间 1 元/小时、24 小时封顶 50 元、15 分钟免费）。</p>
+
+    <h2>六、参数基准与来源</h2>
+    <div class="tbl-scroll"><table class="tbl" style="font-family:var(--sans)">
+      <thead><tr><th>参数</th><th style="text-align:left">取值</th><th style="text-align:left">来源 / 依据</th></tr></thead>
+      <tbody>
+        <tr><td>分时时段</td><td style="text-align:left;font-family:var(--sans)">谷 00—06、12—14；平 06—12、14—16；峰 16—24；尖峰 7/8 月 20—24、1/12 月 18—22</td><td style="text-align:left;font-family:var(--sans)">湘发改价调规〔2025〕385 号，2025-08-01 执行</td></tr>
+        <tr><td>工商业电价</td><td style="text-align:left;font-family:var(--sans)">平 0.9135 / 峰 1.3658 / 谷 0.4613 / 尖 1.4273 元·kWh⁻¹</td><td style="text-align:left;font-family:var(--sans)">国网湖南 2026 年 6 月工商业单一制 1—10 kV 代理购电价</td></tr>
+        <tr><td>V2G 放电补偿</td><td style="text-align:left;font-family:var(--sans)">0.70—0.90 元·kWh⁻¹（取 0.90）</td><td style="text-align:left;font-family:var(--sans)">长沙望城台区 V2G 试点实测口径</td></tr>
+        <tr><td>充电桩</td><td style="text-align:left;font-family:var(--sans)">特来电 TCDZ-DC1000/20-KGT，20 kW，16,999 元/台</td><td style="text-align:left;font-family:var(--sans)">厂商公开价（本项目《V2G 设备市场调研报告》表 3）</td></tr>
+        <tr><td>桩端施工配套</td><td style="text-align:left;font-family:var(--sans)">1.3 万元/枪</td><td style="text-align:left;font-family:var(--sans)">广州燕岭产业园 V2G 试点 EPC 控制价折算</td></tr>
+        <tr><td>停车费率</td><td style="text-align:left;font-family:var(--sans)">IFS：首 12 元、续 6 元/h；政府定价：首 4 元、续 6 元/h、夜间 1 元/h、封顶 50 元</td><td style="text-align:left;font-family:var(--sans)">长沙 IFS 官方口径；长沙市 2026 版政府定价收费目录</td></tr>
+        <tr><td>土地楼面价</td><td style="text-align:left;font-family:var(--sans)">9,435 / 11,156 元·m⁻²</td><td style="text-align:left;font-family:var(--sans)">2025 年芙蓉区 003 号、029 号地块成交</td></tr>
+        <tr><td>钢材价格</td><td style="text-align:left;font-family:var(--sans)">HRB400E Φ18 长沙 3,130—3,340 元/吨</td><td style="text-align:left;font-family:var(--sans)">Mysteel 长沙建筑钢材指数，2026-12</td></tr>
+        <tr><td>地下车库建安</td><td style="text-align:left;font-family:var(--sans)">2,897—3,160 元·m⁻²</td><td style="text-align:left;font-family:var(--sans)">2025 年一季度房屋建筑工程造价指标（地下车库·框架/框剪）</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>七、假设与局限</h2>
+    <ul>
+      <li><b>未考虑需求响应与辅助服务市场收入。</b>若聚合 6.4 MW 调节容量参与湖南削峰响应，按 3—5 元/kWh 补偿测算，每年可再增加 100—200 万元收益，这部分在基准情景中未计入，属于保守处理。</li>
+      <li><b>未考虑车位产权销售。</b>若采用"部分车位使用权销售 + 部分自持运营"的模式，投资回收期会显著缩短，但本模型按纯自持运营测算。</li>
+      <li><b>车辆参与率是最大不确定性。</b>国内支持直流双向放电的乘用车仍集中于少数品牌，实际参与率可能低于 60% 的设定，需在敏感性分析中重点观察。</li>
+      <li><b>消防合规成本未单列。</b>GB/T 51313—2018 要求地下四层以下不得布置充电设施，若采用分层布置方案，需增加升降系统与独立防火单元，本模型仅在机械式竖井方案中部分体现。</li>
+      <li><b>地价与费率均为区间中值。</b>实际项目应以地块出让公告、施工图预算与供应商询价为准，本模型用于方案比选与量级判断，不作为决算依据。</li>
+    </ul>
+    <div class="note">本页所有数值随左侧参数实时变化。若需用于答辩材料，建议先固定一套参数并截图，同时在报告中注明取值依据与测算日期。</div>
+  </div>
+</section>
+
+</main>
+
+<div class="foot">
+  <div><b>V2G 城市地下能源枢纽 · 技术经济测算平台</b> · 中南大学 资源与安全工程学院</div>
+  <div>数据基准：2026 年 12 月 · 长沙 · 模型版本 v1.0</div>
+</div>
+
+<script>
+/* ============================================================================
+ *  V2G 地下停车项目 · 技术经济测算模型
+ *  ----------------------------------------------------------------------------
+ *  对外接口（便于后续嵌入主站）：
+ *    window.V2GModel.SITES            选址预设
+ *    window.V2GModel.SCHEMES          停车费率方案
+ *    window.V2GModel.DEFAULTS         投资模型默认参数
+ *    window.V2GModel.computeProject(inputs)       → 投资测算结果
+ *    window.V2GModel.optimizeUser(cfg)            → 车主调度与结算结果
+ *    window.V2GModel.calcParking(start,end,key)   → 停车费明细
+ *    window.V2GModel.touInfo(date)                → 分时电价信息
+ * ========================================================================== */
+
+/* ---------------------------- 1. 基础数据 ---------------------------- */
+
+const SITES = {
+  A: {
+    id:'A', name:'IFS 国金中心西侧', short:'IFS',
+    addr:'芙蓉区解放西路 188 号',
+    x:256, y:294, lx:15, anchor:'start',
+    landBench:13000, crowd:1.20, scheme:'ifs', recSpaces:600,
+    subway:'五一广场站 210 m / 黄兴广场站 380 m',
+    supply:'现状 IFS 地下 B3—B5 约 2,800 位，周末 11:00 后基本满位',
+    note:'商圈客流最强，客单价最高，但地价与拆迁成本也最高'
+  },
+  B: {
+    id:'B', name:'五一广场东北角', short:'广场东',
+    addr:'五一大道北侧 · 广场东北角',
+    x:272, y:100, lx:15, anchor:'start',
+    landBench:11000, crowd:1.12, scheme:'mall', recSpaces:700,
+    subway:'五一广场站 150 m（1/2 号线换乘）',
+    supply:'周边写字楼配建车位约 1,200 个，工作日白天缺口明显',
+    note:'地铁换乘核心，工作日通勤与商务停车需求稳定'
+  },
+  C: {
+    id:'C', name:'王府井 / 平和堂片区', short:'王府井',
+    addr:'五一大道 × 黄兴中路',
+    x:182, y:112, lx:-15, anchor:'end',
+    landBench:9500, crowd:1.00, scheme:'mall', recSpaces:600,
+    subway:'五一广场站 320 m',
+    supply:'百货自有车位约 600 个，费率较低，周转偏慢',
+    note:'传统百货商圈，停车费率低，适合走"薄利多停"路线'
+  },
+  D: {
+    id:'D', name:'坡子街 / 太平街南侧', short:'坡子街',
+    addr:'坡子街 × 太平街',
+    x:178, y:344, lx:15, anchor:'start',
+    landBench:8200, crowd:0.90, scheme:'gov', recSpaces:500,
+    subway:'黄兴广场站 450 m',
+    supply:'文旅街区以路侧停车为主，夜间缺口突出',
+    note:'夜市与文旅客流，夜间需求集中，适合 V2G 夜充夜放'
+  }
+};
+
+/* ============================================================
+   真实地图配置（高德地图 JS API 2.0）
+   —— 填上 key 之后，地图卡片自动换成可缩放拖拽的真实地图；
+      留空则继续用上面的 SVG 示意地图，页面不受影响。
+
+   申请步骤（免费）：
+     1. 打开 https://console.amap.com/dev/key/app ，注册并实名认证
+     2. 「创建新应用」→ 添加 Key，服务平台选「Web端(JS API)」
+     3. 把 Key 填到下面 key；2021-12-02 之后申请的还要填 securityJsCode
+     4. 本地调试若被域名白名单拦住，可在该 Key 里先留空域名限制
+
+   坐标：GCJ-02（高德坐标系），格式 [经度, 纬度]
+   可用 https://lbs.amap.com/tools/picker 输入地址拾取后替换下面四个点
+   ============================================================ */
+const MAP_CFG = {
+  key: '2f489f2e6454adafa7b80edfa17d7b3c',          // 高德 Web端(JS API) Key
+  securityJsCode: '15598f22c3d6be95f5fa3d5039de1872', // 配套安全密钥
+  zoom: 16.2,              // 初始缩放级别
+  style: 'amap://styles/whitesmoke',   // 淡色底图，与页面风格一致
+  coords: {
+    A: [112.97780, 28.19280],   // IFS 国金中心西侧（解放西路 188 号）
+    B: [112.97720, 28.19550],   // 五一广场东北角 · 五一大道北侧
+    C: [112.97520, 28.19580],   // 王府井 / 平和堂片区
+    D: [112.97350, 28.19180]    // 坡子街 × 太平街
+  }
+};
+
+/* 停车费率方案 */
+const SCHEMES = {
+  ifs: {
+    key:'ifs', name:'IFS 国金中心（市场调节价）', type:'mall',
+    first:12, hourly:6, cap:150, freeMin:0, unit:60, avgTicket:38,
+    desc:'首小时 12 元，之后 6 元/小时，不足 1 小时按 1 小时计'
+  },
+  mall: {
+    key:'mall', name:'商圈百货（市场调节价）', type:'mall',
+    first:10, hourly:5, cap:50, freeMin:0, unit:60, avgTicket:30,
+    desc:'首小时 10 元，之后 5 元/小时，24 小时封顶 50 元'
+  },
+  gov: {
+    key:'gov', name:'政府定价核心区', type:'gov',
+    dayFirst:4, dayHour:6, nightRate:1, nightStart:20, nightEnd:7,
+    cap:50, freeMin:15, unit:30, avgTicket:26,
+    desc:'白天首小时 4 元、之后 6 元/小时；夜间 1 元/小时；24 小时封顶 50 元；15 分钟内免费'
+  }
+};
+
+/* 湖南分时电价（湘发改价调规〔2025〕385 号） */
+const TOU = {
+  bands:[ [0,6,'valley'], [6,12,'flat'], [12,14,'valley'], [14,16,'flat'], [16,24,'peak'] ],
+  sharp:{ 1:[18,22], 7:[20,24], 8:[20,24], 12:[18,22] },
+  price:{ valley:0.4613, flat:0.9135, peak:1.3658, sharp:1.4273 },
+  label:{ valley:'谷', flat:'平', peak:'峰', sharp:'尖' }
+};
+
+function touInfo(date){
+  const h = date.getHours() + date.getMinutes()/60;
+  const m = date.getMonth()+1;
+  let type = 'flat';
+  for (const [a,b,t] of TOU.bands){ if (h >= a && h < b){ type = t; break; } }
+  const sp = TOU.sharp[m];
+  if (sp && h >= sp[0] && h < sp[1]) type = 'sharp';
+  return { type, price:TOU.price[type], label:TOU.label[type], month:m };
+}
+
+/* ---------------------------- 2. 投资模型默认参数 ---------------------------- */
+
+const DEFAULTS = {
+  site:'A', form:'flat', levels:2, spaces:600, areaPerSpace:33, floorHeight:3.6,
+  landMode:'grant', landBench:13000,
+  steelPrice:3150, structNonSteel:1780, steelPerSqm:0.12,
+  mepUnit:780, finUnit:260, earthUnit:48, pileUnit:260, shapeFactor:1.12, coverDepth:1.2,
+  chargerRatio:40, chargerPower:20, chargerPrice:17999, chargerInstall:13000,
+  simFactor:0.35, transUnit:450, existingKva:800, lvUnit:8000, meterUnit:2000,
+  platformBase:600000, platformPer:1500, mechUnit:35000,
+  turnover:2.40, avgTicket:38, discountPct:8,
+  chargeKwh:60, chargeFee:0.50, v2gKwh:22, v2gSpread:0.50, v2gRate:60, amenity:500,
+  years:20, discountRate:6, loanRatio:40, loanRate:3.85, buildYears:2, taxRate:25,
+  rentPerSqm:200
+};
+
+/* 土地取得方式：以商业基准楼面价为锚，按用地性质折算 */
+const LAND_MODE = {
+  grant:{ name:'协议出让（公共停车场用地）', factor:0.32 },
+  auction:{ name:'招拍挂（商业用地）', factor:1.00 },
+  lease:{ name:'既有空间租赁（无土地购置）', factor:0 }
+};
+
+const LAYER_COEF = [0.30,0.22,0.16,0.12,0.10,0.08,0.06,0.05,0.04,0.035,0.03,0.028,0.026,0.024,0.022,0.02,0.019,0.018,0.017,0.016];
+
+function layerCoefSum(L){
+  let s = 0;
+  for (let i=0;i<L;i++) s += LAYER_COEF[Math.min(i, LAYER_COEF.length-1)];
+  return s;
+}
+
+/* ---------------------------- 3. 核心计算 ---------------------------- */
+
+function computeProject(input){
+  const p = Object.assign({}, DEFAULTS, input || {});
+  const site = SITES[p.site] || SITES.A;
+  const L = Math.max(1, Math.min(20, p.levels));
+  const N = Math.max(20, p.spaces);
+  const a = p.areaPerSpace;
+  const S = N * a;
+  const h = p.floorHeight;
+  const V = S * h;
+  const perFloor = S / L;
+  const H = L * h + p.coverDepth;
+  const mech = p.form === 'mech';
+
+  const perimeter = mech
+    ? Math.PI * Math.sqrt(4 * perFloor / Math.PI)
+    : 4 * Math.sqrt(perFloor) * p.shapeFactor;
+
+  /* --- 支护单价随深度递增 --- */
+  let supUnit;
+  if (mech) supUnit = 2200;
+  else if (H < 6) supUnit = 450;
+  else if (H < 10) supUnit = 750;
+  else if (H < 14) supUnit = 1000;
+  else if (H < 20) supUnit = 1400;
+  else supUnit = 1900;
+
+  /* --- 建安 --- */
+  const structUnit = (p.structNonSteel * (mech ? 1.45 : 1)) + p.steelPerSqm * p.steelPrice;
+  const cEarth = S * H * p.earthUnit;
+  const cSupport = perimeter * H * supUnit;
+  const cPile = S * (mech ? 420 : p.pileUnit);
+  const cStruct = S * structUnit;
+  const cMep = S * (mech ? p.mepUnit * 1.25 : p.mepUnit);
+  const cFin = S * p.finUnit;
+  const cMech = mech ? N * p.mechUnit : 0;
+  const construction = cEarth + cSupport + cPile + cStruct + cMep + cFin + cMech;
+
+  /* --- 土地 --- */
+  const coefAvg = layerCoefSum(L) / L;
+  const mode = LAND_MODE[p.landMode] || LAND_MODE.grant;
+  const landUnit = p.landBench * coefAvg * mode.factor;
+  const cLand = p.landMode === 'lease' ? 0 : S * landUnit;
+  const annualRent = p.landMode === 'lease' ? S * p.rentPerSqm : 0;
+
+  /* --- 充电与配电 --- */
+  const M = Math.round(N * p.chargerRatio / 100);
+  const cChargerEquip = M * p.chargerPrice;
+  const cChargerInstall = M * p.chargerInstall;
+  const demandKva = M * p.chargerPower * p.simFactor / 0.9;
+  const addKva = Math.max(0, demandKva - p.existingKva);
+  const cTrans = addKva * p.transUnit;
+  const cLv = M * p.lvUnit;
+  const cMeter = M * p.meterUnit;
+  const cPlatform = M > 0 ? p.platformBase + M * p.platformPer : 0;
+  const charging = cChargerEquip + cChargerInstall + cTrans + cLv + cMeter + cPlatform;
+
+  /* --- 其他费 --- */
+  const cPre = construction * 0.055;
+  const cMgmt = construction * 0.020;
+  const cSuper = construction * 0.025;
+  const subtotal = construction + cLand + charging + cPre + cMgmt + cSuper;
+  const cReserve = subtotal * 0.05;
+  const cInterest = (subtotal + cReserve) * (p.loanRatio/100) * (p.loanRate/100) * (p.buildYears/2);
+  const capex = subtotal + cReserve + cInterest;
+
+  /* --- 收入（达产年） --- */
+  const turn = p.turnover * site.crowd;
+  const ticket = p.avgTicket;
+  const revPark = N * turn * ticket * 365 * (1 - p.discountPct/100);
+  const revCharge = M * p.chargeKwh * p.chargeFee * 365;
+  const revV2G = M * p.v2gKwh * p.v2gSpread * 365 * (p.v2gRate/100);
+  const revAmenity = N * p.amenity;
+  const revenue = revPark + revCharge + revV2G + revAmenity;
+
+  /* --- 运营成本（达产年，单位：元） --- */
+  const staff = Math.ceil(N/120) * 95000;
+  const oMaint = construction * 0.012;
+  const oEquip = charging * 0.03;
+  const oEnergy = S * 32;
+  const oInsure = capex * 0.0015;
+  const oMgmt = revenue * 0.03;
+  const oPropTax = construction * 0.7 * 0.012;
+  const oLandTax = perFloor * 12;
+  const oVat = revenue * 0.040;
+  const opex = staff + oMaint + oEquip + oEnergy + oInsure + oMgmt + oPropTax + oLandTax + oVat + annualRent;
+
+  const ebitda = revenue - opex;
+
+  /* --- 折旧 --- */
+  const depBuild = construction / 20;
+  const depEquip = charging / 8;
+  const depLand = cLand / 40;
+  const dep = depBuild + depEquip + depLand;
+
+  /* --- 年度现金流（含 3 年爬坡，累计值以 −总投资 为起点） --- */
+  const ramp = [0.70, 0.85, 1.00];
+  const rows = [];
+  let cum = -capex, cumDisc = -capex;
+  for (let y=1; y<=p.years; y++){
+    const f = y <= 3 ? ramp[y-1] : 1;
+    const r = revenue * f;
+    const op = (opex - oVat) + r * 0.040;     // 变动税费随收入缩放
+    const e = r - op;
+    const eb = e - dep;
+    const tax = Math.max(0, eb) * (p.taxRate/100);
+    const ncf = e - tax;
+    cum += ncf;
+    const df = Math.pow(1 + p.discountRate/100, y);
+    cumDisc += ncf / df;
+    rows.push({ y, revenue:r, opex:op, ebitda:e, dep, ebit:eb, tax, ncf, cum, cumDisc, df });
+  }
+
+  /* --- 回收期（累计现金流由负转正的时点） --- */
+  function payback(key){
+    let prev = -capex;
+    for (const r of rows){
+      const v = r[key];
+      if (v >= 0){
+        const frac = (v - prev) === 0 ? 0 : (0 - prev) / (v - prev);
+        return (r.y - 1) + Math.max(0, Math.min(1, frac));
+      }
+      prev = v;
+    }
+    return null;
+  }
+  const pbStatic = payback('cum');
+  const pbDynamic = payback('cumDisc');
+
+  /* --- NPV / IRR --- */
+  const npv = (rate) => {
+    let v = -capex;
+    for (const r of rows) v += r.ncf / Math.pow(1+rate, r.y);
+    return v;
+  };
+  let irr = null;
+  let lo = -0.5, hi = 1.0;
+  if (npv(lo) > 0 && npv(hi) < 0){
+    for (let i=0;i<80;i++){
+      const mid = (lo+hi)/2;
+      if (npv(mid) > 0) lo = mid; else hi = mid;
+    }
+    irr = (lo+hi)/2;
+  }
+  const npvBase = npv(p.discountRate/100);
+
+  /* --- 盈亏平衡（EBIT = 0） --- */
+  const fixedCost = opex - oVat + dep;
+  const contribRatio = (revenue - oVat) / revenue;
+  const beRevenue = fixedCost / Math.max(0.01, contribRatio - 0.04);
+  const beTurn = turn * beRevenue / revenue;
+
+  return {
+    p, site, N, L, S, V, H, perimeter, mech, M,
+    costs:{
+      land:cLand, earth:cEarth, support:cSupport, pile:cPile, struct:cStruct,
+      mep:cMep, fin:cFin, mech:cMech, charger:cChargerEquip, install:cChargerInstall,
+      trans:cTrans, lv:cLv, meter:cMeter, platform:cPlatform,
+      pre:cPre, mgmt:cMgmt, super:cSuper, reserve:cReserve, interest:cInterest
+    },
+    construction, charging, capex, subtotal,
+    landUnit, coefAvg, structUnit, supUnit, addKva, demandKva, annualRent,
+    revenue, revPark, revCharge, revV2G, revAmenity, opex, ebitda, dep,
+    rows, pbStatic, pbDynamic, irr, npvBase, beTurn, beRevenue,
+    turn, ticket
+  };
+}
+
+/* ---------------------------- 4. 停车费 ---------------------------- */
+
+function calcParking(start, end, key){
+  const sc = SCHEMES[key] || SCHEMES.ifs;
+  const t0 = +start, t1 = +end;
+  const totalMin = Math.max(0, (t1 - t0) / 60000);
+  const free = sc.freeMin || 0;
+  if (totalMin <= free) {
+    return { total:0, sc, blocks:0, billableMin:0, freeMin:free, capped:false };
+  }
+  const billable = totalMin - free;
+  const u = sc.unit;
+  const nBlocks = Math.ceil(billable / u - 1e-9);
+  const base = t0 + free * 60000;
+  const blocks = [];
+  let total = 0, dayFee = 0, dayIdx = 0, capped = false, dayCount = 0;
+
+  for (let i=0;i<nBlocks;i++){
+    const bs = base + i * u * 60000;
+    const d = new Date(bs);
+    const hr = d.getHours() + d.getMinutes()/60;
+    let rate;
+    if (sc.type === 'gov'){
+      const night = (hr >= sc.nightStart || hr < sc.nightEnd);
+      if (night) rate = sc.nightRate;
+      else { rate = dayCount < 2 ? sc.dayFirst : sc.dayHour; dayCount++; }
+    } else {
+      rate = (i*u < 60) ? sc.first : sc.hourly;
+    }
+    let amt = rate * u / 60;
+
+    const di = Math.floor((i*u)/1440);
+    if (di !== dayIdx){ dayIdx = di; dayFee = 0; }
+    if (sc.cap){
+      if (dayFee + amt > sc.cap){ amt = Math.max(0, sc.cap - dayFee); capped = true; }
+    }
+    dayFee += amt;
+    total += amt;
+    blocks.push({ i, from:bs, to:bs+u*60000, rate, amt, night:sc.type==='gov' && (hr>=sc.nightStart||hr<sc.nightEnd) });
+  }
+  return { total, sc, blocks, nBlocks, billableMin:billable, freeMin:free, capped };
+}
+
+/* ---------------------------- 5. 车主调度（动态规划） ---------------------------- */
+
+/**
+ * cfg: {
+ *   start:Date, end:Date, capacity:kWh, soc0:%, socTarget:%, socMin:%,
+ *   power:kW, allowV2G:bool, scheme:'ifs'|'mall'|'gov',
+ *   serviceFee:元/kWh, disPrice:元/kWh, degCost:元/kWh, etaC, etaD, share:%
+ * }
+ */
+function optimizeUser(cfg){
+  const STEP = 15, dt = STEP/60;
+  const t0 = cfg.start.getTime(), t1 = Math.max(cfg.end.getTime(), cfg.start.getTime()+STEP*60000);
+  let n = Math.round((t1-t0)/(STEP*60000));
+  n = Math.max(1, Math.min(n, 7*96));           // 上限 7 天
+
+  const cap = Math.max(10, cfg.capacity);
+  const etaC = cfg.etaC || 0.95, etaD = cfg.etaD || 0.95;
+  const eMin = Math.max(0, cfg.socMin/100*cap);
+  const eT = Math.min(cap, Math.max(0, cfg.socTarget/100*cap));
+  const e0 = Math.min(cap, Math.max(0, cfg.soc0/100*cap));
+  const ef = cfg.power * dt;
+  const dE = cap / 400;
+  const NS = 400;
+  const minIdx = Math.ceil(eMin/dE - 1e-6);
+  const needIdx = Math.min(NS, Math.ceil(eT/dE - 1e-6));
+  const startIdx = Math.max(minIdx, Math.min(NS, Math.round(e0/dE)));
+
+  const P = [], D = [], TY = [];
+  for (let i=0;i<n;i++){
+    const d = new Date(t0 + i*STEP*60000);
+    const info = touInfo(d);
+    TY.push(info.type);
+    P.push(info.price + (cfg.serviceFee || 0));
+    D.push((info.type === 'peak' || info.type === 'sharp') ? (cfg.disPrice || 0) : 0);
+  }
+
+  const ACT = cfg.allowV2G
+    ? [-1,-0.75,-0.5,-0.25,0,0.25,0.5,0.75,1]
+    : [0,0.25,0.5,0.75,1];
+
+  const INF = -1e15;
+  const policy = new Int8Array(n * (NS+1));
+  let next = new Float64Array(NS+1).fill(INF);
+  for (let s=needIdx; s<=NS; s++) next[s] = 0;
+
+  for (let t=n-1; t>=0; t--){
+    const cur = new Float64Array(NS+1).fill(INF);
+    const cp = P[t], dp = D[t];
+    for (let s=0; s<=NS; s++){
+      let best = INF, bi = 0;
+      for (let ai=0; ai<ACT.length; ai++){
+        const a = ACT[ai];
+        let de = 0;
+        if (a > 0) de = a*ef*etaC;
+        else if (a < 0) de = a*ef/etaD;
+        const s2 = Math.round((s*dE + de)/dE);
+        if (s2 < minIdx || s2 > NS) continue;
+        const nv = next[s2];
+        if (nv <= INF/2) continue;
+        let val = nv;
+        if (a > 0) val -= a*ef*cp;
+        else if (a < 0) val += (-a)*ef*dp - ((-a)*ef/etaD)*(cfg.degCost || 0);
+        if (val > best){ best = val; bi = ai; }
+      }
+      cur[s] = best;
+      policy[t*(NS+1)+s] = bi;
+    }
+    next = cur;
+  }
+
+  /* 回溯：先还原状态序列，再据此生成时序（避免连续能量累加的漂移） */
+  const acts = [], states = [];
+  let s = startIdx;
+  for (let t=0;t<n;t++){
+    const ai = policy[t*(NS+1)+s];
+    const a = ACT[ai] !== undefined ? ACT[ai] : 0;
+    const de = a>0 ? a*ef*etaC : (a<0 ? a*ef/etaD : 0);
+    let s2 = Math.round((s*dE + de)/dE);
+    s2 = Math.max(minIdx, Math.min(NS, s2));
+    acts.push(a); states.push(s2);
+    s = s2;
+  }
+
+  /* 生成时序 */
+  const slots = [];
+  let cost = 0, rev = 0, deg = 0, chg = 0, dis = 0;
+  for (let i=0;i<n;i++){
+    const a = acts[i];
+    const ge = a * ef;                       // 电网侧电量（负值为放电）
+    const e2 = states[i] * dE;
+    let c = 0, r = 0, dg = 0;
+    if (a > 0){ c = ge * P[i]; }
+    else if (a < 0){ r = (-ge) * D[i]; dg = (-ge/etaD) * (cfg.degCost || 0); }
+    cost += c; rev += r; deg += dg;
+    if (a > 0) chg += ge;
+    if (a < 0) dis += (-ge);
+    slots.push({
+      i, t: t0 + i*STEP*60000, type:TY[i], price:P[i] - (cfg.serviceFee||0),
+      chargeP: a>0 ? a*cfg.power : 0, dischargeP: a<0 ? (-a)*cfg.power : 0,
+      gridE: ge, cost:c, rev:r, deg:dg, soc: e2/cap*100, e:e2
+    });
+  }
+  const finalSoc = states[n-1] * dE / cap * 100;
+
+  /* 无 V2G 参照 */
+  let smartCost;
+  if (cfg.allowV2G) {
+    smartCost = optimizeUser(Object.assign({}, cfg, { allowV2G:false })).cost;
+  } else {
+    smartCost = cost;
+  }
+
+  /* 到场即充参照 */
+  let naiveCost = 0, ne = e0;
+  for (let i=0;i<n;i++){
+    if (ne >= eT - 1e-6) break;
+    const needGrid = (eT - ne) / etaC;
+    const ge = Math.min(ef, needGrid);
+    naiveCost += ge * P[i];
+    ne += ge * etaC;
+  }
+
+  const netCost = cost - rev + deg;
+  const v2gGain = Math.max(0, smartCost - netCost);
+  const sharePct = (cfg.share === undefined ? 80 : cfg.share) / 100;
+  const userGain = v2gGain * sharePct;
+
+  const parking = calcParking(cfg.start, cfg.end, cfg.scheme);
+  const offset = Math.min(parking.total, userGain);
+  const payable = parking.total - offset;
+  const refund = Math.max(0, userGain - parking.total);
+
+  return {
+    slots, n, step:STEP,
+    charged:chg, discharged:dis,
+    cost, rev, deg, netCost,
+    smartCost, naiveCost, v2gGain, userGain, sharePct,
+    parking, offset, payable, refund,
+    finalSoc,
+    durationH: (cfg.end - cfg.start)/3600000
+  };
+}
+
+/* ---------------------------- 6. UI 工具 ---------------------------- */
+
+const $ = (s, r) => (r||document).querySelector(s);
+const $$ = (s, r) => Array.from((r||document).querySelectorAll(s));
+
+/* v 单位：元。自动选择「万元 / 亿元」显示 */
+function fmtWan(v, dec){
+  if (!isFinite(v)) return '—';
+  if (Math.abs(v) < 1) return '0';
+  const wan = v / 10000;
+  if (Math.abs(wan) >= 10000) return (wan/10000).toFixed(2) + ' 亿';
+  const d = dec === undefined ? (Math.abs(wan) >= 100 ? 0 : 1) : dec;
+  return wan.toFixed(d) + ' 万';
+}
+function fmtMoney(v){
+  if (!isFinite(v)) return '—';
+  return v.toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+}
+function fmtNum(v, d){ return isFinite(v) ? v.toFixed(d===undefined?0:d) : '—'; }
+function pad2(n){ return String(n).padStart(2,'0'); }
+function fmtHM(ts){ const d = new Date(ts); return pad2(d.getHours()) + ':' + pad2(d.getMinutes()); }
+function fmtMD(ts){ const d = new Date(ts); return (d.getMonth()+1) + '/' + d.getDate(); }
+function fmtDT(ts){ const d = new Date(ts); return fmtMD(ts) + ' ' + fmtHM(ts); }
+function toLocalInput(d){
+  return d.getFullYear() + '-' + pad2(d.getMonth()+1) + '-' + pad2(d.getDate())
+       + 'T' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+}
+function num(v){ const n = parseFloat(v); return isFinite(n) ? n : 0; }
+
+/* ---------------------------- 7. 投资面板 ---------------------------- */
+
+const state = Object.assign({}, DEFAULTS);
+let lastResult = null;
+let scenario = 'base';
+
+const SCENARIOS = {
+  cons:{ turnover:2.05, avgTicket:34, chargerRatio:30, v2gSpread:0.38, v2gRate:45, discountRate:7 },
+  base:{},
+  opt:{ turnover:2.80, avgTicket:42, chargerRatio:50, v2gSpread:0.62, v2gRate:70, discountRate:5.5 }
+};
+
+const GROUPS = [
+  { id:'geo', title:'选址与规模', open:true, fields:[
+    { k:'site', type:'select', label:'选址', options:Object.values(SITES).map(s=>({v:s.id,t:s.name+' · '+s.addr})) },
+    { k:'form', type:'select', label:'车库形式', options:[{v:'flat',t:'平层自走式'},{v:'mech',t:'机械式竖井（圆筒）'}] },
+    { k:'levels', label:'地下层数', min:1, max:20, step:1, unit:'层' },
+    { k:'spaces', label:'车位数', min:100, max:2500, step:20, unit:'位' },
+    { k:'areaPerSpace', label:'单车位建筑面积', min:8, max:45, step:0.5, unit:'m²' },
+    { k:'floorHeight', label:'层高', min:2.8, max:4.2, step:0.1, unit:'m' },
+    { k:'_geo', type:'derived' }
+  ]},
+  { id:'land', title:'土地取得', open:true, fields:[
+    { k:'landMode', type:'select', label:'取得方式', options:Object.entries(LAND_MODE).map(([v,o])=>({v,t:o.name})) },
+    { k:'landBench', label:'地表楼面地价', min:3000, max:22000, step:100, unit:'元/m²' },
+    { k:'_land', type:'derived' }
+  ]},
+  { id:'eng', title:'工程单价（高级）', open:false, fields:[
+    { k:'steelPrice', label:'钢材价格（HRB400E）', min:2400, max:5200, step:10, unit:'元/t' },
+    { k:'structNonSteel', label:'结构非钢材单方', min:1200, max:2400, step:10, unit:'元/m²' },
+    { k:'mepUnit', label:'机电安装单方', min:500, max:1200, step:10, unit:'元/m²' },
+    { k:'finUnit', label:'装饰装修单方', min:120, max:500, step:10, unit:'元/m²' },
+    { k:'earthUnit', label:'土方开挖外运单价', min:25, max:90, step:1, unit:'元/m³' },
+    { k:'pileUnit', label:'桩基础单方', min:120, max:500, step:10, unit:'元/m²' }
+  ]},
+  { id:'power', title:'充电与配电', open:true, fields:[
+    { k:'chargerRatio', label:'V2G 桩覆盖率', min:0, max:100, step:1, unit:'%' },
+    { k:'chargerPower', label:'单桩功率', min:7, max:60, step:1, unit:'kW' },
+    { k:'chargerPrice', label:'桩单价（含服务包）', min:4000, max:90000, step:1, unit:'元' },
+    { k:'simFactor', label:'负荷同时率', min:0.15, max:1, step:0.01, unit:'' },
+    { k:'existingKva', label:'既有配电容量', min:0, max:5000, step:50, unit:'kVA' },
+    { k:'_power', type:'derived' }
+  ]},
+  { id:'ops', title:'运营与收入', open:true, fields:[
+    { k:'turnover', label:'日均周转率', min:0.6, max:5, step:0.05, unit:'次/位' },
+    { k:'avgTicket', label:'平均单次停车费', min:8, max:80, step:1, unit:'元' },
+    { k:'discountPct', label:'免费与优惠折让', min:0, max:40, step:1, unit:'%' },
+    { k:'chargeKwh', label:'单桩日均充电量', min:0, max:200, step:1, unit:'kWh' },
+    { k:'chargeFee', label:'充电服务费', min:0, max:1.2, step:0.01, unit:'元/kWh' },
+    { k:'v2gKwh', label:'单桩日均放电量', min:0, max:120, step:1, unit:'kWh' },
+    { k:'v2gSpread', label:'V2G 站端净价差', min:0, max:1.2, step:0.01, unit:'元/kWh' },
+    { k:'v2gRate', label:'车辆参与率', min:0, max:100, step:1, unit:'%' }
+  ]},
+  { id:'fin', title:'财务参数', open:false, fields:[
+    { k:'years', label:'计算期', min:10, max:30, step:1, unit:'年' },
+    { k:'discountRate', label:'折现率', min:3, max:12, step:0.1, unit:'%' },
+    { k:'loanRatio', label:'贷款比例', min:0, max:80, step:5, unit:'%' },
+    { k:'loanRate', label:'贷款利率', min:2, max:8, step:0.05, unit:'%' },
+    { k:'buildYears', label:'建设期', min:1, max:4, step:0.5, unit:'年' }
+  ]}
+];
+
+function buildInvestPanel(){
+  const host = $('#investFields');
+  let html = '';
+  for (const g of GROUPS){
+    html += `<div class="grp${g.open?'':' closed'}" data-g="${g.id}">
+      <div class="grp-h"><span class="idx">${g.title.slice(0,1)}</span>${g.title}
+        <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+      </div><div class="grp-b">`;
+    for (const f of g.fields){
+      if (f.type === 'derived'){
+        html += `<div class="subline" id="der_${f.k}"></div>`;
+      } else if (f.type === 'select'){
+        html += `<div class="field"><div class="fl"><label>${f.label}</label></div>
+          <select data-k="${f.k}">${f.options.map(o=>`<option value="${o.v}">${o.t}</option>`).join('')}</select></div>`;
+      } else {
+        html += `<div class="field">
+          <div class="fl"><label>${f.label}</label>
+            <span class="val"><input type="number" data-num="${f.k}" min="${f.min}" max="${f.max}" step="${f.step}"><em>${f.unit||''}</em></span>
+          </div>
+          <input type="range" data-rng="${f.k}" min="${f.min}" max="${f.max}" step="${f.step}">
+        </div>`;
+      }
+    }
+    html += `</div></div>`;
+  }
+  host.innerHTML = html;
+
+  $$('.grp-h', host).forEach(el=>{
+    el.addEventListener('click', ()=> el.parentElement.classList.toggle('closed'));
+  });
+
+  $$('input[type=range]', host).forEach(el=>{
+    el.addEventListener('input', ()=>{
+      const k = el.dataset.rng;
+      state[k] = num(el.value);
+      syncField(k);
+      renderInvest();
+    });
+  });
+  $$('input[type=number]', host).forEach(el=>{
+    el.addEventListener('input', ()=>{
+      const k = el.dataset.num;
+      const v = num(el.value);
+      state[k] = v;
+      const rng = $(`[data-rng="${k}"]`, host);
+      if (rng) rng.value = v;
+      renderInvest();
+    });
+  });
+  $$('select', host).forEach(el=>{
+    el.addEventListener('change', ()=>{
+      const k = el.dataset.k;
+      state[k] = el.value;
+      if (k === 'site'){
+        applySite(el.value);
+      }
+      if (k === 'form'){
+        if (el.value === 'mech'){ state.areaPerSpace = 10; state.floorHeight = 3.0; state.levels = 12; state.spaces = Math.min(state.spaces, 600); }
+        else { state.areaPerSpace = 33; state.floorHeight = 3.6; state.levels = 2; }
+        syncAll();
+      }
+      renderInvest();
+    });
+  });
+}
+
+function applySite(id){
+  const s = SITES[id];
+  state.landBench = s.landBench;
+  state.avgTicket = SCHEMES[s.scheme].avgTicket;
+  state.spaces = s.recSpaces;
+  state.chargerRatio = 40;
+  syncAll();
+}
+
+function syncField(k){
+  const host = $('#investFields');
+  const n = $(`[data-num="${k}"]`, host);
+  const r = $(`[data-rng="${k}"]`, host);
+  if (n) n.value = state[k];
+  if (r) r.value = state[k];
+}
+function syncAll(){
+  for (const key of Object.keys(state)){
+    if (typeof state[key] === 'number') syncField(key);
+  }
+  const host = $('#investFields');
+  const sel = $(`select[data-k="site"]`, host); if (sel) sel.value = state.site;
+  const form = $(`select[data-k="form"]`, host); if (form) form.value = state.form;
+  const lm = $(`select[data-k="landMode"]`, host); if (lm) lm.value = state.landMode;
+}
+
+/* ---------------------------- 8. 地图 ---------------------------- */
+
+/* ---------------------------- 8. 选址地图 ---------------------------- */
+
+let aMap = null;
+const aMarkers = {};
+let lastMapSite = null;
+
+/* 有 Key 就加载高德；没有 Key 就用 SVG 示意图，两者互不影响 */
+function initRealMap(){
+  if (!MAP_CFG || !MAP_CFG.key) return;
+  try {
+    window._AMapSecurityConfig = { securityJsCode: MAP_CFG.securityJsCode || '' };
+    const s = document.createElement('script');
+    s.src = 'https://webapi.amap.com/maps?v=2.0&key=' + encodeURIComponent(MAP_CFG.key);
+    s.async = true;
+    s.onload = function(){
+      try { buildRealMap(); }
+      catch (e) { console.warn('[地图] 初始化失败，继续使用示意图', e); }
+    };
+    s.onerror = function(){ console.warn('[地图] 高德脚本加载失败，继续使用示意图'); };
+    document.head.appendChild(s);
+  } catch (e) {
+    console.warn('[地图] 初始化异常', e);
+  }
+}
+
+function buildRealMap(){
+  if (!window.AMap || !MAP_CFG.key) return;
+  const stage = $('#mapCanvas');
+  const svg = $('#mapSvg');
+  if (!stage) return;
+
+  // 先让画布有尺寸（示意图仍盖在上面，等地图真正出图再撤）
+  stage.hidden = false;
+
+  aMap = new AMap.Map(stage, {
+    zoom: MAP_CFG.zoom,
+    center: MAP_CFG.coords[state.site] || MAP_CFG.coords.A,
+    mapStyle: MAP_CFG.style,
+    viewMode: '2D',
+    showLabel: true,
+    zooms: [14, 19]
+  });
+
+  Object.values(SITES).forEach(s => {
+    const pos = MAP_CFG.coords[s.id];
+    if (!pos) return;
+
+    const el = document.createElement('div');
+    el.className = 'am-site';
+    el.title = s.name + ' · ' + s.addr;
+    el.innerHTML = '<span class="am-halo"></span><span class="am-dot"></span>' +
+                   '<span class="am-name">' + s.short + '</span>';
+    el.addEventListener('click', function(ev){
+      ev.stopPropagation();
+      state.site = s.id;
+      const sel = $('select[data-k="site"]');
+      if (sel) sel.value = s.id;
+      applySite(s.id);
+      renderInvest();
+    });
+
+    const marker = new AMap.Marker({
+      position: pos,
+      content: el,
+      offset: new AMap.Pixel(-7, -7),   // 让 14px 的圆点中心压在坐标上
+      zIndex: 120
+    });
+    marker.setMap(aMap);
+    aMarkers[s.id] = { marker: marker, el: el };
+  });
+
+  // 地图真正出图后，再撤掉示意图；6 秒还没好就继续用示意图（例如 Key 无效）
+  let revealed = false;
+  const reveal = function(){
+    if (revealed) return;
+    revealed = true;
+    // 初始视野：四个点位一起框进来（右侧多留一点给标签）
+    try {
+      const overlays = Object.keys(aMarkers).map(k => aMarkers[k].marker);
+      if (overlays.length && aMap.setFitView) {
+        // 右侧多留 72px：标签在点的右边，不然会被卡片边缘裁掉
+        aMap.setFitView(overlays, false, [40, 72, 42, 34], 17);
+      }
+    } catch (e) { /* 视野设置失败不影响使用 */ }
+    if (svg) svg.style.display = 'none';
+    const note = $('#mapNote');
+    if (note) note.textContent = '高德地图 · 点位为示意标注';
+    lastMapSite = null;
+    updateMapActive();
+  };
+  if (aMap.on) aMap.on('complete', reveal);
+  setTimeout(function(){
+    if (!revealed){
+      console.warn('[地图] 高德地图未按时出图，已保留示意图（请检查 Key、域名白名单，或所在页面是否限制了外部请求）');
+      const note = $('#mapNote');
+      if (note) note.textContent = '示意图 · 当前环境未加载地图';
+    }
+  }, 6000);
+}
+
+function drawMap(){
+  const svg = $('#mapSvg');
+  const roads = `
+    <defs>
+      <filter id="mShadow" x="-20%" y="-20%" width="140%" height="140%">
+        <feDropShadow dx="0" dy="1" stdDeviation="1.2" flood-color="#0b1622" flood-opacity=".07"/>
+      </filter>
+    </defs>
+    <rect x="0" y="0" width="520" height="400" fill="#eef4f9"/>
+    <path d="M0,0 L92,0 C82,72 88,142 74,206 C62,268 80,336 66,400 L0,400 Z" fill="#cfe4f2"/>
+    <path d="M0,0 L92,0 C82,72 88,142 74,206 C62,268 80,336 66,400 L0,400 Z" fill="none" stroke="#b6d4e8" stroke-width="1.4"/>
+    <text x="26" y="230" fill="#8fb4cc" font-size="10" font-family="monospace" letter-spacing="3"
+      transform="rotate(-90 26 230)" text-anchor="middle">湘江</text>
+    <ellipse cx="72" cy="200" rx="9" ry="52" fill="#bcd9ea" stroke="#a8cbdf"/>
+    <text x="72" y="200" fill="#7fa8c4" font-size="7" text-anchor="middle" font-family="monospace"
+      transform="rotate(-90 72 200)" letter-spacing="2">橘子洲</text>
+
+    <!-- 街区底色 -->
+    <g fill="#e6edf5">
+      <rect x="96" y="20" width="230" height="108" rx="3"/>
+      <rect x="356" y="20" width="164" height="108" rx="3"/>
+      <rect x="96" y="152" width="128" height="90" rx="3"/>
+      <rect x="246" y="152" width="90" height="90" rx="3"/>
+      <rect x="356" y="152" width="164" height="90" rx="3"/>
+      <rect x="96" y="264" width="128" height="52" rx="3"/>
+      <rect x="246" y="264" width="90" height="52" rx="3"/>
+      <rect x="356" y="264" width="164" height="52" rx="3"/>
+      <rect x="96" y="336" width="128" height="64" rx="3"/>
+      <rect x="246" y="336" width="90" height="64" rx="3"/>
+      <rect x="356" y="336" width="164" height="64" rx="3"/>
+    </g>
+
+    <!-- 道路 -->
+    <g filter="url(#mShadow)">
+      <rect x="92" y="132" width="428" height="15" fill="#fff"/>
+      <rect x="228" y="20" width="14" height="380" fill="#fff"/>
+      <rect x="92" y="246" width="428" height="13" fill="#fff"/>
+      <rect x="340" y="20" width="11" height="226" fill="#fff"/>
+      <rect x="164" y="259" width="7" height="141" fill="#fff"/>
+      <rect x="92" y="322" width="136" height="8" fill="#fff"/>
+    </g>
+
+    <!-- 地铁 -->
+    <line x1="235" y1="20" x2="235" y2="400" stroke="#8b6bff" stroke-width="1.6" stroke-dasharray="6 5" opacity=".55"/>
+    <line x1="92" y1="139.5" x2="520" y2="139.5" stroke="#f75092" stroke-width="1.6" stroke-dasharray="6 5" opacity=".45"/>
+
+    <!-- 建筑 -->
+    <g stroke="#cfdce8" stroke-width="1">
+      <rect x="160" y="92" width="56" height="34" fill="#dbe6f1" rx="2"/>
+      <rect x="252" y="92" width="64" height="34" fill="#dbe6f1" rx="2"/>
+      <rect x="244" y="266" width="86" height="62" fill="#cfdded" rx="2"/>
+      <rect x="106" y="176" width="46" height="30" fill="#e9f0f7" rx="2"/>
+      <rect x="300" y="176" width="32" height="30" fill="#e9f0f7" rx="2"/>
+      <rect x="112" y="340" width="44" height="34" fill="#e9f0f7" rx="2"/>
+      <rect x="376" y="176" width="58" height="52" fill="#e9f0f7" rx="2"/>
+    </g>
+    <rect x="190" y="152" width="38" height="88" fill="#dcefe6" stroke="#c6e2d6" rx="2"/>
+    <text x="209" y="200" fill="#6fa78f" font-size="7.2" text-anchor="middle" font-family="monospace"
+      transform="rotate(-90 209 200)" letter-spacing="1">五一广场</text>
+
+    <!-- 道路名 -->
+    <g font-family="monospace" font-size="8.5" fill="#7d8fa3" paint-order="stroke" stroke="#eef4f9" stroke-width="3">
+      <text x="286" y="127">五一大道</text>
+      <text x="404" y="241">解放西路</text>
+      <text x="336" y="60" transform="rotate(-90 336 60)" text-anchor="start">蔡锷中路</text>
+      <text x="222" y="384" transform="rotate(-90 222 384)" text-anchor="start">黄兴中路</text>
+      <text x="160" y="306" transform="rotate(-90 160 306)" text-anchor="start">太平街</text>
+      <text x="100" y="336">坡子街</text>
+    </g>
+
+    <!-- 地铁站 -->
+    <g>
+      <circle cx="235" cy="139.5" r="6.5" fill="#fff" stroke="#8b6bff" stroke-width="2.6"/>
+      <circle cx="235" cy="139.5" r="2.2" fill="#8b6bff"/>
+      <text x="244" y="158" fill="#6244e0" font-size="7.5" font-family="monospace" paint-order="stroke" stroke="#eef4f9" stroke-width="2.5">五一广场站</text>
+    </g>
+  `;
+  let sites = '';
+  for (const s of Object.values(SITES)){
+    sites += `<g class="site" data-site="${s.id}">
+      <circle class="pulse" cx="${s.x}" cy="${s.y}"/>
+      <circle class="site-halo" cx="${s.x}" cy="${s.y}" r="13"/>
+      <circle class="dot" cx="${s.x}" cy="${s.y}"/>
+      <text x="${s.x + s.lx}" y="${s.y + 3.5}" text-anchor="${s.anchor}" paint-order="stroke" stroke="#eef4f9" stroke-width="3">${s.short}</text>
+    </g>`;
+  }
+  svg.innerHTML = roads + sites;
+  $$('.site', svg).forEach(g=>{
+    g.addEventListener('click', ()=>{
+      const id = g.dataset.site;
+      state.site = id;
+      const sel = $('select[data-k="site"]');
+      if (sel) sel.value = id;
+      applySite(id);
+      renderInvest();
+    });
+  });
+}
+
+function updateMapActive(){
+  $$('#mapSvg .site').forEach(g=> g.classList.toggle('on', g.dataset.site === state.site));
+  Object.keys(aMarkers).forEach(id=>{
+    aMarkers[id].el.classList.toggle('on', id === state.site);
+  });
+  // 只切换高亮，不挪视野——四个点位同屏对照更有用，想看细节自己缩放
+}
+
+/* ---------------------------- 9. 投资结果渲染 ---------------------------- */
+
+function renderInvest(){
+  const r = computeProject(state);
+  lastResult = r;
+  updateMapActive();
+
+  /* KPI */
+  const pbS = r.pbStatic === null ? '—' : (r.pbStatic + r.p.buildYears).toFixed(1);
+  const pbD = r.pbDynamic === null ? '—' : (r.pbDynamic + r.p.buildYears).toFixed(1);
+  const irrTxt = r.irr === null ? '＜0' : (r.irr*100).toFixed(1);
+  $('#investKpis').innerHTML = `
+    <div class="kpi hero-kpi"><div class="k-l">静态投资回收期</div>
+      <div class="k-v">${pbS}<small>年</small></div>
+      <div class="k-s">含 ${r.p.buildYears} 年建设期</div></div>
+    <div class="kpi"><div class="k-l">项目总投资</div>
+      <div class="k-v">${fmtWan(r.capex)}</div>
+      <div class="k-s">单车位 ${(r.capex/r.N/10000).toFixed(1)} 万元</div></div>
+    <div class="kpi"><div class="k-l">达产年 EBITDA</div>
+      <div class="k-v">${fmtWan(r.ebitda)}</div>
+      <div class="k-s">收入 ${fmtWan(r.revenue)}元</div></div>
+    <div class="kpi"><div class="k-l">动态回收期</div>
+      <div class="k-v">${pbD}<small>年</small></div>
+      <div class="k-s">折现率 ${r.p.discountRate}%</div></div>
+    <div class="kpi"><div class="k-l">全投资 IRR</div>
+      <div class="k-v">${irrTxt}<small>%</small></div>
+      <div class="k-s">NPV ${fmtWan(r.npvBase)}元</div></div>
+    <div class="kpi"><div class="k-l">盈亏平衡周转率</div>
+      <div class="k-v">${r.beTurn.toFixed(2)}<small>次/位·日</small></div>
+      <div class="k-s">当前 ${r.turn.toFixed(2)} 次</div></div>
+  `;
+
+  /* 地图信息 */
+  const s = r.site;
+  $('#mapCoord').textContent = s.id + ' 号点位';
+  $('#mapInfo').innerHTML = `
+    <h4>${s.name}</h4>
+    <div class="addr">${s.addr}</div>
+    <div class="map-grid">
+      <div class="mi"><span>地表楼面价</span><b>${fmtMoney(s.landBench)} 元/m²</b></div>
+      <div class="mi"><span>地下修正后</span><b>${fmtMoney(r.landUnit)} 元/m²</b></div>
+      <div class="mi"><span>建议车位</span><b>${s.recSpaces} 位</b></div>
+      <div class="mi"><span>客流系数</span><b>${s.crowd.toFixed(2)}</b></div>
+      <div class="mi"><span>停车方案</span><b>${SCHEMES[s.scheme].name.replace(/（.*?）/,'')}</b></div>
+      <div class="mi"><span>地铁</span><b style="font-size:10px;font-family:var(--sans);font-weight:500">${s.subway}</b></div>
+    </div>
+    <div class="hint" style="margin-top:8px">${s.note}</div>
+  `;
+
+  /* 成本构成 */
+  const items = [
+    { k:'land', n:'土地取得', c:'#8b6bff', v:r.costs.land, sub:'地下空间出让金' },
+    { k:'struct', n:'主体结构', c:'#4a7fb5', v:r.costs.struct, sub:r.structUnit.toFixed(0)+' 元/m²' },
+    { k:'mep', n:'机电安装', c:'#63a4c9', v:r.costs.mep, sub:'通风消防照明' },
+    { k:'earth', n:'土方工程', c:'#9fb8cc', v:r.costs.earth, sub:r.costs.earth>0?fmtWan(r.costs.earth,0):'' },
+    { k:'support', n:'基坑支护', c:'#7f9db8', v:r.costs.support, sub:r.supUnit+' 元/m²' },
+    { k:'pile', n:'桩基础', c:'#b3c6d6', v:r.costs.pile, sub:'' },
+    { k:'fin', n:'装饰装修', c:'#cdd9e4', v:r.costs.fin, sub:'' },
+    { k:'mech', n:'机械泊位', c:'#e0a3bd', v:r.costs.mech, sub:'' },
+    { k:'charger', n:'V2G 充电系统', c:'#f75092', v:r.charging, sub:r.M+' 台' },
+    { k:'other', n:'其他及预备费', c:'#d9e2ec', v:r.costs.pre + r.costs.mgmt + r.costs.super + r.costs.reserve + r.costs.interest, sub:'含建设期利息' }
+  ].filter(x=>x.v > 0.5);
+
+  const total = items.reduce((a,b)=>a+b.v, 0);
+  $('#costBar').innerHTML = items.map(x=>`<div style="width:${(x.v/total*100).toFixed(2)}%;background:${x.c}" title="${x.n} ${fmtWan(x.v)}元"></div>`).join('');
+  let cl = '';
+  for (const x of items){
+    cl += `<div class="crow"><span class="dot" style="background:${x.c}"></span>
+      <span class="nm">${x.n}${x.sub?`<small>${x.sub}</small>`:''}</span>
+      <span class="amt">${fmtWan(x.v,0)}</span>
+      <span class="pc">${(x.v/total*100).toFixed(1)}%</span></div>`;
+  }
+  cl += `<div class="crow total"><span></span><span class="nm">项目总投资</span>
+    <span class="amt">${fmtWan(r.capex)}</span><span class="pc">100%</span></div>`;
+  cl += `<div class="coststats">
+    <div><span>建安单方</span><b>${(r.construction/r.S).toFixed(0)}</b><em>元/m²</em></div>
+    <div><span>土地单方</span><b>${(r.costs.land/r.S).toFixed(0)}</b><em>元/m²</em></div>
+    <div><span>充电单方</span><b>${(r.charging/r.S).toFixed(0)}</b><em>元/m²</em></div>
+  </div>`;
+  $('#costList').innerHTML = cl;
+  $('#costPerSqm').textContent = (r.capex/r.S).toFixed(0) + ' 元/m² · ' + (r.capex/r.N/10000).toFixed(1) + ' 万/位';
+
+  /* 现金流图 */
+  renderCashflow(r);
+
+  /* 敏感性 */
+  renderSensitivity(r);
+
+  /* 年度收支 */
+  renderAnnual(r);
+
+  /* 估算表 */
+  renderCapexTable(r);
+
+  /* 派生行 */
+  const der = (id, html) => { const el = document.getElementById(id); if (el) el.innerHTML = html; };
+  der('der__geo', `<span>建筑面积 <b>${fmtMoney(r.S)} m²</b></span><span>体积 <b>${fmtMoney(r.V)} m³</b></span><span>基坑深 <b>${r.H.toFixed(1)} m</b></span>`);
+  der('der__land', `<span>综合修正系数 <b>${r.coefAvg.toFixed(3)}</b></span><span>折合楼面价 <b>${fmtMoney(r.landUnit)} 元/m²</b></span><span>${r.p.landMode==='lease'?'年租金':'土地费'} <b>${r.p.landMode==='lease'?fmtWan(r.annualRent)+'/年':fmtWan(r.costs.land)}元</b></span>`);
+  der('der__power', `<span>桩数 <b>${r.M} 台</b></span><span>需用容量 <b>${fmtMoney(r.demandKva)} kVA</b></span><span>需增容 <b>${fmtMoney(r.addKva)} kVA</b></span>`);
+}
+
+function renderCashflow(r){
+  const W = 1160, H = 300, P = { l:66, r:18, t:18, b:34 };
+  /* 含第 0 年（投入年）的完整序列 */
+  const rows = [{ y:0, cum:-r.capex, cumDisc:-r.capex }].concat(r.rows);
+  const maxV = Math.max(0, ...rows.map(d=>d.cum), ...rows.map(d=>d.cumDisc)) * 1.06;
+  const minV = -r.capex * 1.14;
+  const pad = (maxV - minV) * 0.04;
+  const lo = minV - pad, hi = maxV + pad;
+  const x = i => P.l + (i/(rows.length-1))*(W-P.l-P.r);
+  const y = v => P.t + (hi - v)/(hi-lo)*(H-P.t-P.b);
+
+  /* 取整刻度 */
+  const rawStep = (hi-lo)/5;
+  const mag = Math.pow(10, Math.floor(Math.log10(Math.abs(rawStep))));
+  const norm = rawStep/mag;
+  const step = (norm <= 1 ? 1 : norm <= 2 ? 2 : norm <= 5 ? 5 : 10) * mag;
+  const tickTop = Math.ceil(hi/step)*step;
+
+  let g = '';
+  for (let v = tickTop; v >= lo; v -= step){
+    const yy = y(v);
+    if (yy < P.t-1 || yy > H-P.b+1) continue;
+    g += `<line class="grid-line" x1="${P.l}" y1="${yy}" x2="${W-P.r}" y2="${yy}"/>`;
+    g += `<text x="${P.l-8}" y="${yy+3.5}" text-anchor="end">${fmtWan(v)}</text>`;
+  }
+  /* 零线 */
+  const y0 = y(0);
+  g += `<line class="axis-line" x1="${P.l}" y1="${y0}" x2="${W-P.r}" y2="${y0}"/>`;
+
+  /* 面积 */
+  const path = (key) => rows.map((d,i)=> (i? 'L':'M') + x(i) + ',' + y(d[key])).join(' ');
+  g += `<path d="${path('cum')} L ${x(rows.length-1)},${y0} L ${x(0)},${y0} Z" fill="url(#cfGrad)" opacity=".5"/>`;
+  g += `<defs><linearGradient id="cfGrad" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#8b6bff" stop-opacity=".3"/>
+    <stop offset="1" stop-color="#8b6bff" stop-opacity="0"/>
+  </linearGradient></defs>`;
+
+  g += `<path d="${path('cum')}" fill="none" stroke="#6244e0" stroke-width="2.4" stroke-linejoin="round"/>`;
+  g += `<path d="${path('cumDisc')}" fill="none" stroke="#f75092" stroke-width="2" stroke-dasharray="5 3" stroke-linejoin="round"/>`;
+
+  /* 起点 */
+  g += `<circle cx="${x(0)}" cy="${y(-r.capex)}" r="3.4" fill="#6244e0"/>`;
+  g += `<text x="${x(0)+9}" y="${y(-r.capex)-7}" fill="#6244e0" font-size="9">投入 ${fmtWan(r.capex)}</text>`;
+
+  /* 回收点 */
+  function markCross(key, color, label){
+    let prev = -r.capex;
+    for (let i=1;i<rows.length;i++){
+      const v = rows[i][key];
+      if (v >= 0){
+        const frac = (v - prev) === 0 ? 0 : (0 - prev)/(v - prev);
+        const px = x(i-1) + frac*(x(i)-x(i-1));
+        g += `<line x1="${px}" y1="${P.t}" x2="${px}" y2="${H-P.b}" stroke="${color}" stroke-width="1" stroke-dasharray="3 3" opacity=".5"/>`;
+        g += `<circle cx="${px}" cy="${y0}" r="5" fill="#fff" stroke="${color}" stroke-width="2.5"/>`;
+        g += `<text x="${px+7}" y="${P.t+14}" fill="${color}" font-size="9.5" font-weight="600">${label}</text>`;
+        return;
+      }
+      prev = v;
+    }
+  }
+  if (r.pbStatic !== null) markCross('cum', '#6244e0', `静态 ${(r.pbStatic+r.p.buildYears).toFixed(1)} 年`);
+  if (r.pbDynamic !== null) markCross('cumDisc', '#d62f75', `动态 ${(r.pbDynamic+r.p.buildYears).toFixed(1)} 年`);
+
+  /* x 轴 */
+  rows.forEach((d,i)=>{
+    if (i % Math.ceil((rows.length-1)/9) === 0 || i === rows.length-1){
+      g += `<text x="${x(i)}" y="${H-12}" text-anchor="middle">${d.y===0?'投入':('第'+d.y+'年')}</text>`;
+    }
+  });
+
+  $('#cashflowChart').innerHTML = `<svg class="chart" viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block">${g}</svg>`;
+  $('#cfNote').textContent = `静态 ${r.pbStatic===null?'—':(r.pbStatic+r.p.buildYears).toFixed(1)} 年 · 动态 ${r.pbDynamic===null?'—':(r.pbDynamic+r.p.buildYears).toFixed(1)} 年`;
+}
+
+function renderSensitivity(base){
+  const factors = [
+    { n:'停车费单价', k:'avgTicket', d:0.15, base:state.avgTicket },
+    { n:'日均周转率', k:'turnover', d:0.15, base:state.turnover },
+    { n:'土地楼面价', k:'landBench', d:0.20, base:state.landBench },
+    { n:'钢材价格', k:'steelPrice', d:0.15, base:state.steelPrice },
+    { n:'桩覆盖率', k:'chargerRatio', d:0.25, base:state.chargerRatio },
+    { n:'V2G 站端价差', k:'v2gSpread', d:0.25, base:state.v2gSpread }
+  ];
+  const basePb = base.pbStatic + base.p.buildYears;
+  const res = factors.map(f=>{
+    const mk = (mul) => {
+      const s2 = Object.assign({}, state, { [f.k]: f.base*mul });
+      const rr = computeProject(s2);
+      return rr.pbStatic === null ? 40 : rr.pbStatic + rr.p.buildYears;
+    };
+    const lo = mk(1 - f.d), hi = mk(1 + f.d);
+    const mn = Math.min(lo, hi), mx = Math.max(lo, hi);
+    // 左＝回收期延长（坏），右＝缩短（好）
+    return { n:f.n, lo, hi, mn, mx, down: Math.max(0, mx - basePb), up: Math.max(0, basePb - mn) };
+  });
+  const maxSpan = Math.max(...res.map(x=> Math.max(x.down, x.up)), 0.1);
+  res.sort((a,b)=> Math.max(b.down,b.up) - Math.max(a.down,a.up));
+
+  let html = '';
+  for (const x of res){
+    const wl = Math.min(47, x.down/maxSpan*47);
+    const wh = Math.min(47, x.up/maxSpan*47);
+    html += `<div class="sens-row">
+      <span class="nm">${x.n}</span>
+      <div class="sens-track">
+        <div class="base"></div>
+        <div class="sens-bar neg" style="right:50%;width:${wl}%"></div>
+        <div class="sens-bar pos" style="left:50%;width:${wh}%"></div>
+      </div>
+      <span class="vv">${x.mn.toFixed(1)} – ${x.mx.toFixed(1)} 年</span>
+    </div>`;
+  }
+  html += `<div class="hint" style="margin-top:10px">基准回收期 <b>${basePb.toFixed(1)} 年</b>。左侧（品红）为回收期延长，右侧（绿色）为缩短，长度表示该因素 ±15%—25% 波动下的影响幅度。</div>`;
+  $('#sensitivity').innerHTML = html;
+}
+
+function renderAnnual(r){
+  const rows = [
+    { n:'停车费收入', v:r.revPark, c:'#0a1a2c' },
+    { n:'充电服务费', v:r.revCharge, c:'#6244e0' },
+    { n:'V2G 价差', v:r.revV2G, c:'#f75092' },
+    { n:'增值收入', v:r.revAmenity, c:'#9fb8cc' }
+  ];
+  const total = rows.reduce((a,b)=>a+b.v,0);
+  let html = '<div class="cbar" style="height:20px;margin-bottom:12px">';
+  for (const x of rows) html += `<div style="width:${(x.v/total*100).toFixed(2)}%;background:${x.c}" title="${x.n}"></div>`;
+  html += '</div><div class="clist">';
+  for (const x of rows){
+    html += `<div class="crow"><span class="dot" style="background:${x.c}"></span>
+      <span class="nm">${x.n}</span><span class="amt">${fmtWan(x.v,0)}</span>
+      <span class="pc">${(x.v/total*100).toFixed(0)}%</span></div>`;
+  }
+  html += `<div class="crow"><span class="dot" style="background:#c4553f"></span>
+      <span class="nm">经营成本</span><span class="amt" style="color:#c4553f">−${fmtWan(r.opex,0)}</span>
+      <span class="pc">${(r.opex/total*100).toFixed(0)}%</span></div>`;
+  html += `<div class="crow total"><span></span><span class="nm">EBITDA</span>
+      <span class="amt">${fmtWan(r.ebitda,0)}</span>
+      <span class="pc">${(r.ebitda/total*100).toFixed(0)}%</span></div></div>`;
+  html += `<div class="hint" style="margin-top:10px">每车位年收入 <b>${(total/r.N/10000).toFixed(1)} 万元</b>，年运营成本 <b>${(r.opex/r.N/10000).toFixed(1)} 万元</b>。</div>`;
+  $('#annualBreak').innerHTML = html;
+}
+
+function renderCapexTable(r){
+  const c = r.costs;
+  const line = (no, name, sub, amt, unit) => `<tr>
+    <td>${no}</td>
+    <td>${name}${sub?`<small>${sub}</small>`:''}</td>
+    <td>${fmtMoney(amt/10000)}</td>
+    <td>${(amt/r.capex*100).toFixed(1)}%</td>
+    <td>${unit||''}</td></tr>`;
+
+  let html = `<thead><tr><th>序号</th><th style="text-align:left">项目</th><th>金额（万元）</th><th>占比</th><th>单方指标</th></tr></thead><tbody>`;
+  html += line('一','土地取得费', r.p.landMode==='lease'?'租赁模式不计土地购置':`${fmtMoney(r.landUnit)} 元/m² × ${fmtMoney(r.S)} m²`, c.land, r.p.landMode==='lease'?'—':'');
+  html += line('二','建筑安装工程费','含土方、支护、结构、机电、装饰', r.construction, (r.construction/r.S).toFixed(0)+' 元/m²');
+  html += line('','　土方开挖及外运', `${fmtMoney(r.V)} m³ × ${r.p.earthUnit} 元`, c.earth, '');
+  html += line('','　基坑支护', `周长 ${fmtMoney(r.perimeter)} m × 深 ${r.H.toFixed(1)} m`, c.support, r.supUnit+' 元/m²');
+  html += line('','　桩基础', '', c.pile, '');
+  html += line('','　主体结构', `${fmtMoney(r.structUnit)} 元/m²（钢材 ${r.p.steelPrice} 元/t）`, c.struct, '');
+  html += line('','　机电安装', '', c.mep, '');
+  html += line('','　装饰装修', '', c.fin, '');
+  if (c.mech > 0) html += line('','　机械泊位设备', `${r.N} 位 × ${fmtMoney(r.p.mechUnit)} 元`, c.mech, '');
+  html += line('三','V2G 充电与配电系统',`${r.M} 台 20 kW 双向桩`, r.charging, (r.charging/r.M).toFixed(0)+' 元/桩');
+  html += line('','　充电桩设备', `${r.M} 台 × ${fmtMoney(r.p.chargerPrice)} 元`, c.charger, '');
+  html += line('','　桩端施工配套', `${r.M} 台 × ${fmtMoney(r.p.chargerInstall)} 元`, c.install, '');
+  html += line('','　变压器增容', `${fmtMoney(r.addKva)} kVA × ${r.p.transUnit} 元`, c.trans, '');
+  html += line('','　低压配电与电缆', '', c.lv, '');
+  html += line('','　双向计量与并网', '', c.meter, '');
+  html += line('','　EMS 平台与消防联动', '', c.platform, '');
+  html += line('四','工程建设其他费','前期、管理、监理、检测', c.pre+c.mgmt+c.super, '');
+  html += line('五','基本预备费','按小计 5%', c.reserve, '');
+  html += line('六','建设期利息',`贷款 ${r.p.loanRatio}% · ${r.p.loanRate}%`, c.interest, '');
+  html += `<tr class="sum"><td></td><td>项目总投资</td><td>${fmtMoney(r.capex/10000)}</td><td>100%</td><td>${(r.capex/r.S).toFixed(0)} 元/m²</td></tr>`;
+  html += `</tbody>`;
+  $('#capexTable').innerHTML = html;
+}
+
+/* ---------------------------- 10. 用户面板 ---------------------------- */
+
+const ustate = {
+  entry:null, exit:null,
+  capacity:60, soc0:55, socTarget:80, socMin:20, power:20,
+  allowV2G:true, scheme:'ifs',
+  serviceFee:0, disPrice:0.90, degCost:0.15, share:80
+};
+
+function initUserTimes(){
+  const now = new Date();
+  now.setMinutes(0,0,0);
+  const entry = new Date(now); entry.setHours(10,0,0,0);
+  const exit = new Date(now); exit.setHours(19,0,0,0);
+  ustate.entry = entry; ustate.exit = exit;
+}
+
+const UGROUPS = [
+  { id:'park', title:'停车时段', open:true, fields:[
+    { k:'entryWheel', type:'wheel', label:'入场时间' },
+    { k:'exitWheel', type:'wheel', label:'取车时间' },
+    { k:'preset', type:'presets' },
+    { k:'duration', type:'derived' }
+  ]},
+  { id:'car', title:'车辆与电池', open:true, fields:[
+    { k:'capacity', label:'电池容量', min:20, max:120, step:1, unit:'kWh' },
+    { k:'soc0', label:'入场电量 SOC', min:5, max:95, step:1, unit:'%' },
+    { k:'socTarget', label:'取车期望 SOC', min:10, max:100, step:1, unit:'%' },
+    { k:'socMin', label:'放电下限 SOC', min:5, max:40, step:1, unit:'%' },
+    { k:'power', label:'车端/桩端功率', min:3, max:60, step:1, unit:'kW' }
+  ]},
+  { id:'v2g', title:'V2G 与计费参数', open:true, fields:[
+    { k:'allowV2G', type:'toggle', label:'允许向电网放电' },
+    { k:'scheme', type:'select', label:'停车费率方案', options:Object.values(SCHEMES).map(s=>({v:s.key,t:s.name})) },
+    { k:'disPrice', label:'放电结算单价', min:0.4, max:1.6, step:0.01, unit:'元/kWh' },
+    { k:'serviceFee', label:'充电服务费', min:0, max:0.8, step:0.01, unit:'元/kWh' },
+    { k:'degCost', label:'电池衰减成本', min:0, max:0.4, step:0.01, unit:'元/kWh' },
+    { k:'share', label:'用户分成比例', min:30, max:100, step:5, unit:'%' }
+  ]}
+];
+
+const PRESETS = [
+  { n:'日间购物', e:[10,0], x:[19,0], car:{capacity:60, soc0:55, socTarget:80, scheme:'ifs'} },
+  { n:'写字楼办公', e:[8,30], x:[18,30], car:{capacity:60, soc0:45, socTarget:75, scheme:'mall'} },
+  { n:'夜间长停', e:[20,0], x:[8,0], day:1, car:{capacity:100, soc0:90, socTarget:35, scheme:'gov'} },
+  { n:'短时停留', e:[14,0], x:[17,0], car:{capacity:60, soc0:60, socTarget:60, scheme:'ifs'} }
+];
+
+/* ---------- iOS 式滚轮时间选择器 ---------- */
+let wheelPickers = {};
+const WHEEL_ITEM = 30;
+const WHEEL_YEAR_FROM = 2000;
+const WHEEL_YEAR_TO = 2075;
+let userTimer = null;
+
+function daysInMonth(y, m){ return new Date(y, m, 0).getDate(); }
+
+/**
+ * 每个滚轮列渲染 3 份数据（上/中/下），初始定位在中段；
+ * 滚动到首尾副本时无动画跳回中段，形成无限循环。
+ */
+function initWheelPicker(host, date, onChange){
+  if (!host || !date) return null;
+  const KEYS = ['year','month','day','hour','minute'];
+  const st = {
+    year: date.getFullYear(), month: date.getMonth()+1, day: date.getDate(),
+    hour: date.getHours(), minute: date.getMinutes()
+  };
+
+  host.innerHTML = `
+    <div class="wheel-units">${['年','月','日','时','分'].map(t=>`<span>${t}</span>`).join('')}</div>
+    <div class="wheel">
+      <div class="wheel-band"></div>
+      <div class="wheel-cols">
+        ${KEYS.map(k=>`<div class="wcol" data-k="${k}"></div>`).join('')}
+      </div>
+    </div>`;
+  const cols = {};
+  KEYS.forEach(k=> cols[k] = host.querySelector(`.wcol[data-k="${k}"]`));
+
+  const cyc = k => k !== 'year';
+  const range = (a,b)=> Array.from({length:b-a+1}, (_,i)=>a+i);
+
+  function listFor(k){
+    if (k === 'year') return range(WHEEL_YEAR_FROM, WHEEL_YEAR_TO);
+    if (k === 'month') return range(1,12);
+    if (k === 'day') return range(1, daysInMonth(st.year, st.month));
+    if (k === 'hour') return range(0,23);
+    return range(0,59);
+  }
+
+  function setPad(){
+    KEYS.forEach(k=>{
+      const h = cols[k].clientHeight;
+      if (h <= 0) return;
+      const p = Math.max(0, (h - WHEEL_ITEM)/2);
+      cols[k].style.paddingTop = p + 'px';
+      cols[k].style.paddingBottom = p + 'px';
+    });
+  }
+
+  function curPos(k){
+    const col = cols[k];
+    let i = Math.round(col.scrollTop / WHEEL_ITEM);
+    return Math.max(0, Math.min(col.children.length - 1, i));
+  }
+
+  function paint(k, i){
+    const col = cols[k];
+    if (col._sel === i) return;
+    if (col._selEl) col._selEl.classList.remove('sel');
+    const el = col.children[i];
+    if (el) el.classList.add('sel');
+    col._sel = i;
+    col._selEl = el || null;
+  }
+
+  function render(k, j){
+    const a = listFor(k);
+    const col = cols[k];
+    col._n = a.length;
+    const copies = cyc(k) ? 3 : 1;
+    let html = '';
+    for (let c=0;c<copies;c++){
+      for (let i=0;i<a.length;i++){
+        const v = a[i];
+        const label = (k==='hour'||k==='minute') ? String(v).padStart(2,'0') : v;
+        html += `<div class="wi" data-v="${v}">${label}</div>`;
+      }
+    }
+    col.innerHTML = html;
+    col._sel = -1; col._selEl = null;
+    const pos = (cyc(k) ? a.length : 0) + Math.max(0, Math.min(a.length-1, j));
+    col.scrollTop = pos * WHEEL_ITEM;
+    paint(k, pos);
+  }
+
+  function renderAll(){
+    KEYS.forEach(k=>{
+      const a = listFor(k);
+      render(k, Math.max(0, a.indexOf(st[k])));
+    });
+  }
+
+  function reposition(){
+    KEYS.forEach(k=>{
+      const a = listFor(k);
+      const j = Math.max(0, a.indexOf(st[k]));
+      const pos = (cyc(k) ? a.length : 0) + j;
+      cols[k].scrollTop = pos * WHEEL_ITEM;
+      cols[k]._sel = -1; cols[k]._selEl = null;
+      paint(k, pos);
+    });
+  }
+
+  function commitValue(k, j){
+    const a = listFor(k);
+    const v = a[Math.max(0, Math.min(a.length-1, j))];
+    if (v === undefined || v === st[k]) return;
+    st[k] = v;
+    if (k === 'year' || k === 'month') clampDay();
+    emit();
+  }
+
+  function clampDay(){
+    const maxD = daysInMonth(st.year, st.month);
+    if (st.day > maxD) st.day = maxD;
+    /* 月份/年份变化后日数可能不同，必须重建日列（2 月只有 28/29 天） */
+    if (cols.day._n !== maxD) render('day', st.day - 1);
+  }
+
+  /* 把第 j 项滚到中间（循环列会自动选择最短路径） */
+  function moveTo(k, j, animate){
+    const col = cols[k];
+    const n = col._n;
+    const c = cyc(k);
+    const cp = curPos(k);
+    const cj = c ? (cp % n) : cp;
+    j = c ? ((j % n) + n) % n : Math.max(0, Math.min(n-1, j));
+    let delta = j - cj;
+    if (c){
+      if (delta > n/2) delta -= n;
+      if (delta < -n/2) delta += n;
+    }
+    let target = cp + delta;
+    if (c){
+      if (target < 0) target += n;
+      if (target > 3*n - 1) target -= n;
+      target = Math.max(0, Math.min(3*n - 1, target));
+    } else {
+      target = Math.max(0, Math.min(n - 1, target));
+    }
+    if (animate) col._animUntil = performance.now() + 380;
+    col.scrollTo({ top: target * WHEEL_ITEM, behavior: animate ? 'smooth' : 'auto' });
+    commitValue(k, j);   /* 立即生效，不依赖 scroll 事件时序 */
+  }
+
+  let emitTimer = null;
+  function emit(){
+    clearTimeout(emitTimer);
+    emitTimer = setTimeout(()=> onChange(new Date(st.year, st.month-1, st.day, st.hour, st.minute)), 60);
+  }
+
+  /* 滚动：实时高亮 + 停稳后归位/取值 */
+  KEYS.forEach(k=>{
+    const col = cols[k];
+    let raf = false, t = null;
+
+    function settle(){
+      /* 平滑滚动尚未结束时继续等待，避免半路取值打断动画 */
+      if (performance.now() < (col._animUntil || 0)){
+        t = setTimeout(settle, 80);
+        return;
+      }
+      const n = col._n;
+      let i = curPos(k);
+      if (cyc(k) && (i < n || i >= 2*n)){
+        const j = ((i % n) + n) % n;
+        col.style.scrollBehavior = 'auto';
+        col.scrollTop = (n + j) * WHEEL_ITEM;
+        col.style.scrollBehavior = '';
+        i = n + j;
+      } else if (Math.abs(col.scrollTop - i*WHEEL_ITEM) > 1.2){
+        col._animUntil = performance.now() + 300;
+        col.scrollTo({ top: i*WHEEL_ITEM, behavior:'smooth' });
+        t = setTimeout(settle, 90);
+        return;
+      }
+      paint(k, i);
+      const j = cyc(k) ? (i % n) : i;
+      const v = listFor(k)[j];
+      if (v !== undefined && v !== st[k]){
+        st[k] = v;
+        if (k === 'year' || k === 'month') clampDay();
+        emit();
+      }
+    }
+
+    col.addEventListener('scroll', ()=>{
+      if (!raf){
+        raf = true;
+        requestAnimationFrame(()=>{ raf = false; paint(k, curPos(k)); });
+      }
+      clearTimeout(t);
+      t = setTimeout(settle, 120);
+    }, {passive:true});
+
+    /* 鼠标滚轮：一格走一项，带节流，避免飞车 */
+    let acc = 0, lock = 0;
+    col.addEventListener('wheel', e=>{
+      e.preventDefault();
+      const now = performance.now();
+      /* 兼容按行/按页滚动的鼠标（deltaMode 1/2） */
+      const dy = e.deltaMode === 1 ? e.deltaY * 28 : (e.deltaMode === 2 ? e.deltaY * 200 : e.deltaY);
+      acc += dy;
+      if (now < lock) return;
+      if (Math.abs(acc) < 12) return;
+      const dir = acc > 0 ? 1 : -1;
+      acc = 0;
+      lock = now + 45;
+      const c = cyc(k), n = col._n;
+      const cp = curPos(k);
+      const cj = c ? (cp % n) : cp;
+      const nj = c ? ((cj + dir) % n + n) % n : Math.max(0, Math.min(n-1, cj + dir));
+      moveTo(k, nj, true);
+    }, {passive:false});
+
+    /* 点击直接跳到该项 */
+    col.addEventListener('click', e=>{
+      const it = e.target.closest('.wi');
+      if (!it) return;
+      const a = listFor(k);
+      const j = a.indexOf(+it.dataset.v);
+      if (j < 0) return;
+      const n = col._n;
+      const cp = curPos(k);
+      const cj = cyc(k) ? (cp % n) : cp;
+      let d = Math.abs(j - cj);
+      if (cyc(k)) d = Math.min(d, n - d);
+      moveTo(k, j, d <= 6);
+    });
+  });
+
+  /* 首次布局：先同步渲染（CSS 已给 56px 内边距，隐藏状态下也正确），
+     再在下一帧按实际高度校正；页面不可见时 rAF 不触发也不会白屏 */
+  setPad();
+  renderAll();
+  requestAnimationFrame(()=>{ setPad(); reposition(); });
+
+  let lastH = 0;
+  if (window.ResizeObserver){
+    const ro = new ResizeObserver(()=>{
+      const h = cols.year.clientHeight;
+      if (h > 0 && Math.abs(h - lastH) > 1){
+        lastH = h;
+        setPad();
+        KEYS.forEach(k=>{
+          const a = listFor(k);
+          const j = Math.max(0, a.indexOf(st[k]));
+          const pos = (cyc(k) ? a.length : 0) + j;
+          cols[k].scrollTop = pos * WHEEL_ITEM;
+          cols[k]._sel = -1; cols[k]._selEl = null;
+          paint(k, pos);
+        });
+      }
+    });
+    ro.observe(host);
+  }
+
+  return {
+    get(){ return new Date(st.year, st.month-1, st.day, st.hour, st.minute); },
+    set(d){
+      st.year=d.getFullYear(); st.month=d.getMonth()+1; st.day=d.getDate();
+      st.hour=d.getHours(); st.minute=d.getMinutes();
+      setPad(); renderAll();
+    }
+  };
+}
+
+function updateUserTimeUI(){
+  const se = document.getElementById('wsum_entryWheel');
+  const sx = document.getElementById('wsum_exitWheel');
+  if (se && ustate.entry) se.textContent = fmtDT(ustate.entry.getTime());
+  if (sx && ustate.exit) sx.textContent = fmtDT(ustate.exit.getTime());
+
+  const mins = Math.round((ustate.exit - ustate.entry)/60000);
+  const el = document.getElementById('der_u_duration');
+  if (el){
+    if (mins <= 0){
+      el.innerHTML = `<span style="color:#c4553f">取车时间早于入场时间，请重新选择</span>`;
+    } else {
+      const d = Math.floor(mins/1440), h = Math.floor((mins%1440)/60), m = mins%60;
+      el.innerHTML = `<span>停车时长 <b>${d>0?d+' 天 ':''}${h} 小时 ${m} 分</b></span><span>共 <b>${mins}</b> 分钟</span>`;
+    }
+  }
+
+  clearTimeout(userTimer);
+  if (mins <= 0) return;
+  userTimer = setTimeout(renderUser, 140);
+}
+
+function buildUserPanel(){
+  const host = $('#userFields');
+  let html = '';
+  for (const g of UGROUPS){
+    html += `<div class="grp${g.open?'':' closed'}" data-g="${g.id}">
+      <div class="grp-h"><span class="idx">${g.title.slice(0,1)}</span>${g.title}
+        <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+      </div><div class="grp-b">`;
+    for (const f of g.fields){
+      if (f.type === 'wheel'){
+        html += `<div class="field">
+          <div class="fl"><label>${f.label}</label><span class="wsum" id="wsum_${f.k}">—</span></div>
+          <div id="wh_${f.k}"></div>
+        </div>`;
+      } else if (f.type === 'select'){
+        html += `<div class="field"><div class="fl"><label>${f.label}</label></div>
+          <select data-uk="${f.k}">${f.options.map(o=>`<option value="${o.v}">${o.t}</option>`).join('')}</select></div>`;
+      } else if (f.type === 'toggle'){
+        html += `<div class="field"><label style="display:flex;align-items:center;gap:9px;font-size:12px;cursor:pointer">
+          <input type="checkbox" data-ck="${f.k}" checked style="width:16px;height:16px;accent-color:#6244e0">
+          ${f.label}</label></div>`;
+      } else if (f.type === 'presets'){
+        html += `<div class="field"><div class="fl"><label>快捷情景</label></div>
+          <div style="display:flex;gap:5px;flex-wrap:wrap" id="presetBtns">
+          ${PRESETS.map((p,i)=>`<button data-preset="${i}" style="border:1px solid var(--line2);background:#fbfcfe;color:var(--ink2);font-size:11px;padding:4px 9px;border-radius:6px;cursor:pointer">${p.n}</button>`).join('')}
+          </div></div>`;
+      } else if (f.type === 'derived'){
+        html += `<div class="subline" id="der_u_${f.k}"></div>`;
+      } else {
+        html += `<div class="field">
+          <div class="fl"><label>${f.label}</label>
+            <span class="val"><input type="number" data-unum="${f.k}" min="${f.min}" max="${f.max}" step="${f.step}"><em>${f.unit||''}</em></span>
+          </div>
+          <input type="range" data-urng="${f.k}" min="${f.min}" max="${f.max}" step="${f.step}">
+        </div>`;
+      }
+    }
+    html += `</div></div>`;
+  }
+  host.innerHTML = html;
+
+  $$('.grp-h', host).forEach(el=> el.addEventListener('click', ()=> el.parentElement.classList.toggle('closed')));
+
+  /* 滚轮选择器：入场 / 取车 */
+  wheelPickers.entry = initWheelPicker($('#wh_entryWheel'), ustate.entry, d=>{
+    ustate.entry = d; updateUserTimeUI();
+  });
+  wheelPickers.exit = initWheelPicker($('#wh_exitWheel'), ustate.exit, d=>{
+    ustate.exit = d; updateUserTimeUI();
+  });
+  $$('[data-urng]', host).forEach(el=>{
+    el.addEventListener('input', ()=>{
+      const k = el.dataset.urng;
+      ustate[k] = num(el.value);
+      const n = $(`[data-unum="${k}"]`, host); if (n) n.value = ustate[k];
+      renderUser();
+    });
+  });
+  $$('[data-unum]', host).forEach(el=>{
+    el.addEventListener('input', ()=>{
+      const k = el.dataset.unum;
+      ustate[k] = num(el.value);
+      const r = $(`[data-urng="${k}"]`, host); if (r) r.value = ustate[k];
+      renderUser();
+    });
+  });
+  $$('[data-uk]', host).forEach(el=>{
+    el.addEventListener('change', ()=>{ ustate[el.dataset.uk] = el.value; renderUser(); });
+  });
+  $$('[data-ck]', host).forEach(el=>{
+    el.addEventListener('change', ()=>{ ustate[el.dataset.ck] = el.checked; renderUser(); });
+  });
+  $$('[data-preset]', host).forEach(el=>{
+    el.addEventListener('click', ()=>{
+      const p = PRESETS[+el.dataset.preset];
+      const base = new Date(); base.setMinutes(0,0,0);
+      const e = new Date(base); e.setHours(p.e[0], p.e[1], 0, 0);
+      const x = new Date(base); x.setHours(p.x[0], p.x[1], 0, 0);
+      if (p.day) x.setDate(x.getDate()+p.day);
+      if (x <= e) x.setDate(x.getDate()+1);
+      ustate.entry = e; ustate.exit = x;
+      if (p.car) Object.assign(ustate, p.car);
+      if (wheelPickers.entry) wheelPickers.entry.set(e);
+      if (wheelPickers.exit) wheelPickers.exit.set(x);
+      syncUserFields();
+      updateUserTimeUI();
+    });
+  });
+
+  /* 初始化数值 */
+  syncUserFields();
+  updateUserTimeUI();
+}
+
+function syncUserFields(){
+  const host = $('#userFields');
+  if (!host) return;
+  for (const g of UGROUPS){
+    for (const f of g.fields){
+      if (f.k && typeof ustate[f.k] === 'number'){
+        const n = $(`[data-unum="${f.k}"]`, host); if (n) n.value = ustate[f.k];
+        const r = $(`[data-urng="${f.k}"]`, host); if (r) r.value = ustate[f.k];
+      }
+    }
+  }
+  const sel = $('select[data-uk="scheme"]', host); if (sel) sel.value = ustate.scheme;
+  const ck = $('[data-ck="allowV2G"]', host); if (ck) ck.checked = ustate.allowV2G;
+}
+
+function renderUser(){
+  const cfg = Object.assign({}, ustate, { start: ustate.entry, end: ustate.exit });
+  const res = optimizeUser(cfg);
+  const sc = res.parking.sc;
+
+  /* 顶部 KPI */
+  const totalOut = res.payable + res.cost - res.rev;
+  $('#userKpis').innerHTML = `
+    <div class="kpi"><div class="k-l">停车费</div>
+      <div class="k-v">¥${res.parking.total.toFixed(0)}</div>
+      <div class="k-s">${(res.durationH).toFixed(1)} 小时 · ${sc.type==='gov'?'政府定价':'市场调节价'}</div></div>
+    <div class="kpi"><div class="k-l">V2G 净增益</div>
+      <div class="k-v">¥${res.v2gGain.toFixed(1)}</div>
+      <div class="k-s">放电 ${res.discharged.toFixed(1)} kWh</div></div>
+    <div class="kpi"><div class="k-l">充电电费</div>
+      <div class="k-v">¥${res.cost.toFixed(1)}</div>
+      <div class="k-s">充电 ${res.charged.toFixed(1)} kWh</div></div>
+    <div class="kpi hero-kpi"><div class="k-l">本次合计支出</div>
+      <div class="k-v">¥${totalOut.toFixed(1)}</div>
+      <div class="k-s">停车 + 充电 − 放电</div></div>
+  `;
+
+  /* 结算卡 */
+  const isGain = res.refund > 0;
+  $('#settleCard').innerHTML = `
+    <div class="st-l">${isGain ? '本次停车为净收益' : '本次应付停车费'}</div>
+    <div class="st-v">¥${(isGain ? res.refund : res.payable).toFixed(1)}<small>${isGain?'返还':'应付'}</small></div>
+    <div class="st-s">${isGain
+      ? 'V2G 收益已覆盖全部停车费，差额返还至账户'
+      : `V2G 收益抵扣 ${res.offset.toFixed(1)} 元，占停车费 ${(res.parking.total>0?(res.offset/res.parking.total*100):0).toFixed(0)}%`}</div>
+    <div class="st-badge ${isGain?'gain':''}">离场电量 ${res.finalSoc.toFixed(0)}% · 满足期望 ${ustate.socTarget}%</div>
+    <div class="settle-rows">
+      <div><span>停车费</span><b>¥${res.parking.total.toFixed(2)}</b></div>
+      <div><span>V2G 净增益（用户分成 ${(res.sharePct*100).toFixed(0)}%）</span><b class="pos">−¥${res.userGain.toFixed(2)}</b></div>
+      <div><span>充电电费（另计）</span><b>¥${res.cost.toFixed(2)}</b></div>
+      <div><span>放电结算收入</span><b class="pos">+¥${res.rev.toFixed(2)}</b></div>
+      <div><span>电池衰减成本（参考）</span><b>¥${res.deg.toFixed(2)}</b></div>
+    </div>
+  `;
+
+  /* 图表 */
+  renderSchedule(res);
+
+  /* 策略 */
+  renderStrategy(res);
+
+  /* 对比 */
+  const saveNaive = res.naiveCost - res.cost;
+  const saveSmart = res.smartCost - res.cost + res.rev - res.deg;
+  $('#compareBox').innerHTML = `
+    <div class="clist">
+      <div class="crow" style="grid-template-columns:1fr 92px"><span class="nm">到场即充（不优化）</span>
+        <span class="amt">¥${res.naiveCost.toFixed(2)}</span></div>
+      <div class="crow" style="grid-template-columns:1fr 92px"><span class="nm">仅优化充电时段</span>
+        <span class="amt">¥${res.smartCost.toFixed(2)}</span></div>
+      <div class="crow" style="grid-template-columns:1fr 92px"><span class="nm">优化充电 + V2G 放电</span>
+        <span class="amt" style="color:#d62f75">¥${(res.cost-res.rev).toFixed(2)}</span></div>
+      <div class="crow total" style="grid-template-columns:1fr 92px"><span class="nm">相对"到场即充"节省</span>
+        <span class="amt">¥${(res.naiveCost - res.cost + res.rev).toFixed(2)}</span></div>
+    </div>
+    <div class="hint" style="margin-top:10px">
+      仅错峰充电可省 <b>¥${(res.naiveCost-res.smartCost).toFixed(2)}</b>；叠加 V2G 放电后，能耗净支出下降 <b>¥${(res.naiveCost-res.cost+res.rev).toFixed(2)}</b>。
+      电池衰减成本 ¥${res.deg.toFixed(2)} 未计入现金支出，但在全生命周期口径下应扣除。
+    </div>`;
+
+  /* 停车明细 */
+  renderParking(res.parking);
+
+  /* 流水 */
+  renderFlow(res);
+}
+
+function renderSchedule(res){
+  const W = 780, H = 424;
+  const L = 44, R = 14, T = 16;
+  const plotW = W - L - R;
+  const n = res.n;
+  const xs = i => L + (i/n)*plotW;
+  const bw = Math.max(1.2, plotW/n - 1.2);
+
+  /* 功率区 */
+  const pMid = 168;
+  const pMax = Math.max(...res.slots.map(s=>Math.max(s.chargeP, s.dischargeP)), 1);
+  const ps = i => pMid - (i/pMax)*92;
+  const pd = i => pMid + (i/pMax)*44;
+
+  let g = '';
+
+  /* 电价背景带 */
+  const colors = { valley:'rgba(31,157,139,.12)', flat:'rgba(104,121,141,.045)', peak:'rgba(139,107,255,.13)', sharp:'rgba(247,80,146,.16)' };
+  for (let i=0;i<n;i++){
+    const s = res.slots[i];
+    g += `<rect x="${xs(i)}" y="34" width="${bw+0.6}" height="178" fill="${colors[s.type]}"/>`;
+  }
+
+  /* 电价类型标签 */
+  let last = null, startI = 0;
+  for (let i=0;i<=n;i++){
+    const t = i<n ? res.slots[i].type : null;
+    if (t !== last){
+      if (last !== null && i-startI >= 2){
+        const mid = (xs(startI) + xs(i))/2;
+        g += `<text x="${mid}" y="27" text-anchor="middle" fill="#8494a6" font-size="8.5">${TOU.label[last]}段</text>`;
+      }
+      last = t; startI = i;
+    }
+  }
+
+  /* 功率柱 */
+  for (let i=0;i<n;i++){
+    const s = res.slots[i];
+    if (s.chargeP > 0.01){
+      const y = ps(s.chargeP);
+      g += `<rect x="${xs(i)}" y="${y}" width="${bw}" height="${pMid-y}" fill="#6244e0" opacity=".82" rx="1"/>`;
+    } else if (s.dischargeP > 0.01){
+      const y = pd(s.dischargeP);
+      g += `<rect x="${xs(i)}" y="${pMid}" width="${bw}" height="${y-pMid}" fill="#f75092" opacity=".88" rx="1"/>`;
+    }
+  }
+  /* 零线 */
+  g += `<line class="axis-line" x1="${L}" y1="${pMid}" x2="${W-R}" y2="${pMid}"/>`;
+  g += `<text x="${L-6}" y="${pMid+3.2}" text-anchor="end">0</text>`;
+  g += `<text x="${L-6}" y="${ps(pMax)+3.2}" text-anchor="end">${pMax.toFixed(0)}</text>`;
+  g += `<text x="${L-6}" y="${pd(pMax)+3.2}" text-anchor="end">−${pMax.toFixed(0)}</text>`;
+
+
+  /* SOC 曲线 */
+  const sTop = 244, sBot = 372;
+  const sy = v => sBot - (v/100)*(sBot-sTop);
+  g += `<rect x="${L}" y="${sTop}" width="${plotW}" height="${sBot-sTop}" fill="#fbfcfe" stroke="#eef2f7"/>`;
+  for (let v=0;v<=100;v+=25){
+    g += `<line class="grid-line" x1="${L}" y1="${sy(v)}" x2="${W-R}" y2="${sy(v)}"/>`;
+    g += `<text x="${L-6}" y="${sy(v)+3.2}" text-anchor="end">${v}%</text>`;
+  }
+  let sp = '';
+  for (let i=0;i<n;i++){ sp += (i?'L':'M') + xs(i) + ',' + sy(res.slots[i].soc); }
+  g += `<path d="${sp}" fill="none" stroke="#0a1a2c" stroke-width="2.2" stroke-linejoin="round"/>`;
+  g += `<path d="${sp} L ${xs(n-1)},${sBot} L ${xs(0)},${sBot} Z" fill="url(#socGrad)" opacity=".6"/>`;
+  g += `<defs><linearGradient id="socGrad" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#0a1a2c" stop-opacity=".12"/>
+    <stop offset="1" stop-color="#0a1a2c" stop-opacity="0"/>
+  </linearGradient></defs>`;
+
+  /* 目标线 */
+  if (ustate.socTarget <= 100){
+    g += `<line x1="${L}" y1="${sy(ustate.socTarget)}" x2="${W-R}" y2="${sy(ustate.socTarget)}" stroke="#f75092" stroke-width="1" stroke-dasharray="4 3" opacity=".55"/>`;
+    g += `<text x="${W-R-2}" y="${sy(ustate.socTarget)-4}" text-anchor="end" fill="#d62f75" font-size="8.5">目标 ${ustate.socTarget}%</text>`;
+  }
+
+  /* 时间轴 */
+  const stepH = Math.max(1, Math.ceil(n/11));
+  for (let i=0;i<=n;i+=stepH){
+    const ts = res.slots[Math.min(i,n-1)].t;
+    g += `<text x="${xs(Math.min(i,n-1))}" y="${H-20}" text-anchor="middle">${fmtHM(ts)}</text>`;
+  }
+  const daySpan = (res.slots[n-1].t - res.slots[0].t)/86400000;
+  if (daySpan > 0.9){
+    let lastDay = null;
+    for (let i=0;i<n;i++){
+      const d = new Date(res.slots[i].t).getDate();
+      if (d !== lastDay){ if (lastDay!==null) g += `<text x="${xs(i)}" y="${H-5}" text-anchor="middle" fill="#b3c0cd" font-size="8">${fmtMD(res.slots[i].t)}</text>`; lastDay = d; }
+    }
+  }
+
+  $('#scheduleChart').innerHTML = `<svg class="chart" viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block">${g}</svg>`;
+  $('#slotCount').textContent = `${n} 个时段 · ${res.charged.toFixed(0)} kWh 入 / ${res.discharged.toFixed(0)} kWh 出`;
+}
+
+function renderStrategy(res){
+  /* 合并连续同类动作 */
+  const blocks = [];
+  let cur = null;
+  for (const s of res.slots){
+    let a = 'idle', p = 0;
+    if (s.chargeP > 0.01){ a = 'charge'; p = s.chargeP; }
+    else if (s.dischargeP > 0.01){ a = 'discharge'; p = s.dischargeP; }
+    if (!cur || cur.a !== a){
+      if (cur) blocks.push(cur);
+      cur = { a, p, from:s.t, to:s.t+15*60000, e:0, money:0, type:s.type };
+    }
+    cur.to = s.t + 15*60000;
+    cur.e += (a==='charge' ? s.chargeP*0.25 : a==='discharge' ? s.dischargeP*0.25 : 0);
+    cur.money += (a==='charge' ? s.cost : a==='discharge' ? s.rev : 0);
+  }
+  if (cur) blocks.push(cur);
+
+  const fmtSpan = b => {
+    const same = new Date(b.from).getDate() === new Date(b.to).getDate();
+    return same ? `${fmtHM(b.from)}–${fmtHM(b.to)}` : `${fmtMD(b.from)} ${fmtHM(b.from)}–${fmtMD(b.to)} ${fmtHM(b.to)}`;
+  };
+
+  let html = '';
+  html += `<div class="step"><span class="t">入场</span><div class="d">车辆于 <b>${fmtDT(res.slots[0].t)}</b> 入场，初始电量 <b>${ustate.soc0}%</b>，期望离场 <b>${ustate.socTarget}%</b>。</div></div>`;
+  for (const b of blocks){
+    if (b.a === 'charge'){
+      html += `<div class="step"><span class="t">${fmtSpan(b)}</span><div class="d">${TOU.label[b.type]}段充电 <b>${b.e.toFixed(1)} kWh</b>，电费 <b>¥${b.money.toFixed(2)}</b>。</div></div>`;
+    } else if (b.a === 'discharge'){
+      html += `<div class="step discharge"><span class="t">${fmtSpan(b)}</span><div class="d">${TOU.label[b.type]}段放电 <b>${b.e.toFixed(1)} kWh</b>，结算收入 <b>¥${b.money.toFixed(2)}</b>。</div></div>`;
+    } else if ((b.to-b.from) >= 45*60000){
+      html += `<div class="step idle"><span class="t">${fmtSpan(b)}</span><div class="d">待机，SOC 保持 ${res.slots.find(s=>s.t===b.from).soc.toFixed(0)}% 左右，等待下一价格窗口。</div></div>`;
+    }
+  }
+  html += `<div class="step"><span class="t">离场</span><div class="d">离场电量 <b>${res.finalSoc.toFixed(0)}%</b>${res.finalSoc >= ustate.socTarget ? '，满足期望' : '，未达期望'}；本次 V2G 净增益 <b>¥${res.v2gGain.toFixed(2)}</b>。</div></div>`;
+  $('#strategy').innerHTML = html;
+}
+
+function renderParking(pk){
+  const sc = pk.sc;
+  $('#parkSchemeName').textContent = sc.name + ' · ' + sc.desc;
+  $('#parkTotalInline').textContent = '合计 ¥' + pk.total.toFixed(2);
+
+  let html = `<thead><tr><th>计费块</th><th style="text-align:left">时段</th><th>类型</th><th>费率</th><th>金额</th></tr></thead><tbody>`;
+  const group = [];
+  for (const b of pk.blocks){
+    const label = b.night ? '夜间' : (b.rate === (sc.first||sc.dayFirst) ? '首时' : '续时');
+    const g = group[group.length-1];
+    if (g && g.rate === b.rate && g.night === b.night){ g.to = b.to; g.amt += b.amt; g.n++; }
+    else group.push({ from:b.from, to:b.to, rate:b.rate, night:b.night, amt:b.amt, n:1, label });
+  }
+  for (const g of group){
+    const sameDay = new Date(g.from).toDateString() === new Date(g.to).toDateString();
+    const span = sameDay
+      ? `${fmtHM(g.from)}—${fmtHM(g.to)}`
+      : `${fmtMD(g.from)} ${fmtHM(g.from)}—${fmtMD(g.to)} ${fmtHM(g.to)}`;
+    html += `<tr><td>${g.n} × ${sc.unit} 分钟</td>
+      <td>${span}</td>
+      <td>${g.label}</td>
+      <td>${(g.rate*sc.unit/60).toFixed(2)} 元</td>
+      <td>${g.amt.toFixed(2)}</td></tr>`;
+  }
+  html += `<tr class="sum"><td></td><td>合计${pk.capped?'（已触达 24 小时封顶）':''}</td><td></td><td></td><td>${pk.total.toFixed(2)}</td></tr></tbody>`;
+  $('#parkTable').innerHTML = html;
+}
+
+function renderFlow(res){
+  let html = `<thead><tr><th>时间</th><th>时段</th><th>电价</th><th>充电</th><th>放电</th><th>SOC</th><th>收支</th></tr></thead><tbody>`;
+  for (const s of res.slots){
+    if (s.chargeP < 0.01 && s.dischargeP < 0.01) continue;
+    const cls = s.type;
+    html += `<tr>
+      <td>${fmtDT(s.t)}</td>
+      <td><span class="tag ${cls}">${TOU.label[cls]}</span></td>
+      <td>${s.price.toFixed(3)}</td>
+      <td>${s.chargeP>0.01 ? s.chargeP.toFixed(0)+' kW' : '—'}</td>
+      <td>${s.dischargeP>0.01 ? s.dischargeP.toFixed(0)+' kW' : '—'}</td>
+      <td>${s.soc.toFixed(0)}%</td>
+      <td style="color:${s.rev>0?'#d62f75':s.cost>0?'#0b1622':'#8b9aab'}">${s.rev>0?'+'+s.rev.toFixed(2):s.cost>0?'−'+s.cost.toFixed(2):'—'}</td>
+    </tr>`;
+  }
+  html += `</tbody>`;
+  $('#flowTable').innerHTML = html;
+}
+
+/* ---------------------------- 11. 初始化 ---------------------------- */
+
+function activateTab(id){
+  const btn = document.querySelector('#tabs button[data-tab="' + id + '"]');
+  if (!btn) return false;
+  $$('#tabs button').forEach(b=> b.classList.toggle('on', b===btn));
+  $$('.panel').forEach(p=> p.classList.toggle('on', p.id === 'tab-'+id));
+  return true;
+}
+
+function initTabs(){
+  $$('#tabs button').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      activateTab(btn.dataset.tab);
+      window.scrollTo({ top:0, behavior:'smooth' });
+    });
+  });
+}
+
+/* 主站的算法卡片通过 postMessage 指定要打开哪个页签 */
+window.addEventListener('message', function(e){
+  const d = e.data;
+  if (!d || d.type !== 'v2g-calc-tab') return;
+  activateTab(d.tab);
+});
+
+function initUI(){
+  initUserTimes();
+  buildInvestPanel();
+  buildUserPanel();
+  drawMap();
+  initRealMap();
+  syncAll();
+  renderInvest();
+  renderUser();
+  initTabs();
+  // URL 参数兜底：?tab=invest|user|model 直接打开指定页签
+  var mt = location.search.match(/[?&]tab=([^&]+)/);
+  if (mt) activateTab(decodeURIComponent(mt[1]));
+  // 告诉父页面已就绪，父页面可补发待切换的页签
+  try { if (window.parent !== window) parent.postMessage({ type:'v2g-calc-ready' }, '*'); } catch(e){}
+}
+
+if (typeof window !== 'undefined'){
+  window.V2GModel = { SITES, SCHEMES, TOU, DEFAULTS, computeProject, optimizeUser, calcParking, touInfo };
+}
+if (typeof document !== 'undefined'){
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initUI);
+  else initUI();
+}
+</script>
+
+<script>
+/* ---------- 嵌入模式：把内容高度报给主站，让 iframe 自适应 ---------- */
+(function(){
+  if (!/[?&]embed=1/.test(location.search)) return;
+  var last = 0;
+  function report(){
+    var h = document.documentElement.scrollHeight;
+    if (Math.abs(h - last) < 2) return;
+    last = h;
+    try { parent.postMessage({ type:'v2g-calc-height', height:h }, '*'); } catch(e){}
+  }
+  window.addEventListener('load', report);
+  window.addEventListener('resize', report);
+  if (window.ResizeObserver) new ResizeObserver(report).observe(document.body);
+  document.addEventListener('click', function(e){
+    var t = e.target;
+    if (t && t.closest && t.closest('#tabs button')) setTimeout(report, 80);
+  });
+  setTimeout(report, 120);
+})();
+</script>
+</body>
+</html>
