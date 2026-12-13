@@ -1053,7 +1053,7 @@
         <span class="plan-date">2027.01</span>
         <div class="plan-body">
           <h4>参数校准与合规方案修订</h4>
-          <p>用三个地块的实测停车数据与厂商正式报价替换平台默认参数；按 GB/T 51313 第 6.1.5 条把方案改为「B1—B3 集中充电层 + 深层纯停车」，模型、文案、PPT 三处同步。</p>
+          <p>用四个点位的实测停车数据与厂商正式报价替换平台默认参数；按 GB/T 51313 第 6.1.5 条把方案改为「B1—B3 集中充电层 + 深层纯停车」，模型、文案、PPT 三处同步。</p>
         </div>
         <span class="chip chip-todo">待启动</span>
       </li>
@@ -1106,7 +1106,7 @@
         <div class="issue-body">
           <h4>测算参数仍取公开口径的中值，缺本地实测校准</h4>
           <p>平台已能算出投资回收期与车主收益，但电价、停车费率、土地楼面价与施工单价均来自公开资料与区间中值，
-            尚未用三个地块的实测停车数据与厂商正式报价替换。</p>
+            尚未用四个点位的实测停车数据与厂商正式报价替换。</p>
           <p class="issue-fix"><b>应对：</b>2027 年 1 月完成地块踏勘与三家以上厂商询价后逐项替换默认参数，并在材料中注明取值依据与测算日期。</p>
         </div>
       </article>
@@ -1143,52 +1143,88 @@
     <div class="subhead reveal">
       <p class="sub-no">04.4</p>
       <h3>经费安排计划及使用情况</h3>
-      <p class="sub-note">项目为省级立项，经费 5,000 元，全部用于研究过程支出，不含工程建设投资。</p>
+      <p class="sub-note">项目为省级立项，经费 5,000 元，全部用于研究过程支出，不含工程建设投资。下方台账可直接录入支出，合计与执行率实时更新。</p>
     </div>
 
     <ul class="budget-tiles reveal">
-      <li><b>5,000</b><i>元</i><span>经费总额</span></li>
-      <li><b>3,000</b><i>元 · 60%</i><span>业务费</span></li>
-      <li><b>1,200</b><i>元 · 24%</i><span>实验装置试制费</span></li>
-      <li><b>800</b><i>元 · 16%</i><span>材料费</span></li>
+      <li><b id="bt-total">5,000</b><i>元</i><span>获批经费</span></li>
+      <li><b id="bt-spent">0</b><i>元</i><span>已支出</span></li>
+      <li><b id="bt-left">5,000</b><i>元</i><span>结余</span></li>
+      <li><b id="bt-rate">0%</b><i id="bt-count">0 笔记录</i><span>执行率</span></li>
     </ul>
 
     <div class="spec-wrap reveal">
-      <table class="dtable budget-table">
-        <caption>经费预算与计划支出节点</caption>
+      <table class="dtable budget-table" id="budget-table">
+        <caption>经费预算与执行（按中期检查报告 8 个科目）</caption>
         <thead>
-          <tr><th>科目</th><th>预算（元）</th><th>用途</th><th>计划支出节点</th></tr>
+          <tr><th>科目</th><th>预算（元）</th><th>已支出（元）</th><th>用途</th></tr>
         </thead>
         <tbody>
-          <tr><th>业务费 · 调研差旅费</th><td>1,000</td><td>长沙核心区地块踏勘、设备厂商走访</td><td>2026.12—2027.01</td></tr>
-          <tr><th>业务费 · 计算分析测试费</th><td>800</td><td>仿真软件学生版、云服务器算力</td><td>2026.12—2027.02</td></tr>
-          <tr><th>业务费 · 论文出版费</th><td>800</td><td>1 篇论文版面费的部分补贴</td><td>2027.03</td></tr>
-          <tr><th>业务费 · 文献检索费</th><td>400</td><td>外文文献、行业报告、标准全文</td><td>全程</td></tr>
-          <tr><th>实验装置试制费</th><td>1,200</td><td>缩尺车库模型、充电桩演示装置、储能示意板</td><td>2027.01—03</td></tr>
-          <tr><th>材料费</th><td>800</td><td>图纸打印、展板、书籍、耗材</td><td>全程</td></tr>
-          <tr class="is-total"><th>合计</th><td>5,000</td><td>3,000 + 1,200 + 800</td><td>—</td></tr>
+          <tr data-cat="paper"><th>论文版面费</th><td>800</td><td class="bt-spent">0</td><td>查重、彩图/超页、邮寄；目标期刊 0 版面费</td></tr>
+          <tr data-cat="patent"><th>专利申请费</th><td>900</td><td class="bt-spent">0</td><td>发明专利官费，费减 85% 后分两阶段缴纳</td></tr>
+          <tr data-cat="travel"><th>调研、差旅费</th><td>600</td><td class="bt-spent">0</td><td>长沙核心区地块踏勘、设备厂商走访（附调研报告）</td></tr>
+          <tr data-cat="print"><th>打印、复印费</th><td>800</td><td class="bt-spent">0</td><td>A0/A1 图纸、报告装订、展板、答辩海报</td></tr>
+          <tr data-cat="book"><th>资料费</th><td>300</td><td class="bt-spent">0</td><td>专业书 3 本、标准全文与行业报告复印</td></tr>
+          <tr data-cat="reagent"><th>试剂等耗材费</th><td>0</td><td class="bt-spent">0</td><td>本项目无化学试剂</td></tr>
+          <tr data-cat="hardware"><th>元器件、软硬件测试、小型硬件购置费</th><td>800</td><td class="bt-spent">0</td><td>1:200 缩尺车库模型 3D 打印、底座、LED/展架</td></tr>
+          <tr data-cat="other"><th>其他</th><td>800</td><td class="bt-spent">0</td><td>域名 85 + 对象存储备份 100 + 机动</td></tr>
+          <tr class="is-total"><th>合计</th><td>5,000</td><td id="bt-spent-total">0</td><td>按实际票据报销，未发生即结余</td></tr>
         </tbody>
       </table>
     </div>
 
-    <!-- ★ 使用情况：实际支出以学校财务台账为准，正式提交前把下面两个数字填上 -->
-    <div class="budget-status reveal">
-      <div class="bs-item">
-        <span class="bs-k">已执行金额</span>
-        <span class="bs-v">待台账核对</span>
+    <form class="budget-form reveal" id="budget-form" autocomplete="off">
+      <div class="bf-row">
+        <label class="bf-field bf-date">日期<input type="date" id="bf-date" required></label>
+        <label class="bf-field">科目
+          <select id="bf-cat">
+            <option value="paper">论文版面费</option>
+            <option value="patent">专利申请费</option>
+            <option value="travel">调研、差旅费</option>
+            <option value="print">打印、复印费</option>
+            <option value="book">资料费</option>
+            <option value="reagent">试剂等耗材费</option>
+            <option value="hardware">元器件与小型硬件</option>
+            <option value="other">其他</option>
+          </select>
+        </label>
+        <label class="bf-field bf-amt">金额（元）<input type="number" id="bf-amt" min="1" step="1" inputmode="numeric" placeholder="0" required></label>
+        <label class="bf-field bf-note">用途<input type="text" id="bf-note" maxlength="40" placeholder="如：A0 图纸 10 张"></label>
+        <button type="submit" class="bf-btn">记一笔</button>
       </div>
-      <div class="bs-item">
-        <span class="bs-k">结余金额</span>
-        <span class="bs-v">待台账核对</span>
+      <p class="bf-hint">录入后自动累加到上方科目与合计；数据当场写入本机，刷新不丢。</p>
+    </form>
+
+    <div class="spec-wrap reveal">
+      <table class="dtable budget-ledger" id="budget-ledger">
+        <caption>支出台账</caption>
+        <thead>
+          <tr><th>日期</th><th>科目</th><th>金额（元）</th><th>用途</th><th class="bl-act">操作</th></tr>
+        </thead>
+        <tbody id="bl-body">
+          <tr class="bl-empty"><td colspan="5">暂无记录。用上方表单录入第一笔，例如“打印、复印费 120 元 · A0 图纸 10 张”。</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="budget-meter reveal">
+      <div class="bm-bar"><span id="bm-fill"></span></div>
+      <div class="bm-meta">
+        <span>已执行 <b id="bm-text">0</b> / 5,000 元</span>
+        <span id="bm-pct">0%</span>
       </div>
-      <div class="bs-item">
-        <span class="bs-k">票据状态</span>
-        <span class="bs-v">按科目归档中</span>
-      </div>
-      <p class="bs-note">
-        实际支出以中南大学财务系统台账为准，本页仅列预算结构与计划支出节点。
-        正式提交前需补充已执行金额、结余与票据归档情况。
+    </div>
+
+    <div class="budget-actions reveal">
+      <p class="ba-note">
+        台账保存在本机浏览器（localStorage），不上传服务器；换设备、换浏览器或清缓存会丢失，请定期导出 CSV 备份。
+        中期报告、平台填报与答辩口径，最终以中南大学财务系统台账和票据为准。
       </p>
+      <div class="ba-btns">
+        <a class="bf-btn bf-btn--ghost" href="assets/reports/v2g-budget-report.docx" download>经费说明 · Word 版</a>
+        <button type="button" class="bf-btn" id="budget-export">导出 CSV</button>
+        <button type="button" class="bf-btn bf-btn--ghost" id="budget-reset">清空台账</button>
+      </div>
     </div>
   </div>
 </section>
@@ -1234,6 +1270,7 @@
 </footer>
 
 <script src="assets/js/main.js"></script>
+<script src="assets/js/budget.js"></script>
 <script type="module" src="assets/js/model-viewer.js"></script>
 <script type="module" src="assets/js/mesh-bg.js"></script>
 </body>
