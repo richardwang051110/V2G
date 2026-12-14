@@ -1321,7 +1321,22 @@
       </table>
     </div>
 
-    <form class="budget-form reveal" id="budget-form" autocomplete="off">
+    <div class="budget-guard reveal" id="budget-guard">
+      <div class="bguard-state">
+        <span class="bguard-icon" aria-hidden="true">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
+            <rect x="3" y="7" width="10" height="7" rx="1.6"/><path d="M5.5 7V5.2a2.5 2.5 0 0 1 5 0V7"/>
+          </svg>
+        </span>
+        <div class="bguard-text">
+          <b id="bg-title">只读模式</b>
+          <span id="bg-desc">台账对所有人可见；录入、删除、清空与导入仅限项目负责人登录后操作。</span>
+        </div>
+      </div>
+      <button type="button" class="bf-btn bf-btn--ghost" id="budget-login">负责人登录</button>
+    </div>
+
+    <form class="budget-form reveal is-locked" id="budget-form" autocomplete="off">
       <div class="bf-row">
         <label class="bf-field bf-date">日期<input type="date" id="bf-date" required></label>
         <label class="bf-field">科目
@@ -1340,7 +1355,7 @@
         <label class="bf-field bf-note">用途<input type="text" id="bf-note" maxlength="40" placeholder="如：A0 图纸 10 张"></label>
         <button type="submit" class="bf-btn">记一笔</button>
       </div>
-      <p class="bf-hint">录入后自动累加到上方科目与合计；数据当场写入本机，刷新不丢。</p>
+      <p class="bf-hint">只读模式：登录后才能录入。数据保存在本机浏览器，不会跨设备同步。</p>
     </form>
 
     <div class="spec-wrap reveal">
@@ -1422,6 +1437,7 @@
 </footer>
 
 <script src="assets/js/main.js"></script>
+<script src="assets/js/auth.js"></script>
 <script src="assets/js/budget.js"></script>
 <script type="module" src="assets/js/model-viewer.js"></script>
 <script type="module" src="assets/js/mesh-bg.js"></script>

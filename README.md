@@ -125,6 +125,29 @@ const MAP_CFG = {
 
 ---
 
+**台账的写操作登录**：由 `assets/js/auth.js` 控制。台账数字对所有人可见，但「记一笔 / 删除 / 清空 / 导入 JSON」需要先验证账号密码；未登录时表单和删除列自动禁用，导出 CSV 与备份 JSON 不受影响。
+
+- 账号密码不以明文存在页面里，只存「加盐 + 2 万轮 SHA-256」的摘要（`CFG.accountHash` / `CFG.passwordHash`）。所以改密码不能直接改字符串，必须重新生成摘要。
+- 改账号或密码：在 `website/` 目录下跑
+
+```bash
+node -e '
+const C=require("crypto");
+const SALT="v2g-ledger::2026::sig", ITER=20000;
+const d=t=>{let h=C.createHash("sha256").update(SALT+"|"+t).digest("hex");
+for(let i=1;i<ITER;i++)h=C.createHash("sha256").update(h+SALT).digest("hex");return h;};
+console.log("accountHash  =", d("新账号"));
+console.log("passwordHash =", d("新密码"));'
+```
+
+把两行结果贴回 `CFG` 即可。顺手改掉 `CFG.salt`（如换成含日期的随机串）会让旧摘要全部失效，换密码时建议一起改；`CFG.salt`、`CFG.iter` 必须与生成摘要时用的完全一致。
+
+- 登录态存在 `sessionStorage`：只在本标签页有效，默认 8 小时，关闭标签页或点「退出登录」立即失效。换个标签页要重新登录。
+- 连续输错 5 次锁定 60 秒，计数写在 `localStorage`，刷新页面也躲不过。
+- **这道锁的边界**：静态站没有服务器，它挡的是「随手改数字」的访客。懂开发者工具的人可以绕过前端校验直接改自己浏览器里的数据——但他改的只是他自己那份，改不到你的台账，也传不回你这里。反过来，这也意味着你在一台设备上登录录入的记录，别人打开网页看不到。要「一份数据、所有人看到的都一样，且只有你能写」，必须上后端（云数据库 + 账号体系），届时 `budget.js` 里的 `load/save` 换成接口读写即可，登录部分直接复用后端会话。
+
+---
+
 ## 四、本地预览
 
 三维模型需要 HTTP 环境，直接双击 `index.html` 打不开模型：

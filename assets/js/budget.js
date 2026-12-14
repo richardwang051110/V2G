@@ -32,6 +32,26 @@
   var rows = [];
   var canStore = true;
 
+  /* ---------- 写入权限：只有项目负责人登录后才能改台账 ---------- */
+  var Auth = window.SiteAuth;
+  var guardBar = document.getElementById("budget-guard");
+  var guardTitle = document.getElementById("bg-title");
+  var guardDesc = document.getElementById("bg-desc");
+  var guardBtn = document.getElementById("budget-login");
+  var ledgerTable = document.getElementById("budget-ledger");
+
+  function authed() {
+    return !!(Auth && Auth.isAuthed());
+  }
+
+  /* 未登录就弹登录框，返回 false；已登录直接放行 */
+  function mayWrite() {
+    if (authed()) return true;
+    if (Auth) Auth.open();
+    else window.alert("当前为只读模式，登录后才能修改台账。");
+    return false;
+  }
+
   /* 已确认的支出（换设备、清缓存后仍能看到）：没有对应 id 时自动补入 */
   var DEFAULT_ROWS = [
     { id: "seed-1", seq: 1761955200000, date: "2026-11-03", cat: "other", amt: 280, note: "WorkBuddy 标准版会员 4 人 × 70 元/月" },
@@ -204,6 +224,7 @@
   /* ---------- 增删 ---------- */
   function addRow(e) {
     if (e) e.preventDefault();
+    if (!mayWrite()) return;
     var amt = num(el.amt.value);
     if (!amt) {
       el.amt.focus();
@@ -224,6 +245,7 @@
   }
 
   function delRow(id) {
+    if (!mayWrite()) return;
     rows = rows.filter(function (r) { return r.id !== id; });
     save();
     render();
@@ -270,6 +292,7 @@
   }
 
   function importJson(file) {
+    if (!mayWrite()) return;
     var reader = new FileReader();
     reader.onload = function () {
       try {
@@ -323,6 +346,7 @@
   });
 
   document.getElementById("budget-reset").addEventListener("click", function () {
+    if (!mayWrite()) return;
     if (!rows.length) return;
     if (window.confirm("确定清空全部 " + rows.length + " 条支出记录？建议先导出 CSV 备份。")) {
       rows = [];
@@ -331,13 +355,62 @@
     }
   });
 
+  /* ---------- 读写状态切换 ---------- */
+  function applyLock() {
+    var on = authed();
+
+    form.classList.toggle("is-locked", !on);
+    var fields = form.querySelectorAll("input, select, button");
+    for (var i = 0; i < fields.length; i++) fields[i].disabled = !on;
+
+    if (ledgerTable) ledgerTable.classList.toggle("is-locked", !on);
+
+    var impBtn = document.getElementById("budget-import");
+    var rstBtn = document.getElementById("budget-reset");
+    if (impBtn) impBtn.disabled = !on;
+    if (rstBtn) rstBtn.disabled = !on;
+
+    if (guardBar) guardBar.classList.toggle("is-on", on);
+    if (guardTitle) guardTitle.textContent = on ? "编辑模式 · 已登录" : "只读模式";
+    if (guardDesc) {
+      guardDesc.textContent = on
+        ? "本机修改立即生效。结束编辑请点右侧「退出登录」，关闭标签页同样会退出。"
+        : "台账对所有人可见；录入、删除、清空与导入仅限项目负责人登录后操作。";
+    }
+    if (guardBtn) {
+      guardBtn.textContent = on ? "退出登录" : "负责人登录";
+      /* 未登录时按钮用实心，提示这是当前该点的动作 */
+      guardBtn.classList.toggle("bf-btn--ghost", on);
+    }
+
+    var hint = document.querySelector(".bf-hint");
+    if (hint) {
+      hint.textContent = !canStore
+        ? "当前浏览器禁止本地存储（可能是隐私模式），记录只在本次打开有效，请及时导出 CSV。"
+        : on
+          ? "录入后自动累加到上方科目与合计；数据当场写入本机，刷新不丢。"
+          : "只读模式：登录后才能录入。数据保存在本机浏览器，不会跨设备同步。";
+    }
+  }
+
+  if (guardBtn) {
+    guardBtn.addEventListener("click", function () {
+      if (authed()) {
+        if (Auth) Auth.logout();
+      } else if (Auth) {
+        Auth.open();
+      } else {
+        window.alert("登录模块未加载，请检查 assets/js/auth.js 是否正常引入。");
+      }
+    });
+  }
+
+  if (Auth) Auth.onChange(applyLock);
+
   /* ---------- 启动 ---------- */
   el.date.value = today();
   rows = withDefaults(load());
   save();
-  if (!canStore) {
-    var hint = document.querySelector(".bf-hint");
-    if (hint) hint.textContent = "当前浏览器禁止本地存储（可能是隐私模式），记录只在本次打开有效，请及时导出 CSV。";
-  }
   render();
+  applyLock();
 })();
