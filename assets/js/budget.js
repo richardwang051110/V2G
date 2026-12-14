@@ -32,6 +32,12 @@
   var rows = [];
   var canStore = true;
 
+  /* 已确认的支出（换设备、清缓存后仍能看到）：没有对应 id 时自动补入 */
+  var DEFAULT_ROWS = [
+    { id: "seed-1", seq: 1761955200000, date: "2026-11-03", cat: "other", amt: 280, note: "WorkBuddy 标准版会员 4 人 × 70 元/月" },
+    { id: "seed-2", seq: 1763164800000, date: "2026-11-15", cat: "travel", amt: 50, note: "五一广场四个候选点位踏勘打车" }
+  ];
+
   /* ---------- 科目：以表格行为单一事实源 ---------- */
   var cats = [];
   var catMap = {};
@@ -57,7 +63,7 @@
       var raw = window.localStorage.getItem(KEY);
       if (!raw) return [];
       var data = JSON.parse(raw);
-      if (!data || !data.rows || !data.rows.length) return [];
+      if (!data || !data.rows) return [];
       return data.rows.filter(function (r) {
         return r && r.cat && catMap[r.cat] && isFinite(r.amt);
       });
@@ -69,6 +75,15 @@
       canStore = false;
       return [];
     }
+  }
+
+  function withDefaults(list) {
+    var seen = {};
+    list.forEach(function (r) { seen[r.id] = true; });
+    DEFAULT_ROWS.forEach(function (d) {
+      if (!seen[d.id]) list.push({ id: d.id, seq: d.seq, date: d.date, cat: d.cat, amt: d.amt, note: d.note });
+    });
+    return list;
   }
 
   function save() {
@@ -241,6 +256,52 @@
     setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
   }
 
+  function exportJson() {
+    var data = { v: 3, exportedAt: new Date().toISOString(), rows: rows };
+    var blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = "V2G经费台账_" + today() + ".json";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+  }
+
+  function importJson(file) {
+    var reader = new FileReader();
+    reader.onload = function () {
+      try {
+        var parsed = JSON.parse(String(reader.result));
+        var list = Array.isArray(parsed) ? parsed : (parsed && parsed.rows);
+        if (!Array.isArray(list)) throw new Error("bad");
+        var clean = [];
+        list.forEach(function (r, idx) {
+          if (!r || !catMap[r.cat]) return;
+          var amt = num(r.amt);
+          if (!amt) return;
+          clean.push({
+            id: r.id || ("imp-" + Date.now() + "-" + idx),
+            seq: isFinite(r.seq) ? r.seq : Date.now() + idx,
+            date: typeof r.date === "string" && r.date ? r.date.slice(0, 10) : today(),
+            cat: r.cat,
+            amt: amt,
+            note: String(r.note || "").slice(0, 40)
+          });
+        });
+        if (!clean.length) throw new Error("empty");
+        if (rows.length && !window.confirm("导入 " + clean.length + " 条记录将替换当前 " + rows.length + " 条，继续？")) return;
+        rows = clean;
+        save();
+        render();
+      } catch (err) {
+        window.alert("导入失败：请选择本页面「备份 JSON」导出的文件。");
+      }
+    };
+    reader.readAsText(file, "utf-8");
+  }
+
   /* ---------- 事件 ---------- */
   form.addEventListener("submit", addRow);
 
@@ -250,6 +311,16 @@
   });
 
   document.getElementById("budget-export").addEventListener("click", exportCsv);
+  document.getElementById("budget-export-json").addEventListener("click", exportJson);
+
+  var importInput = document.getElementById("budget-import-file");
+  document.getElementById("budget-import").addEventListener("click", function () {
+    importInput.click();
+  });
+  importInput.addEventListener("change", function () {
+    if (importInput.files && importInput.files[0]) importJson(importInput.files[0]);
+    importInput.value = "";
+  });
 
   document.getElementById("budget-reset").addEventListener("click", function () {
     if (!rows.length) return;
@@ -262,7 +333,8 @@
 
   /* ---------- 启动 ---------- */
   el.date.value = today();
-  rows = load();
+  rows = withDefaults(load());
+  save();
   if (!canStore) {
     var hint = document.querySelector(".bf-hint");
     if (hint) hint.textContent = "当前浏览器禁止本地存储（可能是隐私模式），记录只在本次打开有效，请及时导出 CSV。";
