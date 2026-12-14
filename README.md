@@ -84,6 +84,17 @@ website/
 
 **换国标 PDF**：把新文件放进 `assets/std/`，再改 `index.html` 里 `class="std-tag"` 的 `href`。按钮是新标签页打开，不占用本页。
 
+**换项目报告**：六份报告放在 `assets/reports/`，文件名与 `报告/` 里的原稿一一对应，替换时保持下列文件名不变，页面链接就不用改：
+
+| 网站文件 | 对应原稿 | 引用位置 |
+|---|---|---|
+| `nev-industry-survey.pdf` | 新能源汽车产业调研报告（含长沙模拟案例） | 01.3 背景与可行性 |
+| `v2g-device-survey.pdf` | V2G 设备市场调研报告 | 02.3 设备调研 |
+| `v2g-3d-modeling.pdf` | 三维模型建模技术报告 | 03.2 三维模型 |
+| `v2g-investment-algorithm.pdf` | V2G 项目投资与收益算法设计报告 | 03.4 算法体系 |
+| `v2g-website-building.pdf` | V2G 项目展示网站建设技术报告 | 04.1 现阶段进度 |
+| `v2g-budget-report.pdf` / `.docx` | 项目经费使用情况与后续预算安排报告 | 04.4 经费（PDF 在线打开 / Word 下载） |
+
 **国标参考块的三种写法**（都在 `index.html` 里，`class="std-block"` 是外壳）：
 
 ```html
